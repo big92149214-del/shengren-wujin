@@ -182,7 +182,23 @@ const $=i=>document.getElementById(i), clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,
 const SERIF="'Cactus Classical Serif','Noto Serif TC','Noto Serif CJK TC',serif";
 const store={get(){try{return JSON.parse(localStorage.getItem('dianjing2')||'{}')}catch{return{}}},set(o){try{localStorage.setItem('dianjing2',JSON.stringify({...store.get(),...o}))}catch{}}};
 const opt=Object.assign({vol:.8,sens:1,bri:1.1,hard:2,scare:2,flash:false,name:''},store.get());const calm=()=>opt.scare==1;
-const touch=matchMedia('(pointer:coarse)').matches; if(touch)document.body.classList.add('touch');
+/* 裝置：看最後一次是用手指還是滑鼠鍵盤，畫面提示跟著換 */
+let touch=matchMedia('(pointer:coarse)').matches,freeLook=()=>false;if(touch)document.body.classList.add('touch');
+const onTouch=[],setTouch=v=>{if(v==touch)return;touch=v;document.body.classList.toggle('touch',v);G.lab=null;onTouch.forEach(f=>f());if(v&&document.pointerLockElement)document.exitPointerLock()};
+const Lk={no:!HTMLElement.prototype.requestPointerLock,ever:false,t:-1e9,off:0,k:null,h:''};
+addEventListener('pointerdown',e=>{Lk.t=performance.now();setTouch(e.pointerType=='touch'||e.pointerType=='pen')},true);
+addEventListener('keydown',e=>{if(e.target.tagName!='INPUT'&&/^(Key|Arrow|Digit|Numpad|Space|Escape|Shift)/.test(e.code))setTouch(false)},true);
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement)Lk.ever=true});
+document.addEventListener('pointerlockerror',()=>{if(!Lk.ever&&performance.now()-Lk.t<600)Lk.no=true});
+addEventListener('click',e=>{if(e.target.closest?.('#hud'))document.activeElement?.blur?.()},true);
+const lockOn=()=>{if(touch||Lk.no||freeLook())return;try{$('c').requestPointerLock()?.catch?.(()=>{})}catch{}};
+/* 需要點按鈕的時候，一定把游標還給玩家；左下角的操作提示也跟著狀況換 */
+const cursorTick=dt=>{const l=!!document.pointerLockElement,play=G.mode=='play',fr=freeLook();if(l&&(fr||!['play','cut','ride'].includes(G.mode)))document.exitPointerLock();
+  const e=$('keys');if(!e||touch)return;e.style.visibility=play?'':'hidden';Lk.k??=e.textContent;Lk.off=play&&!l&&!fr?Lk.off+dt:0;const h=typeof fr=='string'?fr:Lk.no?Lk.k.replace(/移動滑鼠|滑鼠(?= 轉頭)/,'按住滑鼠拖曳').replace(/ ?或(滑鼠)?左鍵/,''):Lk.off>.6?'點一下畫面，移動滑鼠就能看四周　'+Lk.k.replace(/　?移動滑鼠 看(四周)?　?|　?滑鼠 轉頭/,''):Lk.k;if(h!=Lk.h)e.textContent=Lk.h=h};
+/* 選項都可以按數字鍵；要打字的時候按 Enter 送出 */
+addEventListener('keydown',e=>{if(e.isComposing||e.keyCode==229||e.ctrlKey||e.metaKey||e.altKey)return;const c=document.querySelector('#choice.on');if(e.target.tagName=='INPUT'){if(e.key=='Enter'&&c?.contains(e.target)){e.preventDefault();c.querySelector('#cb button').click()}return}
+  const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code);if(!m||e.repeat||c?.querySelector('input'))return;const b=document.querySelectorAll('#choice.on #cb button,#hud.on #acts:not([hidden]) button,#hud.on #rv:not([hidden]) #rb button')[m[1]-1];if(b){e.preventDefault();b.click()}});
+document.head.insertAdjacentHTML('beforeend',`<style>body:not(.touch) #acts{bottom:52px}#acts,#rb,#cb{counter-reset:n}:is(#acts,#rb,#cb) button{counter-increment:n}body:not(.touch) :is(#acts,#rb,#cb) button::before{content:counter(n);display:inline-block;min-width:1.5em;margin-right:.5em;border:1px solid currentColor;border-radius:3px;font-size:.78em;line-height:1.5;text-align:center;opacity:.7}body:not(.touch) #cb:has(input) button::before,body:not(.touch) #ci:not(:empty)+#cb button::before{content:none}body:not(.touch) :is(#horn,#slow,#eye)::after{display:block;font-size:13px;line-height:1.3;letter-spacing:0;opacity:.75}body:not(.touch) #horn::after{content:'空白鍵'}body:not(.touch) #slow::after{content:'S 鍵'}body:not(.touch) #eye::after{content:'Q 或右鍵'}body:not(.touch) #ans::before{content:'R　'}.rev #keys{display:none}</style>`);
 
 /* ───────── 材質：全部用程式畫 ───────── */
 const N=512;
@@ -998,23 +1014,23 @@ async function endA(){const f=D.sub;show('hud',0);f.turn=false;f.rotation.y=0;f.
   await lines(`它看見你了。`,2.4);
   /* 你成了紙人：站在靈桌旁，看著它提燈出門 */
   G.lamp=false;U.po.value.set(-.8,1,-14.3);U.pr.value=30;G.pos.set(-2.1,1.5,-15.2);G.look={p:V(1.4,1.2,-10.4),k:99};G.hold=true;G.fear=.5;put(f,-.4,-13.6,.2,4);f.carry=true;f.face('eyes');await wait(.3);black(0,1.5);
-  sfx('step',f.position);for(let i=0;i<150;i++){const t=i/149;f.position.x=lerp(-.4,1.7,clamp(t*1.6));f.position.z=lerp(-13.6,-9.6,t);f.rotation.y=lerp(.4,.05,t);if(i%16==0)sfx('step',{x:f.position.x,y:0,z:f.position.z});if(i==60)lines('你想喊，嘴巴是畫上去的。',2.6);await wait(.045)}
-  sfx('door',{x:0,y:1,z:0});await wait(1.2);await black(1,1.6);f.carry=false;G.hold=false;await lines(G.answered?`「${name()}，吃飯了。」\n門外有人在叫。這次，它應了。`:`門外有人喊「${name()}」。\n它應得很自然。`,4.2);fin('結局：點睛','天亮以後，沒有人發現有什麼不一樣。只是從那天起，你再也不喝熱湯了。','A')}
+  sfx('step',f.position);for(let i=0;i<150;i++){const t=i/149;f.position.x=lerp(-.4,1.7,clamp(t*1.6));f.position.z=lerp(-13.6,-9.6,t);f.rotation.y=lerp(.4,.05,t);if(i%16==0)sfx('step',{x:f.position.x,y:0,z:f.position.z});if(i==60)lines('你想喊，嘴巴卻是畫上去的。\n你跟紙人，交換了位置。',3.2);await wait(.045)}
+  sfx('door',{x:0,y:1,z:0});await wait(1.2);await black(1,1.6);f.carry=false;G.hold=false;await lines(G.answered?`「${name()}，吃飯了。」\n門外有人在叫。這次，它應了。`:`門外有人喊「${name()}」。\n它應得很自然。`,4.2);fin('結局：點睛','紙人代替你走出店門，你留在店裡，變成了紙人。天亮以後，沒有人發現有什麼不一樣。大家只覺得，你怎麼再也不喝熱湯了。','A')}
 async function endB(){const f=D.sub;show('hud',0);f.turn=false;await lines('你把燈靠近它的袖口。',2.4);sfx('match');G.fire=1;f.pose(1);
   for(let i=0;i<150;i++){const t=i/149;f.burn.value=t*1.15;G.warm=Math.sin(Math.min(1,t*1.3)*Math.PI)*1;f.head.rotation.x=.3*(1-t);if(i==30)lines('它沒有躲。',2.2);if(i==95)lines('它的手抬起來，像是要替你擋煙。',2.8);if(i==60)f.pose(4);await wait(.055)}
   G.fire=0;hide(f);await wait(1);for(let i=0;i<40;i++){G.dawn=lerp(.12,1,i/39);await wait(.05)}await lines('天亮了。',2.2);await black(1,1.6);await lines('隔天早上，你洗臉的時候，\n毛巾上沾了一小片紙。',4.4);fin('結局：燒化','你以為是昨晚沾到的紙灰。擦掉一片，又有一片。','B')}
 async function endC(){const f=D.sub;f.turn=false;
-  const nm=await new Promise(r=>{$('cq').textContent='三朵紙蓮花在你手心。你想叫它……';const i=document.createElement('input');i.type='text';i.maxLength=6;i.id='subname';i.placeholder='阿紙';i.setAttribute('aria-label','給它的名字');const b=document.createElement('button');b.className='main';b.textContent='叫它';b.onclick=()=>{i.blur();show('choice',0);r(i.value.trim()||'阿紙')};$('cb').replaceChildren(i,b);show('choice')});
+  const nm=await new Promise(r=>{$('cq').textContent='三朵紙蓮花在你手心。你想叫它……';const i=document.createElement('input');i.type='text';i.maxLength=6;i.id='subname';i.placeholder='阿紙';i.setAttribute('aria-label','給它的名字');const b=document.createElement('button');b.className='main';b.textContent='叫它';b.onclick=()=>{i.blur();show('choice',0);r(i.value.trim()||'阿紙')};$('cb').replaceChildren(i,b);show('choice');if(!touch)i.focus()});
   show('hud',0);await lines(`「${nm}。」`,2.6);sfx('bell');f.head.rotation.x=0;await lines('它低下頭，很久。\n像是把什麼東西，輕輕還給了你。',4);
   for(let i=0;i<40;i++){f.rotation.x=Math.sin(i/39*Math.PI)*.35;await wait(.05)}f.rotation.x=0;G.look=null;const st=clock;
   sfx('door',{x:1.9,y:1,z:-17});for(let i=0;i<190;i++){const t=i/189;f.position.x=lerp(-.8,1.9,clamp(t*2.2));f.position.z=lerp(-14.3,-20,clamp((t-.25)/.75));if(t<.3&&f.position.z>-15)f.rotation.y=1.6;else f.rotation.y=Math.PI;G.look={p:V(f.position.x,1.3,f.position.z),k:3};G.pos.x=lerp(-.8,1.7,clamp((t-.3)*2));G.pos.z=lerp(-13.68,-15.6,clamp((t-.3)*1.6));G.dawn=lerp(.12,1,t);if(t>.72)f.burn.value=(t-.72)*3.9;if(i%18==0&&t<.75)sfx('rustle',{x:f.position.x,y:.5,z:f.position.z},.5);if(i%24==0)sfx('pluck',null,.8,[294,330,392,440,494][i/24%5]);if(i==80)lines('雨停了。它自己走進天光裡。',3.4);await wait(.05)}
-  hide(f);await wait(1.4);await black(1,1.8);await lines('它抱走了店裡四樣，\n一直沒有人來拿的東西。\n制服、鑰匙、紅鞋、黑傘。',4.6);await lines(`「${nm}」，替阿公去送貨了。`,3.4);fin('真結局：有名','天亮了。你低頭看自己的手，指尖翹起來一小片皮，摸起來，沙沙的。','C')}
+  hide(f);await wait(1.4);await black(1,1.8);await lines('它抱走了店裡四樣，\n都是阿公生前做好，一直沒有送出去的東西。\n制服、鑰匙、紅鞋、黑傘。',5);await lines(`「${nm}」，替阿公去送貨了。`,3.4);fin('真結局：有名','天亮了。你低頭看自己的手，指尖翹起來一小片皮，摸起來，沙沙的。','C')}
 
 /* ───────── 操作 ───────── */
 const K={};let locked=false,drag=null,joy=null;const mv={x:0,y:0};
-function grab(){if(touch)return;try{const p=$('c').requestPointerLock?.();p?.catch?.(()=>{})}catch{}}
+function grab(){lockOn()}
 function release(){for(const k in K)K[k]=0;if(document.pointerLockElement)document.exitPointerLock()}
-document.addEventListener('pointerlockchange',()=>{const l=!!document.pointerLockElement;if(locked&&!l&&G.mode=='play')pause();locked=l});
+document.addEventListener('pointerlockchange',()=>{const l=!!document.pointerLockElement;if(locked&&!l&&G.mode=='play'&&!touch)pause();locked=l});
 const turn=(dx,dy,s)=>{G.yaw-=dx*s*opt.sens;G.pitch=clamp(G.pitch-dy*s*opt.sens,-1.3,1.3)};
 addEventListener('mousemove',e=>{if(G.mode=='play'&&locked)turn(e.movementX,e.movementY,.0022)});
 $('c').addEventListener('pointerdown',e=>{if(G.mode!='play')return;if(e.pointerType!='touch'){if(locked){doAct();return}drag={id:e.pointerId,x:e.clientX,y:e.clientY,m:0};grab();return}
@@ -1023,7 +1039,7 @@ addEventListener('pointermove',e=>{if(joy&&e.pointerId==joy.id){let x=e.clientX-
   else if(drag&&e.pointerId==drag.id&&G.mode=='play'&&!locked){turn(e.clientX-drag.x,e.clientY-drag.y,.0052);drag.x=e.clientX;drag.y=e.clientY}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(joy&&e.pointerId==joy.id){joy=null;mv.x=mv.y=0;$('joy').style.opacity=0;$('joy').firstElementChild.style.transform=''}if(drag&&e.pointerId==drag.id)drag=null});
 const KM={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',Space:'s',ShiftLeft:'run',ShiftRight:'run'};
-addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;const k=KM[e.code];if(k&&G.mode=='play'){K[k]=1;e.preventDefault()}if(e.repeat)return;if(e.code=='KeyE'||e.code=='Enter'&&G.mode=='note'){if(G.mode=='play')doAct();else if(G.mode=='note'){e.preventDefault();closeNote()}}if(e.code=='KeyR'&&!$('ans').hidden)answer();if(e.code=='Escape'||e.code=='KeyP'){if(G.mode=='play')pause();else if(G.mode=='pause')resume()}});
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;const k=KM[e.code];if(k&&G.mode=='play'){K[k]=1;e.preventDefault()}if(e.repeat)return;if(document.body.classList.contains('film')&&['Space','Enter','Escape'].includes(e.code)){e.preventDefault();$('skip').click();return}if(e.code=='KeyE'||e.code=='Enter'&&G.mode=='note'){if(G.mode=='play')doAct();else if(G.mode=='note'){e.preventDefault();closeNote()}}if(e.code=='KeyR'&&!$('ans').hidden)answer();if(e.code=='Escape'||e.code=='KeyP'){if(G.mode=='play')pause();else if(G.mode=='pause')resume()}});
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)K[k]=0});
 $('act').addEventListener('click',()=>doAct());$('ans').onclick=answer;$('pz').onclick=()=>pause();
 const sh=$('sh');sh.addEventListener('pointerdown',e=>{K.s=1;e.stopPropagation();try{sh.setPointerCapture(e.pointerId)}catch{}});for(const n of['pointerup','pointercancel','lostpointercapture'])sh.addEventListener(n,()=>K.s=0);
@@ -1041,7 +1057,7 @@ function resume(){show('pause',0);A.c?.resume();if(from=='play'){G.mode='play';g
 $('res').onclick=resume;$('quit').onclick=()=>{show('pause',0);A.c?.resume();title()};$('again').onclick=()=>{show('end',0);title()};
 $('set').onclick=()=>{from='title';$('ph').textContent='店裡規矩';G.mode='pause';$('quit').hidden=true;show('pause')};
 /* 玩法 */
-const HOW=["每一更要做的事，寫在畫面左上角。做完以後從後門出去，就會進入下一更。", "起風的時候，{按住「護燈」|按住空白鍵}，用手擋住風。沒有擋，燈會被吹熄。", "紙人會趁你沒在看它的時候靠近。發現它靠近了，就一直看著它，它就不會動。", "聽到有人叫你的名字，不要回應。"];let howCb=null;$('how').querySelector('ol').replaceChildren(...HOW.map(t=>{const l=document.createElement('li');l.textContent=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>touch?a:b);return l}));
+const HOW=["每一更要做的事，寫在畫面左上角。做完以後從後門出去，就會進入下一更。", "起風的時候，{按住「護燈」|按住空白鍵}，用手擋住風。沒有擋，燈會被吹熄。", "紙人會趁你沒在看它的時候靠近。發現它靠近了，就一直看著它，它就不會動。", "聽到有人叫你的名字，不要回應。"];let howCb=null;const howTx=()=>$('how').querySelector('ol').replaceChildren(...HOW.map(t=>{const l=document.createElement('li');l.textContent=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>touch?a:b);return l}));howTx();onTouch.push(howTx);
 const howTo=f=>{howCb=f;show('how');$('how').scrollTop=0;$('howok').focus({preventScroll:true})},howFirst=f=>store.get().how?f():howTo(()=>{store.set({how:1});f()});$('howok').onclick=()=>{show('how',0);const f=howCb;howCb=null;f?.()};$('howb').onclick=()=>howTo(null);
 addEventListener('keydown',e=>{if(!$('how').classList.contains('on'))return;e.stopImmediatePropagation();if(e.code=='Escape'){e.preventDefault();$('howok').click()}},true);
 $('new').onclick=()=>{audioInit();A.c?.resume();show('title',0);show('intro');$('nm').value=opt.name};$('back1').onclick=()=>{show('intro',0);show('title')};
@@ -1051,7 +1067,7 @@ function begin(n){opt.name=opt.name||'';D.sub.b.material.map=subTex(name());D.su
 const mix=(a,b,t)=>a.map((v,i)=>lerp(v,b[i],t));
 async function film(){G.gen++;const g=G.gen;timers.length=0;G.mode='cut';document.body.classList.add('film');D.figs.forEach(hide);D.pop&&hide(D.pop);G.lamp=false;G.lit=true;D.lampW.visible=true;G.red=.7;G.altar=1;G.fear=0;D.pDoor.visible=false;D.pWin.visible=D.pLan.visible=false;D.me.visible=false;D.it.forEach(i=>i.visible=false);
   let sk=false;const end=()=>{sk=true};$('skip').classList.add('on');$('skip').onclick=end;$('black').style.transition='none';$('black').style.opacity=1;
-  const S=[[[2.05,1.28,-2.75],[2.5,.86,-3.45],[1.75,1.2,-3.3],[2.45,.9,-3.3],.7,5,'阿公走後第四十九天，\n訂單簿自己翻到了新的一頁。'],[[-1.75,1.55,-6.1],[-2.72,1.18,-7],[-1.7,1.35,-6.9],[-2.72,1.2,-7.2],1.05,4.6,'品項：紙人一尊。\n寫名：'+name()+'。'],[[-.5,1.32,-2.55],[-1.3,1,-3.8],[-1.3,.862,-3.7],[-1.3,.855,-4.4],.9,6,'取件時間，今夜五更。']];
+  const S=[[[2.05,1.28,-2.75],[2.5,.86,-3.45],[1.75,1.2,-3.3],[2.45,.9,-3.3],.7,5,'阿公過世第四十九天，你回到他的糊紙店。\n訂單簿自己翻到了新的一頁。'],[[-1.75,1.55,-6.1],[-2.72,1.18,-7],[-1.7,1.35,-6.9],[-2.72,1.2,-7.2],1.05,4.6,'有人訂了一尊紙人，\n紙人身上要寫的名字，是你：'+name()+'。'],[[-.5,1.32,-2.55],[-1.3,1,-3.8],[-1.3,.862,-3.7],[-1.3,.855,-4.4],.9,6,'今天晚上五更，就會有人來取件。\n在那之前，你要把店裡的事做完。']];
   for(const s of S){if(sk||g!=G.gen)break;const t0=clock;G.shot={a:s[0],la:s[1],b:s[2],lb:s[3],foc:s[4],t0,d:s[5]};$('black').style.transition='opacity .9s';$('black').style.opacity=0;const e=$('lines');e.textContent=s[6];e.style.opacity=1;while(clock-t0<s[5]-.8&&!sk&&g==G.gen)await wait(.05);e.style.opacity=0;$('black').style.opacity=1;if(!sk)await wait(.9)}
   document.body.classList.remove('film');$('skip').classList.remove('on');G.shot=null;$('lines').style.opacity=0;if(g==G.gen)startWatch(1)}
 
@@ -1067,7 +1083,7 @@ addEventListener('four-exit',()=>A.c?.suspend());
 let dim=1,bob=0,stepD=0,hb=0,flick=1,sh01=0,nextAmb=6,fpsT=0,fpsN=0;
 const lp=V(0,0,0),ld=V(0,0,0);
 function tick(dt){
-  U.t.value+=dt;if(G.mode!='pause'&&G.mode!='note')clock+=dt;const t=U.t.value;
+  cursorTick(dt);U.t.value+=dt;if(G.mode!='pause'&&G.mode!='note')clock+=dt;const t=U.t.value;
   for(let i=timers.length-1;i>=0;i--)if(timers[i][0]<=clock){const[,r]=timers.splice(i,1)[0];r()}
   if(subT&&clock>subT){$('sub').style.opacity=0;subT=0}
   const play=G.mode=='play';let near=99;

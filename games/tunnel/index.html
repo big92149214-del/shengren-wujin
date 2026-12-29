@@ -110,7 +110,23 @@ const $=i=>document.getElementById(i), clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,
 const SERIF="'Cactus Classical Serif','Noto Serif TC','Noto Serif CJK TC',serif";
 const store={get(){try{return JSON.parse(localStorage.getItem('tunnel1')||'{}')}catch{return{}}},set(o){try{localStorage.setItem('tunnel1',JSON.stringify({...store.get(),...o}))}catch{}}};
 const opt=Object.assign({vol:.8,sens:1,bri:1.1,hard:2,scare:2,flash:false,name:''},store.get());const calm=()=>opt.scare==1;
-const touch=matchMedia('(pointer:coarse)').matches; if(touch)document.body.classList.add('touch');
+/* 裝置：看最後一次是用手指還是滑鼠鍵盤，畫面提示跟著換 */
+let touch=matchMedia('(pointer:coarse)').matches,freeLook=()=>false;if(touch)document.body.classList.add('touch');
+const onTouch=[],setTouch=v=>{if(v==touch)return;touch=v;document.body.classList.toggle('touch',v);G.lab=null;onTouch.forEach(f=>f());if(v&&document.pointerLockElement)document.exitPointerLock()};
+const Lk={no:!HTMLElement.prototype.requestPointerLock,ever:false,t:-1e9,off:0,k:null,h:''};
+addEventListener('pointerdown',e=>{Lk.t=performance.now();setTouch(e.pointerType=='touch'||e.pointerType=='pen')},true);
+addEventListener('keydown',e=>{if(e.target.tagName!='INPUT'&&/^(Key|Arrow|Digit|Numpad|Space|Escape|Shift)/.test(e.code))setTouch(false)},true);
+document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement)Lk.ever=true});
+document.addEventListener('pointerlockerror',()=>{if(!Lk.ever&&performance.now()-Lk.t<600)Lk.no=true});
+addEventListener('click',e=>{if(e.target.closest?.('#hud'))document.activeElement?.blur?.()},true);
+const lockOn=()=>{if(touch||Lk.no||freeLook())return;try{$('c').requestPointerLock()?.catch?.(()=>{})}catch{}};
+/* 需要點按鈕的時候，一定把游標還給玩家；左下角的操作提示也跟著狀況換 */
+const cursorTick=dt=>{const l=!!document.pointerLockElement,play=G.mode=='play',fr=freeLook();if(l&&(fr||!['play','cut','ride'].includes(G.mode)))document.exitPointerLock();
+  const e=$('keys');if(!e||touch)return;e.style.visibility=play?'':'hidden';Lk.k??=e.textContent;Lk.off=play&&!l&&!fr?Lk.off+dt:0;const h=typeof fr=='string'?fr:Lk.no?Lk.k.replace(/移動滑鼠|滑鼠(?= 轉頭)/,'按住滑鼠拖曳').replace(/ ?或(滑鼠)?左鍵/,''):Lk.off>.6?'點一下畫面，移動滑鼠就能看四周　'+Lk.k.replace(/　?移動滑鼠 看(四周)?　?|　?滑鼠 轉頭/,''):Lk.k;if(h!=Lk.h)e.textContent=Lk.h=h};
+/* 選項都可以按數字鍵；要打字的時候按 Enter 送出 */
+addEventListener('keydown',e=>{if(e.isComposing||e.keyCode==229||e.ctrlKey||e.metaKey||e.altKey)return;const c=document.querySelector('#choice.on');if(e.target.tagName=='INPUT'){if(e.key=='Enter'&&c?.contains(e.target)){e.preventDefault();c.querySelector('#cb button').click()}return}
+  const m=/^(?:Digit|Numpad)([1-9])$/.exec(e.code);if(!m||e.repeat||c?.querySelector('input'))return;const b=document.querySelectorAll('#choice.on #cb button,#hud.on #acts:not([hidden]) button,#hud.on #rv:not([hidden]) #rb button')[m[1]-1];if(b){e.preventDefault();b.click()}});
+document.head.insertAdjacentHTML('beforeend',`<style>body:not(.touch) #acts{bottom:52px}#acts,#rb,#cb{counter-reset:n}:is(#acts,#rb,#cb) button{counter-increment:n}body:not(.touch) :is(#acts,#rb,#cb) button::before{content:counter(n);display:inline-block;min-width:1.5em;margin-right:.5em;border:1px solid currentColor;border-radius:3px;font-size:.78em;line-height:1.5;text-align:center;opacity:.7}body:not(.touch) #cb:has(input) button::before,body:not(.touch) #ci:not(:empty)+#cb button::before{content:none}body:not(.touch) :is(#horn,#slow,#eye)::after{display:block;font-size:13px;line-height:1.3;letter-spacing:0;opacity:.75}body:not(.touch) #horn::after{content:'空白鍵'}body:not(.touch) #slow::after{content:'S 鍵'}body:not(.touch) #eye::after{content:'Q 或右鍵'}body:not(.touch) #ans::before{content:'R　'}.rev #keys{display:none}</style>`);
 
 /* ───────── 材質：全部用程式畫 ───────── */
 const N=512;
@@ -713,13 +729,13 @@ const ODD=[
  {id:'mir',lv:2,p:[-3.55,2.5,-190],on:()=>W.feat.mir.material=W.m.mir1,off:()=>W.feat.mir.material=W.m.mir0,t:'凸面鏡裡照出來的，不是你的車。'},
  {id:'flow',lv:2,p:[3.95,1.5,-204],on:()=>W.feat.flow.visible=true,off:()=>W.feat.flow.visible=false,t:'消火栓上面，放了一束白菊花。'},
  {id:'belt',lv:3,car:true,on:()=>{C.b1.visible=true;C.b0.visible=false},off:()=>{C.b1.visible=false;C.b0.visible=true},t:'後座的安全帶，自己扣上了。'}];
-const VM=[()=>`「喂？${name()}喔……是我啦。」`,()=>'「你在忙喔？沒關係，我講一下就好。」',()=>'「醫生今天有來。\n以前那個林小姐，說下禮拜再來陪我講話，\n三年了，都沒來。」',()=>'「外面在下雨，你開車慢慢開。」',()=>'「我這邊都收好了。衣服也摺好了。」',()=>'「你忙，沒關係。\n回來的時候，跟我說一聲就好。」'];
+const VM=[()=>`「喂？${name()}喔……是媽媽啦。」`,()=>'「你在忙喔？沒關係，我講一下就好。」',()=>'「以前有個護理師林小姐，常來病房陪我講話。\n她說下禮拜再來，結果三年了，都沒來。」',()=>'「外面在下雨，你下班開車慢慢開。」',()=>'「我東西都收好了，衣服也摺好了。\n等你忙完，來接我回家。」',()=>'「你忙，沒關係。\n來接我的時候，喊我一聲就好。」'];
 const maxMiss=()=>[0,6,4,3][opt.hard];
 function setKm(){const m=600-100*G.found;W.feat.km.material=W.m['km'+m]||=signM(kmTex(m+' 公尺'),.16)}
 function newLap(first){ODD.forEach(o=>o.off());G.hit=false;G.odd=null;setKm();lampU.dead.value=Math.min(.6,G.miss*.13);
   if(G.lap>0&&G.found<6&&!G.final){let pool=ODD.filter(o=>o.lv<=[0,1,2,3][opt.hard]&&!G.used.includes(o.id));if(!pool.length){G.used=G.used.slice(-2);pool=ODD.filter(o=>o.lv<=opt.hard&&!G.used.includes(o.id))}G.odd=pool[Math.random()*pool.length|0];G.used.push(G.odd.id);G.odd.on();G.rung=false}
   const l=G.miss;G.lady.position.set([3.75,3.0,2.0,1.1,.3,0,0][Math.min(6,l)],l<2?.22:0,-226);G.lady.rotation.y=l?0:Math.PI*.0;G.lady.visible=!G.final;G.gone=false}
-function endLap(){G.lap++;if(G.lap==2)soon(10,()=>say('收音機：「……舊校舍拆除工程，\n今天早上臨時喊停，原因不明……」',5));if(G.lap==1){for(const c of W.copies)c.visible=true;W.out.visible=false;say('導航：前方直行，600 公尺後抵達出口。\n……你剛剛不是已經開過這裡了嗎？',5.5);soon(6,()=>say('每繞一圈，會有一個地方不一樣。\n看著它，按喇叭。',6));store.set({lap:1})}
+function endLap(){G.lap++;if(G.lap==1)G.boost=1;if(G.lap==2)soon(10,()=>say('收音機：「……舊校舍拆除工程，\n今天早上臨時喊停，原因不明……」',5));if(G.lap==1){for(const c of W.copies)c.visible=true;W.out.visible=false;say('導航：前方直行，600 公尺後抵達出口。\n……你剛剛不是已經開過這裡了嗎？',5.5);soon(6,()=>say('每繞一圈，會有一個地方不一樣。\n看著它，按喇叭。',6));store.set({lap:1})}
   else if(G.odd&&!G.hit){G.miss++;const o=G.odd;if(opt.hard<3)say('剛才'+o.t,5);else say('你漏看了什麼。',3);sfx('low');if(G.miss>=maxMiss()){caught();return}scare()}
   if(G.found>=6&&!G.final){G.final=true;finalLap()}
   newLap()}
@@ -730,7 +746,7 @@ const look=()=>vd.set(0,0,-1).applyQuaternion(cam.quaternion);
 function aimed(o){if(o.car){look();return vd.z>.35||(()=>{C.mir.getWorldPosition(vp).sub(cam.position).normalize();return vp.dot(vd)>.93})()}const dz=G.z-o.p[2];if(dz<-5||dz>46)return false;vp.set(bendX(o.p[0],o.p[2]),o.p[1],o.p[2]).sub(cam.position).normalize();return vp.dot(look())>Math.cos(touch?.44:.36)}
 let hornT=-9;
 function horn(){if(G.mode!='play'||clock-hornT<.5)return;hornT=clock;sfx('horn',null,.55);$('horn').classList.add('hit');setTimeout(()=>$('horn').classList.remove('hit'),260);if(G.final||G.lap<1||!G.drive)return;
-  if(G.odd&&!G.hit&&aimed(G.odd)){G.hit=true;G.found++;G.miss=Math.max(0,G.miss-(opt.hard<3?1:0));lampU.dead.value=Math.min(.6,G.miss*.13);G.flash=1;const k=G.found-1,g=G.gen;soon(.7,async()=>{sfx('nav',null,.8);say(G.odd?.t||'',3.4);await wait(3.6);if(!alive(g))return;G.vm=clock+7;sfx('voice',null,.8,7+k);say('語音留言：'+VM[k](),6.5);if(k==0){await wait(7);if(alive(g))say('出口近了 100 公尺。',3)}});store.set({lap:1,found:G.found})}
+  if(G.odd&&!G.hit&&aimed(G.odd)){G.hit=true;G.found++;G.miss=Math.max(0,G.miss-(opt.hard<3?1:0));lampU.dead.value=Math.min(.6,G.miss*.13);G.flash=1;const k=G.found-1,g=G.gen;soon(.7,async()=>{sfx('nav',null,.8);say(G.odd?.t||'',3.4);await wait(3.6);if(!alive(g))return;if(k==0){say('手機自己播出一通語音留言。\n媽媽住院的時候打給你，你在工地忙，沒有接到。',5.6);await wait(5.8);if(!alive(g))return}G.vm=clock+7;sfx('voice',null,.8,7+k);say('媽媽的語音留言：\n'+VM[k](),6.5);if(k==0){await wait(7);if(alive(g))say('出口近了 100 公尺。',3)}});store.set({lap:1,found:G.found})}
   else if(!G.hit){G.wrong=(G.wrong||0)+1;soon(1.1,()=>{sfx('horn',at3(0,1.5,G.z-34),1.4,.9);say(['回音比你多按了一下。','有人回按了一聲。','喇叭聲，從後座傳來。'][Math.min(2,G.wrong-1)],3)});if(G.wrong>1||opt.hard>1){G.miss=Math.min(maxMiss()-1,G.miss+(opt.hard>2?1:.5));lampU.dead.value=Math.min(.6,G.miss*.13)}}}
 /* 驚嚇 */
 function scare(){const s=opt.scare;if(s<2)return;soon(rnd(9,4),()=>{const c=[slap];if(s>1)c.push(blackout);if(s>2)c.push(mirFace,mirFace);c[Math.random()*c.length|0]()})}
@@ -743,29 +759,32 @@ async function caught(){G.mode='cut';rel();const g=G.gen;lampU.k.value=.03;L.hea
 /* ───────── 結局 ───────── */
 function finalLap(){const g=G.gen;soon(5,()=>say('導航：您已抵達出口。',3.5));(async()=>{while(alive(g)&&G.z>-118)await wait(.2);if(!alive(g))return;G.drive=false;sfx('out',null,.6);say('引擎熄火了。',3);G.alarm=2;
   G.lady.position.set(0,0,-118-26);G.lady.visible=true;await wait(3.5);for(let i=0;i<34&&alive(g);i++){lampU.far.value=lerp(150,24,i/33);if(i%4==0)sfx('click',at3(0,3,G.z-lampU.far.value),.7);await wait(.13)}
-  if(!alive(g))return;G.mode='cut';rel();$('black').style.transition='opacity 1.2s';$('black').style.opacity=.82;await wait(1);await lines('三個月前，你捧著她，走過這條隧道。',3.4);await lines('旁邊的人提醒你，過山洞要喊一聲，\n不然她會跟丟。',4);await lines('那時候，你在講工地的電話。',3);await lines('「拆掉就好，」你說，\n「裡面不用看。」',3.6);if(!alive(g))return;G.mode='play';grab();black(.0,1.6);$('black').style.opacity=0;$('horn').hidden=$('slow').hidden=true;G.choose=true;say('後座的警示音，還在響。',5);G.alarm=.5;G.alarmGap=3.2;
-  $('keys').hidden=true;acts([['踩油門',()=>endA()],['倒車',()=>endB()]])})()}
+  if(!alive(g))return;G.mode='cut';rel();$('black').style.transition='opacity 1.2s';$('black').style.opacity=.82;await wait(1);await lines('你想起來了。\n三個月前，你捧著媽媽的骨灰罈回家，\n車子就是經過這條隧道。',4.6);await lines('親戚提醒你：「過山洞要喊她一聲，\n叫她跟上，不然她會迷路。」',4.4);await lines('可是你正在講工地的電話。\n「拆掉就好，」你對電話說，「裡面不用看。」',4.4);await lines('你忘了喊她。\n所以媽媽一直留在這條隧道裡，等你回來。',4.4);if(!alive(g))return;G.mode='play';grab();black(.0,1.6);$('black').style.opacity=0;$('horn').hidden=$('slow').hidden=true;G.choose=true;say('媽媽站在車子前面。\n後座的安全帶警示音，還在響。',5);G.alarm=.5;G.alarmGap=3.2;
+  mX=0;acts([['踩油門',()=>endA()],['倒車',()=>endB()]])})()}
 function acts(a){const e=$('acts');e.hidden=!a;if(a)e.replaceChildren(...a.map(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(G.mode!='play')return;acts(null);G.choose=false;f()};return b}))}
 async function fin(k,t,p){const ends=[...new Set([...(store.get().ends||[]),k])];store.set({ends,lap:0,found:0});show('hud',0);$('eh').textContent=t;$('ep').textContent=p;$('es').textContent=`已見過的結局 ${ends.length}／3`+(ends.includes('C')?'':'　警示音響的時候，先看看是哪裡在響。');G.mode='end';show('end')}
-async function endA(){const g=G.gen;G.mode='cut';rel();G.aim={x:-.38,y:1.1,z:-9,k:3};sfx('horn',null,.6,1.6);G.drive=true;G.boost=2.3;lampU.far.value=999;await wait(1.2);G.lady.wave=1;await lines('她沒有讓開，只是把手舉起來，\n揮了一下。',2.4);if(!alive(g))return;await black(1,.3);G.lady.visible=false;sfx('pass');await lines('出口的光就在前面。你開了出去。',3.2);await lines('導航：前方直行，600 公尺後抵達出口。',3.4);if(alive(g))fin('A','結局：趕路','她站在更遠的地方，還在原地等你。')}
-async function endB(){const g=G.gen;G.mode='cut';rel();G.aim={x:.25,y:1.12,z:6,k:3};await wait(1);G.drive=true;G.boost=-1;lampU.far.value=999;await wait(3);await lines('倒車燈照不到任何人。\n你一路退，退到了雨裡。',3.4);if(!alive(g))return;await black(1,1.4);if(alive(g))fin('B','結局：回頭','你平安到家了。只是後來每次過隧道，後座的警示音都會響，響到出口才停。')}
+async function endA(){const g=G.gen;G.mode='cut';rel();G.aim={x:-.38,y:1.1,z:-9,k:3};sfx('horn',null,.6,1.6);G.drive=true;G.boost=2.3;lampU.far.value=999;await wait(1.2);G.lady.wave=1;await lines('媽媽沒有讓開。\n她只是舉起手，對你揮了一下。',2.8);if(!alive(g))return;await black(1,.3);G.lady.visible=false;sfx('pass');await lines('出口的光就在前面。你開了出去。',3.2);await lines('導航：前方直行，600 公尺後抵達出口。',3.4);if(alive(g))fin('A','結局：趕路','你又一次把媽媽留在隧道裡。她站在更遠的地方，還在原地等你。')}
+async function endB(){const g=G.gen;G.mode='cut';rel();G.aim={x:.25,y:1.12,z:6,k:3};await wait(1);G.drive=true;G.boost=-1;lampU.far.value=999;await wait(3);await lines('倒車燈照不到任何人。\n你一路退，退到了雨裡。',3.4);if(!alive(g))return;await black(1,1.4);if(alive(g))fin('B','結局：回頭','你平安到家了，可是媽媽沒有跟著你出來。後來每次過隧道，後座的警示音都會響，響到出口才停。')}
 const maA=v=>{for(const k in G.ma.M){const m=G.ma.M[k];m.opacity=v;m.alphaTest=Math.max(.01,.42*v)}};
-async function endC(){const g=G.gen;G.mode='cut';rel();G.aim={x:.62,y:1,z:1.1,k:4};sfx('door',at3(.8,1,G.z+1),.8);await wait(1.2);await black(1,.5);await lines('你下了車，走到後面，\n把後座的門打開。',3);G.aim={x:.3,y:1.05,z:1.2,k:30};await wait(.4);await black(0,1);if(!alive(g))return;$('call').hidden=false;G.mode='call';G.callP=0;const T0='媽，過山洞了，跟好。';while(alive(g)&&G.callP<1){$('call').style.setProperty('--p',G.callP*100+'%');const n=Math.round(G.callP*T0.length);if($('call').dataset.n!=n){$('call').dataset.n=n;$('call').innerHTML=n?T0.slice(0,n):'……';$('call').insertAdjacentHTML('beforeend','<small>按住，喊她一聲</small>')}await wait(.04)}
+async function endC(){const g=G.gen;G.mode='cut';rel();G.aim={x:.62,y:1,z:1.1,k:4};sfx('door',at3(.8,1,G.z+1),.8);await wait(1.2);await black(1,.5);await lines('你下了車，走到後面，\n把後座的門打開。',3);G.aim={x:.3,y:1.05,z:1.2,k:30};await wait(.4);await black(0,1);if(!alive(g))return;$('call').hidden=false;G.mode='call';G.callP=0;const T0='媽，過山洞了，跟好。';while(alive(g)&&G.callP<1){$('call').style.setProperty('--p',G.callP*100+'%');const n=Math.round(G.callP*T0.length);if($('call').dataset.n!=n){$('call').dataset.n=n;$('call').innerHTML=n?T0.slice(0,n):'……';$('call').insertAdjacentHTML('beforeend','<small>'+(touch?'按住這裡，喊她一聲':'按住空白鍵，或用滑鼠按住這裡，喊她一聲')+'</small>')}await wait(.04)}
   if(!alive(g))return;$('call').hidden=true;G.mode='cut';G.alarm=999;G.lady.visible=false;await wait(1.4);G.sagT=1;sfx('creak',at3(.3,.5,G.z+1),.7);await wait(1.6);sfx('click',at3(.3,.6,G.z+1),1.2);C.b1.visible=true;C.b0.visible=false;G.aim={x:.30,y:1.0,z:1.05,k:3};G.ma.position.set(.24,.03,G.z+1.10);G.ma.head.rotation.y=.42;G.ma.visible=true;for(let i=0;i<=24;i++){maA(i/24);await wait(.05)}say('警示音停了。',3);await wait(3.2);for(let i=24;i>=0;i--){maA(i/24);await wait(.05)}G.ma.visible=false;G.aim={x:-.38,y:1.15,z:-9,k:1.6};lampU.dead.value=0;for(let i=0;i<20&&alive(g);i++){lampU.far.value=lerp(24,240,i/19);sfx('bell',at3(0,3,G.z-lampU.far.value*.4),.35);await wait(.2)}
-  W.copies[1].visible=false;W.out2.visible=W.glow.visible=true;G.out=true;sfx('nav');await wait(1);G.drive=true;G.boost=1.15;G.mode='ride';soon2(2,()=>say('「外面還在下雨嗎？」',3.5));soon2(8,()=>say('雨停了，媽。',3.5));while(alive(g)&&G.z>-LEN-46)await wait(.2);if(!alive(g))return;await lines('「媽，過橋了。」',2.4);await lines('「媽，快到了。」',2.6);await black(1,2.2);await lines('後照鏡裡沒有人。\n但是後座的安全帶，一直是扣好的。',4.4);await lines('座位上留著一把黑紙傘。\n傘柄綁著一張單子：\n林記糊紙，第四十六號，阿滿。',4);if(alive(g))fin('C','真結局：到了','她從小就教你們兄妹：走散了不要亂跑，留在原地，我會來找你。妹妹聽了。媽媽自己，也聽了。')}
+  W.copies[1].visible=false;W.out2.visible=W.glow.visible=true;G.out=true;sfx('nav');await wait(1);G.drive=true;G.boost=1.15;G.mode='ride';soon2(2,()=>say('媽媽坐在後座，問你：\n「外面還在下雨嗎？」',3.8));soon2(8,()=>say('雨停了，媽。',3.5));while(alive(g)&&G.z>-LEN-46)await wait(.2);if(!alive(g))return;await lines('這次你一路喊著她回家。\n「媽，過橋了。」',3);await lines('「媽，快到了。」',2.6);await black(1,2.2);await lines('後照鏡裡沒有人。\n但是後座的安全帶，一直是扣好的。',4.4);await lines('座位上留著一把黑紙傘，是爸爸生前替她糊的。\n傘柄綁著單子：林記糊紙，第四十六號，阿滿。',4.8);if(alive(g))fin('C','真結局：到了','她從小就教你們兄妹：走散了不要亂跑，留在原地，我會來找你。妹妹小雨聽了，在學校等到最後。媽媽自己也聽了，在隧道裡等到了你。')}
 const soon2=(s,f)=>{const g=G.gen;wait(s).then(()=>alive(g)&&f())};
 /* ───────── 操作與介面 ───────── */
 let locked=false;const drag={};const rel=()=>{G.slow=false;if(document.pointerLockElement)document.exitPointerLock()};
-function grab(){if(touch||G.mode!='play')return;try{const p=$('c').requestPointerLock?.();p?.catch?.(()=>{})}catch{}}
-document.addEventListener('pointerlockchange',()=>{const l=!!document.pointerLockElement;if(locked&&!l&&G.mode=='play'&&!G.choose)pause();locked=l});
+function grab(){if(G.mode=='play')lockOn()}
+freeLook=()=>G.mode=='play'&&G.choose&&'滑鼠移到畫面左右兩邊，可以轉頭看四周';
+let mX=0;addEventListener('pointermove',e=>{if(e.pointerType=='mouse')mX=e.clientX/innerWidth*2-1});const side={};
+const edgeLook=dt=>{if(touch||locked||!freeLook())return;const a=drag.id!=null?0:Math.sign(mX)*Math.max(0,Math.abs(mX)-.55)/.45,k=(side.r?1:0)-(side.l?1:0);turn((k||a)*dt,0,1.9)};
+document.addEventListener('pointerlockchange',()=>{const l=!!document.pointerLockElement;if(locked&&!l&&G.mode=='play'&&!G.choose&&!touch)pause();locked=l});
 const canLook=()=>G.mode=='play'||G.mode=='ride';
 const turn=(x,y,s)=>{G.yaw=clamp(G.yaw-x*s*opt.sens,-2.95,2.95);G.pitch=clamp(G.pitch-y*s*opt.sens,-.75,.75)};
 addEventListener('mousemove',e=>{if(canLook()&&locked)turn(e.movementX,e.movementY,.0022)});
-$('c').addEventListener('pointerdown',e=>{if(!canLook())return;if(locked){horn();return}drag.id=e.pointerId;drag.x=e.clientX;drag.y=e.clientY;if(e.pointerType!='touch'&&!G.choose)grab()});
+$('c').addEventListener('pointerdown',e=>{if(!canLook())return;if(locked){horn();return}drag.id=e.pointerId;drag.x=e.clientX;drag.y=e.clientY;if(e.pointerType!='touch')grab()});
 addEventListener('pointermove',e=>{if(e.pointerId===drag.id&&canLook()&&!locked){turn(e.clientX-drag.x,e.clientY-drag.y,.0056);drag.x=e.clientX;drag.y=e.clientY}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerId===drag.id)drag.id=null;G.hold=false});
-addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.code=='Space'){if(G.mode=='call'){G.hold=true;e.preventDefault()}else if(G.mode=='play'){e.preventDefault();if(!e.repeat)horn()}}if(e.code=='KeyS'||e.code=='ArrowDown')G.slow=true;if(e.repeat)return;if(e.code=='Escape'||e.code=='KeyP'){if(G.mode=='play')pause();else if(G.mode=='pause')resume()}});
-addEventListener('keyup',e=>{if(e.code=='KeyS'||e.code=='ArrowDown')G.slow=false;if(e.code=='Space')G.hold=false});
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.code=='Space'){if(G.mode=='call'){G.hold=true;e.preventDefault()}else if(G.mode=='play'){e.preventDefault();if(!e.repeat)horn()}}if(e.code=='KeyS'||e.code=='ArrowDown')G.slow=true;if(e.code=='KeyA'||e.code=='ArrowLeft')side.l=1;if(e.code=='KeyD'||e.code=='ArrowRight')side.r=1;if(e.repeat)return;if(e.code=='Escape'||e.code=='KeyP'){if(G.mode=='play')pause();else if(G.mode=='pause')resume()}});
+addEventListener('keyup',e=>{if(e.code=='KeyS'||e.code=='ArrowDown')G.slow=false;if(e.code=='Space')G.hold=false;if(e.code=='KeyA'||e.code=='ArrowLeft')side.l=0;if(e.code=='KeyD'||e.code=='ArrowRight')side.r=0});
 $('horn').addEventListener('pointerdown',e=>{e.stopPropagation();horn()});$('call').addEventListener('pointerdown',e=>{e.stopPropagation();G.hold=true});
 {const s=$('slow');s.addEventListener('pointerdown',e=>{G.slow=true;e.stopPropagation();try{s.setPointerCapture(e.pointerId)}catch{}});for(const n of['pointerup','pointercancel','lostpointercapture'])s.addEventListener(n,()=>G.slow=false)}
 $('pz').onclick=()=>pause();addEventListener('contextmenu',e=>e.preventDefault());
@@ -779,7 +798,7 @@ function resume(){show('pause',0);A.c?.resume();if(from=='play'){G.mode='play';g
 $('res').onclick=resume;$('quit').onclick=()=>{show('pause',0);A.c?.resume();title()};$('again').onclick=()=>{show('end',0);title()};
 $('set').onclick=()=>{from='title';$('ph').textContent='設定';G.mode='pause';$('quit').hidden=true;show('pause')};
 /* 玩法 */
-const HOW=["你在開車，車子會自己往前走。{拖著畫面|移動滑鼠}可以轉頭看四周。", "進山洞的第一圈，一切正常。先記住山洞和車子裡原本的樣子。", "從第二圈開始，每一圈會有一個地方跟原本不一樣。找到了就看著它，按{「喇叭」|空白鍵}。", "每找對一次，離出口就近 100 公尺。漏看太多次，會有東西上車。", "來不及看的時候，按住{「慢行」| S 鍵}，車子會開慢一點。"];let howCb=null;$('how').querySelector('ol').replaceChildren(...HOW.map(t=>{const l=document.createElement('li');l.textContent=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>touch?a:b);return l}));
+const HOW=["你在開車，車子會自己往前走。{拖著畫面|移動滑鼠}可以轉頭看四周。", "進山洞的第一圈，一切正常。先記住山洞和車子裡原本的樣子。", "從第二圈開始，每一圈會有一個地方跟原本不一樣。找到了就看著它，按{「喇叭」|空白鍵}。", "每找對一次，離出口就近 100 公尺。漏看太多次，會有東西上車。", "來不及看的時候，按住{「慢行」| S 鍵}，車子會開慢一點。"];let howCb=null;const howTx=()=>$('how').querySelector('ol').replaceChildren(...HOW.map(t=>{const l=document.createElement('li');l.textContent=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>touch?a:b);return l}));howTx();onTouch.push(howTx);
 const howTo=f=>{howCb=f;show('how');$('how').scrollTop=0;$('howok').focus({preventScroll:true})},howFirst=f=>store.get().how?f():howTo(()=>{store.set({how:1});f()});$('howok').onclick=()=>{show('how',0);const f=howCb;howCb=null;f?.()};$('howb').onclick=()=>howTo(null);
 addEventListener('keydown',e=>{if(!$('how').classList.contains('on'))return;e.stopImmediatePropagation();if(e.code=='Escape'){e.preventDefault();$('howok').click()}},true);
 $('new').onclick=()=>{audioInit();engine();A.c?.resume();show('title',0);show('intro');$('nm').value=opt.name};$('back1').onclick=()=>{show('intro',0);show('title')};
@@ -791,7 +810,7 @@ function reset(){G.gen++;timers.length=0;Object.assign(G,{lap:0,found:0,miss:0,o
 function title(){reset();G.mode='title';G.lady.position.set(.7,0,-7);show('hud',0);show('title');const s=store.get();$('cont').hidden=!(s.lap>0);$('cont').textContent=`回到隧道（出口 ${600-100*(s.found||0)} 公尺）`}
 async function start(lap,found=0){show('title',0);show('intro',0);reset();const g=G.gen;show('hud');G.mode='play';G.drive=true;grab();
   if(lap){G.lap=1;G.found=found;G.z=-1;W.copies[2].visible=true;W.out.visible=false;newLap();say('看著不一樣的地方，按喇叭。',5);return}
-  G.ma.visible=false;G.lady.visible=false;say('兒子早上打來一通電話。\n你一整天，什麼事都做不了。',3.7);soon(4,()=>{sfx('beep');say('後座安全帶未繫。',3)});soon(7.5,()=>say('後座沒有人。',3));soon(12,()=>{G.lady.visible=true;G.lady.position.set(3.75,.22,-226);say('先記住這條隧道的樣子。',4.5)})}
+  G.boost=.72;G.ma.visible=false;G.lady.visible=false;say('三個月前，媽媽在山另一邊的醫院過世了。\n今天晚上，你一個人開車回老家。',5);soon(5.3,()=>say('早上兒子從老家打電話來，說終於有人承認，\n當年是誰害死了你妹妹。你想回去問清楚。',5.6));soon(11.4,()=>{sfx('beep');say('車子響起警示音：後座安全帶未繫。',3)});soon(14.8,()=>say('可是車上只有你一個人，後座是空的。',3.2));soon(18.4,()=>{G.lady.visible=true;G.lady.position.set(3.75,.22,-226);say('先記住這條隧道的樣子。',4.5)})}
 /* 引擎、雨聲 */
 const E={};function engine(){if(!A.on||E.g)return;const c=A.c,mkn=(type,f,q)=>{const s=c.createBufferSource();s.buffer=A.nb;s.loop=true;const b=c.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;const g=c.createGain();g.gain.value=0;s.connect(b);b.connect(g);g.connect(A.out);s.start();return{g:g.gain,f:b.frequency}};E.g=mkn('lowpass',110,2);E.tire=mkn('bandpass',480,.6);E.o=c.createOscillator();E.o.type='sawtooth';const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=130;E.og=c.createGain();E.og.gain.value=0;E.o.connect(lp);lp.connect(E.og);E.og.connect(A.out);E.o.start()}
 /* 螢幕 */
@@ -801,7 +820,7 @@ let scr=0;function screens(){const t=U.t.value;{const g=C.gt[1];g.fillStyle='#03
     else{g.strokeStyle='#2f9d6b';g.lineWidth=46;g.lineCap='round';g.beginPath();g.moveTo(180,720);g.lineTo(180,330);g.stroke();g.fillStyle='#fff';g.beginPath();g.moveTo(180,470);g.lineTo(214,550);g.lineTo(180,530);g.lineTo(146,550);g.fill();g.fillStyle='#1f7a55';g.fillRect(0,0,360,170);g.fillStyle='#fff';g.font=`700 60px ${SFN}`;g.fillText(G.z>0?'60 公尺':(600-100*G.found)+' 公尺',180,82);g.font=`500 32px ${SFN}`;g.fillText(G.z>0?'進入隧道':'直行到出口',180,136);g.fillStyle='#0d1417';g.fillRect(0,620,360,100);g.fillStyle='#dfe8ea';g.font=`500 32px ${SFN}`;g.fillText('老家　1 小時 12 分',180,682)}C.pTex.needsUpdate=true}}
 /* ───────── 每一格 ───────── */
 const L={};let last=0,fT=0,fN=0,frame=0,passI=0,hb=0,amb=5;const cA=new T.Color(),cB=new T.Color();
-function tick(dt){U.t.value+=dt;if(G.mode!='pause')clock+=dt;const t=U.t.value;for(let i=timers.length-1;i>=0;i--)if(timers[i][0]<=clock){const[,r]=timers.splice(i,1)[0];r()}if(subT&&clock>subT){$('sub').style.opacity=0;subT=0}
+function tick(dt){cursorTick(dt);edgeLook(dt);U.t.value+=dt;if(G.mode!='pause')clock+=dt;const t=U.t.value;for(let i=timers.length-1;i>=0;i--)if(timers[i][0]<=clock){const[,r]=timers.splice(i,1)[0];r()}if(subT&&clock>subT){$('sub').style.opacity=0;subT=0}
   const run=G.mode!='pause';
   /* 車速與位置 */
   const base=[0,8,9.6,11][opt.hard],want=G.drive?base*(G.boost||1)*(G.slow&&G.mode=='play'?.42:1):0;if(run){G.v+=(want-G.v)*Math.min(1,dt*(want?.9:1.4));G.z-=G.v*dt;if(G.z<-LEN&&!G.out&&G.mode!='title'){G.z+=LEN;if(G.lap==0)W.copies[2].visible=true;endLap()}}
@@ -816,7 +835,7 @@ function tick(dt){U.t.value+=dt;if(G.mode!='pause')clock+=dt;const t=U.t.value;f
   la.rotation.y=Math.atan2(cam.position.x-la.position.x,cz-la.position.z);if(la.visible){const y=la.position;la.updateMatrixWorld()}
   G.back.position.set(.5,0,cz+Math.max(4.6,15-G.miss*3));G.back.rotation.y=Math.PI;G.seat.position.set(.12,-.22,cz+.98);G.pop.position.set(.2,-.28,cz-.42);G.pop.rotation.y=Math.atan2(cam.position.x-.2,cam.position.z-(cz-.42));
   /* 選擇：回頭看後座才會出現第三個 */
-  if(G.choose&&!G.third){look();if(vd.z>.45){G.third=true;acts([['踩油門',endA],['倒車',endB],['打開後座的門',endC]]);say('是後座。一直都是後座。',4)}}if(!G.choose)G.third=false;
+  if(G.choose&&!G.third){look();if(vd.z>.45){G.third=true;acts([['踩油門',endA],['倒車',endB],['打開後座的門',endC]]);say('警示音一直在提醒你，後座有人。\n媽媽想上車，跟你回家。',4.6)}}if(!G.choose)G.third=false;
   if(G.mode=='call'){G.callP=clamp(G.callP+dt*(G.hold?.26:-.18));if(G.hold&&Math.random()<dt*4)sfx('voice',null,.25,1)}
   /* 燈光 */
   const inT=cz<4&&cz>-LEN-(G.out?0:999),near=-(Math.round((-cz-5)/10)*10+5);for(let i=0;i<3;i++){const l=L.p[i],z=near-(i-1)*10-0;l.position.set(bendX(i%2?1.5:-1.5,z),3.7,z);l.intensity=(cz<14&&z<0&&(!G.out||z>-LEN)?1:0)*lampOnJS(z,t)*lampU.k.value*20}if(cz>4&&G.mode!='x'){const l=L.p[1];l.position.set(0,6.2,2.6);l.distance=17;l.intensity=70*(.92+.08*Math.sin(t*13)*Math.sin(t*5.1))}else L.p[1].distance=11;

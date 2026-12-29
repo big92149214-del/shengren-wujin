@@ -95,7 +95,7 @@ let sel=-1,selT=0;const pick=i=>{sel=Math.max(0,Math.min(us.length-1,i));selT=pe
 hall.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);
 let wa=0,wt=0;hall.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;e.preventDefault();const n=performance.now();if(n-wt>220)wa=0;wa+=e.deltaY;wt=n;if(Math.abs(wa)>50&&n>selT-450){pick(cur+Math.sign(wa));wa=0}},{passive:false});
 nav.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
-addEventListener('keydown',e=>{if(inside)return;if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();pick(cur+(e.key=='ArrowRight'?1:-1))}});
+addEventListener('keydown',e=>{if(inside)return;if(e.key=='Enter'&&!e.target.closest('button')){us[cur].querySelector('button')?.click();return}if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();pick(cur+(e.key=='ArrowRight'?1:-1))}});
 /* 敲門聲 */
 let ac;const thud=n=>{try{ac||=new(window.AudioContext||window.webkitAudioContext)();ac.resume();for(let i=0;i<n;i++){const t=ac.currentTime+.02+i*.42,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(46,t+.16);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.7,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.3)}}catch{}};
 /* 出現時的聲音 */
