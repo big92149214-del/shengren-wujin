@@ -145,9 +145,12 @@ const SURF={
   teal:()=>surf((x,y,i,o)=>{const a=n1[i],b=n2[i];const p=clamp((b-.55+(a-.5)*.8)*16);const k=.6+n3[i]*.5;rgb(o,lerp(38,112,p),lerp(70,102,p),lerp(66,82,p),k,(1-p)*.5+n3[i]*.2)},2),
   tile:()=>surf((x,y,i,o)=>{const s=128,cx=x/s|0,cy=y/s|0,fx=x%s,fy=y%s,e=Math.min(fx,fy,s-fx,s-fy),v=((cx*7+cy*13)%5)/5;const j=clamp((e-1.5-n3[i]*3)/3);const k=(.5+v*.22+n2[i]*.6)*(j*.75+.25);rgb(o,138,66,46,k*(1-clamp((n1[i]-.5)*3)*.5),j*.8+n2[i]*.25)},2.4),
   stone:()=>surf((x,y,i,o)=>{const w=256,h=128,r=y/h|0,xx=(x+(r%2)*128)%w,fy=y%h,e=Math.min(xx,fy,w-xx,h-fy);const j=clamp((e-2-n3[i]*5)/5);const m=clamp((n1[i]-.48)*6);const k=(.4+n2[i]*.7)*(j*.7+.3);rgb(o,lerp(92,58,m),lerp(92,78,m),lerp(88,48,m),k,j*.9+n2[i]*.6)},2.2),
-  wood:()=>surf((x,y,i,o)=>{const p=x/128|0,fx=x%128,e=Math.min(fx,128-fx);const g=at(n2,(x*5+p*177),(y>>3)+p*91),g2=at(n3,x*3+p*31,y>>4);const j=clamp((e-1)/3);const k=(.35+g*.75+g2*.25+((p*37)%4)*.05)*(j*.7+.3);rgb(o,104,66,40,k,j*.7+g*.5)},1.6),
-  dark:()=>surf((x,y,i,o)=>{const g=at(n2,x*4,y>>3),g2=at(n3,x*3,y>>4);rgb(o,72,34,22,.45+g*.75+g2*.2,g*.5+g2*.3)},1.4),
-  red:()=>surf((x,y,i,o)=>{const g=at(n2,x*4,y>>3),p=clamp((n1[i]-.58)*18);const k=.5+g*.55+n3[i]*.15;rgb(o,lerp(132,70,p),lerp(26,42,p),lerp(20,28,p),k,(1-p)*.4+g*.3)},1.4),
+  wood:()=>surf((x,y,i,o)=>{const p=x/128|0,fx=x%128,e=Math.min(fx,128-fx),w=at(n1,x*2+p*97,y+p*155),r=.5+.5*Math.sin(w*74+p*2),q=at(n2,x*9+p*31,y+p*60),f=at(n3,x*5+p*13,y),j=clamp((e-1)/2.5),sc=clamp((n2[i]-.62)*7),tn=[.04,-.07,.0,-.03][p%4];const k=(.60+r*r*.13+(q-.5)*.42+(f-.5)*.12+tn)*(j*.72+.28)*(1-sc*.16);rgb(o,lerp(122,104,r),lerp(80,66,r),lerp(52,42,r),k,j*.7+q*.3+r*.10)},1.3),
+  dark:()=>surf((x,y,i,o)=>{const w=at(n1,x*2+40,y+90),r=.5+.5*Math.sin(w*66),q=at(n2,x*8,y),f=at(n3,x*4,y);rgb(o,lerp(74,60,r),lerp(39,31,r),lerp(26,21,r),.66+r*.12+(q-.5)*.5+(f-.5)*.12,q*.32+r*.1)},.75),
+  red:()=>surf((x,y,i,o)=>{const br=at(n2,x*7,y),p=clamp((n1[i]*.65+n2[i]*.42-.665)*20),dr=clamp((at(n2,x*2,y+99)-.55)*3),w=at(n2,x*9+31,y);const k=lerp(.72+(br-.5)*.20+n3[i]*.08-dr*.16,.62+(w-.5)*.6,p);rgb(o,lerp(134,92,p),lerp(27,60,p),lerp(21,40,p),k,(1-p)*.6+br*.07+p*w*.2)},1.7),
+  card:()=>surf((x,y,i,o)=>{const f=at(n3,x*2,y*2),fl=.5+.5*Math.sin(x*.39);rgb(o,168,126,82,.72+f*.2+fl*.035+(n1[i]-.5)*.3-clamp((n2[i]-.62)*5)*.18,f*.3+fl*.12)},.8),
+  enam:()=>surf((x,y,i,o)=>{const p=clamp((n2[i]*.7+n1[i]*.4-.765)*22),d=clamp((at(n2,x*3,y+50)-.55)*3);rgb(o,lerp(240,104,p),lerp(238,62,p),lerp(232,38,p),(.80+n3[i]*.12+(n1[i]-.5)*.18)*(1-.32*d),(1-p)*.6+n3[i]*.07)},1.5),
+  linen:()=>surf((x,y,i,o)=>{const a=((x>>1)+(y>>1))%2,st=clamp((n1[i]-.55)*5);rgb(o,lerp(232,176,st),lerp(220,150,st),lerp(192,110,st),.80+a*.07+n3[i]*.14+(at(n3,x*3,y)-.5)*.14,a*.35+at(n3,x*3,y)*.5)},1.2),
   paper:()=>surf((x,y,i,o)=>{const f=Math.abs(at(n1,x*2,y*2)-.5)*2;const k=.82+n3[i]*.2+f*.12;rgb(o,236,226,202,k,f*1.6+n3[i]*.2)},2.2),
   bamboo:()=>surf((x,y,i,o)=>{const f=y%170,j=f<6?.55:1;rgb(o,176,142,82,(.55+at(n2,x*3,y>>3)*.7)*j,j*.5)},1),
   roof:()=>surf((x,y,i,o)=>{const f=(x%64)/64,a=Math.sin(f*Math.PI),r=(y%85)/85;rgb(o,86,60,50,(.3+a*.6+n2[i]*.3)*(.6+r*.4),a*2+r*.6)},2),
@@ -155,14 +158,18 @@ const SURF={
 /* 每個材質都能「變成紙」與「燒掉」 */
 const U={t:{value:0},pr:{value:0},po:{value:new T.Vector3()}};
 function patch(m,burn){
+  /* wear：磨亮的邊、積灰的面、靠近地面的髒 */
   m.userData.burn=burn||{value:0};
   m.onBeforeCompile=s=>{s.uniforms.uPR=U.pr;s.uniforms.uPO=U.po;s.uniforms.uBurn=m.userData.burn;
-    s.vertexShader='varying vec3 vWP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(position,1.)).xyz;');
-    s.fragmentShader=`varying vec3 vWP;uniform float uPR,uBurn;uniform vec3 uPO;float gEdge=0.;
+    s.vertexShader='varying vec3 vWP,vOP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWP=(modelMatrix*vec4(position,1.)).xyz;vOP=position;');
+    s.fragmentShader=`varying vec3 vWP,vOP;uniform float uPR,uBurn;uniform vec3 uPO;float gEdge=0.;
     float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
     float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
     `+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
     {float fb=ns(vWP*170.);diffuseColor.rgb*=.86+.28*fb;diffuseColor.rgb*=1.-.5*smoothstep(1.85,3.7,vWP.y);}
+    ${m.userData.wear?`{vec3 nw=normalize(vNormal);float cv=clamp(length(fwidth(nw))/(length(fwidth(vOP))+1e-5)*.011,0.,1.),wa=ns(vOP*5.3),wb=ns(vOP*31.);float up=max(0.,inverseTransformDirection(nw,viewMatrix).y);
+      diffuseColor.rgb*=mix(.72,1.16,wa*.5+wb*.5);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.75+.018,smoothstep(.4,1.,cv)*smoothstep(.38,.7,wb)*.6);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.235,.195),up*up*.20*smoothstep(.35,.75,wa*.6+wb*.4));diffuseColor.rgb*=1.-.4*smoothstep(.14,0.,vWP.y)*(.4+.6*wb)*(1.-up);}`:''}
     if(uPR>0.){float n=ns(vWP*3.)*.7+ns(vWP*11.)*.3;float d=uPR-distance(vWP,uPO)+(n-.5)*2.4;float m=smoothstep(0.,.12,d);
       float l=dot(diffuseColor.rgb,vec3(.3,.6,.1));vec3 q=vWP*vec3(1.1,1.1,.9)+.37;vec3 g=abs(fract(q)-.5);float fold=smoothstep(.0,.012,min(g.x,min(g.y,g.z)));
       vec3 pc=mix(vec3(.80,.70,.52),diffuseColor.rgb*2.4,.46)*(.24+.86*sqrt(l))*(.72+.28*fold);
@@ -170,29 +177,47 @@ function patch(m,burn){
     if(uBurn>0.){float b=ns(vWP*7.)*.6+ns(vWP*23.)*.4+vWP.y*.28-uBurn*1.75;if(b<0.)discard;gEdge=max(gEdge,1.-smoothstep(0.,.06,b));diffuseColor.rgb*=smoothstep(.02,.22,b);}`)
     .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor*mix(1.12,.78,min(1.,dot(diffuseColor.rgb,vec3(.6)))),.05,1.);')
     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(3.2,.9,.16)*gEdge;');};
-  m.customProgramCacheKey=()=>'p';return m;
+  m.customProgramCacheKey=()=>'p'+(m.userData.wear?1:0);return m;
 }
 const M={},NS=new T.Vector2(.4,.4);
 function buildMats(step){
-  const R={plaster:.95,teal:.6,tile:.62,stone:.3,wood:.7,dark:.55,red:.42,paper:.9,bamboo:.6,roof:.9};
+  const R={plaster:.95,teal:.6,tile:.62,stone:.3,wood:.7,dark:.55,red:.42,paper:.9,bamboo:.6,roof:.9,card:.92,linen:.95,enam:.4};
   const jobs=Object.keys(SURF).map(k=>()=>{M[k]=patch(new T.MeshStandardMaterial({...SURF[k](),roughness:R[k]}))});
   jobs.push(()=>{const f=(c,o={})=>patch(new T.MeshStandardMaterial({color:c,roughness:.8,...o}));
     M.white=f(0xe8dcc0,{normalMap:M.paper.normalMap,normalScale:NS});M.cloth=f(0xcdbf9c,{normalMap:M.paper.normalMap,normalScale:NS,side:2});M.yel=f(0xb08a3a,{normalMap:M.paper.normalMap,normalScale:NS});M.crim=f(0x94201a,{normalMap:M.paper.normalMap,normalScale:NS});M.grn=f(0x35584a,{normalMap:M.paper.normalMap,normalScale:NS});M.pink=f(0xb0707a,{normalMap:M.paper.normalMap,normalScale:NS});
     M.black=f(0x0e0b0a,{roughness:.6});M.brass=f(0xa87b34,{metalness:.75,roughness:.35});M.glaze=f(0x3a2415,{roughness:.22});M.leaf=f(0x24381d,{side:2});M.quilt=f(0x7c2030,{normalMap:M.paper.normalMap,normalScale:NS});M.gold=f(0xd9a93a,{metalness:.6,roughness:.4});
-    const nt={normalMap:M.paper.normalMap,normalScale:NS},ds={...nt,side:2};M.sheet=f(0xb9b09c,ds);M.card=f(0x7d5c36,nt);M.apron=f(0x8e1416,ds);M.quilt2=f(0x8a2433,ds);M.coil=f(0x5c4a22);M.ember=new T.MeshBasicMaterial({color:new T.Color(5,1.1,.2)});M.orange=f(0xc8641c,{normalMap:M.plaster.normalMap,normalScale:new T.Vector2(.15,.15),roughness:.55});M.mirror=new T.MeshStandardMaterial({color:0x5a666a,metalness:1,roughness:.16});M.umb=f(0x7a1a16,{side:2,roughness:.45});M.net=f(0xa79f8c,{side:2,transparent:true,opacity:.8});
+    /* 花布 */
+    {const[c,g]=mk(1024);g.fillStyle='#9a1f2a';g.fillRect(0,0,1024,1024);const pet=(x,y,r,cs,n=7)=>{for(let k=0;k<3;k++)for(let i=0;i<n;i++){const a=i/n*6.283+k*.45,R=r*(1-k*.28);for(const ox of[-1024,0,1024])for(const oy of[-1024,0,1024]){if(x+ox<-r*2||x+ox>1024+r*2||y+oy<-r*2||y+oy>1024+r*2)continue;g.save();g.translate(x+ox,y+oy);g.rotate(a);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-R*.62,-R*.4,-R*.42,-R*1.02,0,-R*.92);g.bezierCurveTo(R*.42,-R*1.02,R*.62,-R*.4,0,0);const q=g.createLinearGradient(0,0,0,-R);q.addColorStop(0,cs[1]);q.addColorStop(1,cs[0]);g.fillStyle=q;g.fill();g.strokeStyle='#5a101866';g.lineWidth=2;g.stroke();g.restore()}}g.fillStyle='#d9ac4a';for(let i=0;i<12;i++){g.beginPath();g.arc(x+Math.cos(i*2.4)*r*.02*i*.5,y+Math.sin(i*2.4)*r*.02*i*.5,r*.045,0,7);g.fill()}};
+      const lf=(x,y,a,l)=>{g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#3d6148';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(l*.32,-l*.5,0,-l);g.quadraticCurveTo(-l*.32,-l*.5,0,0);g.fill();g.strokeStyle='#8fa36a88';g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(0,-l*.9);g.stroke();g.restore()};
+      const FL=[[230,250,118,0],[740,190,92,1],[520,560,128,2],[120,720,88,1],[880,640,112,0],[360,900,96,2],[720,900,84,1]];for(const[x,y,q]of FL)for(let i=0;i<5;i++)lf(x+Math.cos(i*1.26+x)*q*.75,y+Math.sin(i*1.26+x)*q*.75,i*1.26+x+1.57,q*.85);for(const[x,y,q,t]of FL)pet(x,y,q,[['#e6b3b0','#b8485a'],['#e9dcc0','#c98f86'],['#d98a94','#8f2338']][t]);for(let i=0;i<26;i++)pet(rnd(1024),rnd(1024),rnd(17,10),['#dfb65c','#b8842e'],5);
+      const d=g.getImageData(0,0,1024,1024),D=d.data;for(let y=0;y<1024;y++)for(let x=0;x<1024;x++){const i=(y*1024+x)*4,k=(.70+((x>>1)+(y>>1))%2*.05+at(n1,x>>1,y>>1)*.42+n3[(y%N)*N+x%N]*.1);D[i]*=k;D[i+1]*=k*.97;D[i+2]*=k*.92}g.putImageData(d,0,0);M._flower=canvasTex(c)}
+    M.quilt.map=M._flower;M.quilt.color.setHex(0xc9bdb0);M.quilt.normalMap=M.linen.normalMap;M.cloth.map=M.linen.map;M.cloth.color.setHex(0xd6cbb0);M.cloth.normalMap=M.linen.normalMap;
+    M.porc=f(0xe4ded0,{roughness:.2,normalMap:M.plaster.normalMap,normalScale:new T.Vector2(.05,.05)});M.page=f(0xcdbd97,{normalMap:M.dark.normalMap,normalScale:new T.Vector2(.6,.6),roughness:.95});M.tape=f(0xa9854e,{roughness:.3});M.str=f(0xb09a6c);M.rubr=f(0x17171a,{roughness:.85});M.ivory=f(0xcfc4a4,{roughness:.38});M.bgrn=f(0x1d3a24,{roughness:.1});M.bbrn=f(0x2c1509,{roughness:.1});M.mint=f(0x7fa392,{roughness:.4,map:M.enam.map});M.chr=f(0xa4a5a2,{metalness:.85,roughness:.26});M.gray=f(0x7c817d,{roughness:.5,map:M.enam.map,normalMap:M.enam.normalMap,normalScale:NS});M.wire=f(0x14110f,{roughness:.6});
+    {const T1=(w,h,fn)=>{const[c,g]=mk(w,h);fn(g,w,h);return canvasTex(c)},ln=(g,x,y,w,n,s,c)=>{g.fillStyle=c;for(let i=0;i<n;i++){let X=x;while(X<x+w*(i==n-1?.6:1)-s){const l=s*(.7+Math.random()*.5);g.fillRect(X,y+i*s*1.7,l,s*.16);g.fillRect(X+l*.4,y+i*s*1.7,s*.14,s);g.fillRect(X,y+i*s*1.7+s*.55,l,s*.13);X+=s*1.25}}};
+      M.print=f(0xffffff,{side:2,map:T1(300,420,(g,w,h)=>{g.fillStyle='#d9cdac';g.fillRect(0,0,w,h);ln(g,30,34,240,1,26,'#3a2a20');ln(g,30,92,240,13,12,'#4a3a2ecc');g.strokeStyle='#4a3a2e66';g.strokeRect(20,20,w-40,h-40);g.fillStyle='#a8312244';g.beginPath();g.arc(w-70,h-70,26,0,7);g.fill();for(let i=0;i<40;i++){g.fillStyle='#6a451c14';g.fillRect(rnd(w),rnd(h),rnd(90),rnd(60))}})});
+      M.label=f(0xffffff,{map:T1(300,200,(g,w,h)=>{g.fillStyle='#d8d0b8';g.fillRect(0,0,w,h);g.strokeStyle='#2a221c';g.lineWidth=4;g.strokeRect(8,8,w-16,h-16);ln(g,24,26,150,3,17,'#2a221c');g.fillStyle='#2a221c';for(let x=24;x<270;){const b=rnd(6,1.5);g.fillRect(x,122,b,52);x+=b+rnd(6,2)}})});
+      M.news=f(0xffffff,{side:2,map:T1(512,700,(g,w,h)=>{g.fillStyle='#c6b890';g.fillRect(0,0,w,h);ln(g,24,26,460,1,54,'#241c16');for(let c=0;c<4;c++)ln(g,24+c*120,130,108,c%2?18:32,10,'#4a3e32');g.fillStyle='#5a4e40';g.fillRect(144,470,224,190);g.fillStyle='#8a7c64';g.beginPath();g.arc(256,560,60,0,7);g.fill()})})}
+    const nt={normalMap:M.paper.normalMap,normalScale:NS},ds={...nt,side:2};M.sheet=f(0xb9b09c,ds);M.card.color.setHex(0xc0b4a4);M.apron=f(0x8e1416,ds);M.quilt2=f(0xc9bdb0,{map:M._flower,normalMap:M.linen.normalMap,normalScale:NS,side:2});M.coil=f(0x5c4a22);M.ember=new T.MeshBasicMaterial({color:new T.Color(5,1.1,.2)});M.orange=f(0xc8641c,{normalMap:M.plaster.normalMap,normalScale:new T.Vector2(.15,.15),roughness:.55});M.mirror=new T.MeshStandardMaterial({color:0x5a666a,metalness:1,roughness:.16});M.umb=f(0x7a1a16,{side:2,roughness:.45});M.net=f(0xa79f8c,{side:2,transparent:true,opacity:.8});
     {const[c,g]=mk(512);g.fillStyle='#0a0706';g.fillRect(0,0,512,512);for(let i=0;i<900;i++){g.strokeStyle=['#1d1512','#2c211b','#050303','#3a2c22'][i%4];g.globalAlpha=.5;g.lineWidth=rnd(2,.5);const x=rnd(512);g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+rnd(9,-9),170,x+rnd(9,-9),340,x+rnd(7,-7),512);g.stroke()}M.hair=canvasTex(c)}
     {const[c,g]=mk(512);g.fillStyle='#5a1a1c';g.fillRect(0,0,512,512);for(const[q,w,k]of[['#c08a3e',6,240],['#1f3a38',26,214],['#c08a3e',4,192],['#c08a3e',3,110]]){g.strokeStyle=q;g.lineWidth=w;g.beginPath();g.arc(256,256,k,0,7);g.stroke()}for(let i=0;i<16;i++){g.save();g.translate(256,256);g.rotate(i*.3927);g.fillStyle=i%2?'#c08a3e':'#8e3a34';g.beginPath();g.ellipse(0,-150,13,30,0,0,7);g.fill();g.restore()}for(let i=0;i<9000;i++){g.fillStyle=i%2?'#0003':'#fff1';g.fillRect(rnd(512),rnd(512),2,1)}M.rug=f(0xffffff,{map:canvasTex(c),...nt,roughness:1})}
-    M.water=new T.MeshStandardMaterial({color:0x05080a,roughness:.05,metalness:.3})});
+    M.water=new T.MeshStandardMaterial({color:0x05080a,roughness:.05,metalness:.3});M._flower=null;delete M._flower});
+  jobs.push(()=>{M.dark.normalScale.set(.5,.5);M.wood.normalScale.set(.75,.75);for(const k in M)if(!['sheet','net','hair','coil','ember','mirror','water','print','news','label','plaster'].includes(k)&&M[k]?.userData)M[k].userData.wear=1});
   return jobs;
 }
 
 /* ───────── 靜態場景：同材質合併成一個網格 ───────── */
 const scene=new T.Scene(); scene.fog=new T.FogExp2(0x070809,.05);
 const bins=new Map(), solids=[];
+let PM=null;/* 區域座標：在 PUT 裡面加的東西，都跟著一起擺 */
+const PUT=(x,y,z,ry,fn,s=1,rx=0,rz=0)=>{const o=PM,m=new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'YXZ')),new T.Vector3(s,s,s));PM=o?o.clone().multiply(m):m;fn();PM=o};
+const INTO=(g,fn)=>{const o=PM,k=[...bins];bins.clear();PM=null;fn();flush(g);PM=o;for(const[a,b]of k)bins.set(a,b)};
+const paperG=(w,h)=>{const a=Math.random()<.5?1:-1,b=Math.random()<.5?1:-1,c=Math.random()*.03,f=Math.random()*3;return para((u,t)=>{const X=u-.5,Y=.5-t,k=Math.max(0,X*a+Y*b-.42);return[X*w,Y*h,k*k*(.05+c)*8*Math.min(w,h)*4+.0035*Math.abs(Math.sin(X*5+Y*3+f))+.001]},6,6,false)};
 const _m=new T.Matrix4(),_q=new T.Quaternion(),_e=new T.Euler();
 function add(geo,mat,x=0,y=0,z=0,rx=0,ry=0,rz=0,s=1){
+  if(geo.type=='PlaneGeometry'&&Math.abs(rx+Math.PI/2)<.35&&y<.03&&geo.parameters.widthSegments==1&&geo.parameters.width<.27&&geo.parameters.width>.04){geo=paperG(geo.parameters.width,geo.parameters.height);if(mat==M.white&&sr()<.6)mat=M.print}
   const g=geo.index?geo.toNonIndexed():geo.clone(); const sc=typeof s=='number'?new T.Vector3(s,s,s):new T.Vector3(...s);
   g.applyMatrix4(_m.compose(new T.Vector3(x,y,z),_q.setFromEuler(_e.set(rx,ry,rz)),sc));
+  if(PM)g.applyMatrix4(PM);
   if(!bins.has(mat))bins.set(mat,[]);bins.get(mat).push(g);
 }
 /* 倒角方塊：邊緣會吃到光，木紋順著長邊走 */
@@ -206,8 +231,24 @@ function boxGeo(w,h,d,u=1.6,grain=false){
   for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])tri(pt([x,y,z],0),pt([x,y,z],1),pt([x,y,z],2));
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));g.setAttribute('uv',new T.Float32BufferAttribute(Uv,2));return g}
 const grainy=m=>m==M.dark||m==M.wood||m==M.red;
-const box=(w,h,d,mat,x,y,z,ry=0,rx=0,rz=0,u)=>add(boxGeo(w,h,d,u,grainy(mat)),mat,x,y,z,rx,ry,rz);
-const lathe=(p,mat,x,y,z,n=20,s=1)=>add(new T.LatheGeometry(p.map(q=>new T.Vector2(...q)),n),mat,x,y,z,0,0,0,s);
+/* 軟墊：圓角、中間鼓起 */
+const soft=(w,h,d,r0,pf,u=.6,n=12)=>{const r=r0??Math.min(w,h,d)*.42,g=new T.BoxGeometry(w,h,d,n,Math.max(4,n/3|0),n),p=g.attributes.position,q=g.attributes.normal,uv=g.attributes.uv,H=[w/2-r,h/2-r,d/2-r].map(v=>Math.max(0,v)),mn=Math.min(w,h,d),kx=mn==h?1:mn==w?0:2,D=[w,h,d],P=pf??mn*.16;
+  for(let i=0;i<p.count;i++){const a=[p.getX(i),p.getY(i),p.getZ(i)],c=a.map((v,k)=>clamp(v+H[k],0,2*H[k])-H[k]),e=a.map((v,k)=>v-c[k]),l=Math.hypot(...e)||1,m=[q.getX(i),q.getY(i),q.getZ(i)].map(Math.abs),ax=m[0]>.5?0:m[1]>.5?1:2,b=c.map((v,k)=>v+e[k]/l*r),o=[0,1,2].filter(k=>k!=kx);b[kx]+=P*Math.sign(a[kx])*o.reduce((s,k)=>s*Math.max(0,1-(2*a[k]/D[k])**2),1)*(1+.25*Math.sin(a[o[0]]*19+a[o[1]]*13));p.setXYZ(i,...b);uv.setXY(i,(ax==0?a[2]:a[0])/u,(ax==1?a[2]:a[1])/u);q.setXYZ(i,e[0]/l,e[1]/l,e[2]/l)}return g};
+const _off=(g,x,y,z)=>g.translate(x,y,z);
+/* 紙箱：封箱膠帶、接縫、貼單 */
+function carton(w,h,d,x,y,z,ry,rx,rz){const A=(g,m)=>add(g,m,x,y,z,rx,ry,rz),L=w>d;A(boxGeo(w,h,d,.7),M.card);const a=L?w:d,b=L?d:w,T0=(ga,gb,t,oa,oy)=>_off(boxGeo(L?ga:gb,t,L?gb:ga),L?oa:0,oy,L?0:oa);A(T0(a*1.002,.05,.002,0,h/2+.0006),M.tape);for(const s of[-1,1])A(T0(.002,.05,h*.26,s*(a/2+.0006),h*.37),M.tape);A(T0(a*.99,.003,.0026,0,h/2+.0012),M.dark);
+  for(const s of[-1,1])A(_off(new T.PlaneGeometry(Math.min(.13,w*.4),Math.min(.09,h*.42)).applyMatrix4(new T.Matrix4().makeRotationY(s>0?0:Math.PI)),s*w*.18,-h*.05,s*(d/2+.0015)),M.label);A(_off(new T.PlaneGeometry(Math.min(.13,d*.4),Math.min(.09,h*.42)).applyMatrix4(new T.Matrix4().makeRotationY(-Math.PI/2)),-w/2-.0015,0,d*.12),M.label);A(_off(new T.PlaneGeometry(Math.min(.13,d*.4),Math.min(.09,h*.42)).applyMatrix4(new T.Matrix4().makeRotationY(Math.PI/2)),w/2+.0015,0,d*.12),M.label)}
+/* 書：硬殼、書背燙金、一頁一頁的紙 */
+function bookG(w,h,d,mat,x,y,z,ry,rx,rz){const D=[w,h,d],k=D.indexOf(Math.min(w,h,d)),t=D[k],W=k==0?d:w,H=k==1?d:h,R=new T.Matrix4();if(k==1)R.makeRotationX(Math.PI/2);else if(k==0)R.makeRotationY(Math.PI/2);const A=(g,m)=>add(g.applyMatrix4(R),m,x,y,z,rx,ry,rz);for(const s of[-1,1])A(_off(boxGeo(W,H,.0035),0,0,s*(t/2-.0018)),mat);A(_off(boxGeo(.005,H,t),-W/2+.0025,0,0),mat);A(_off(boxGeo(W-.012,H-.010,t-.007,.3),.001,0,0),M.page);for(const q of[.34,.28,-.36])A(_off(boxGeo(.006,.0035,t*1.004),-W/2+.0025,H*q,0),M.gold);if(sr()<.5)A(_off(boxGeo(.0062,H*.30,t*.62),-W/2+.0025,H*.06,0),M.label)}
+const box=(w,h,d,mat,x,y,z,ry=0,rx=0,rz=0,u)=>{const[a,b,c]=[w,h,d].sort((p,q)=>p-q);if(mat==M.card&&a>.1)return carton(w,h,d,x,y,z,ry,rx,rz);
+  if(a>.017&&a<.075&&b>.1&&b<.24&&c>.12&&c<.32&&(mat==M.crim||mat==M.card||mat==M.grn||mat==M.quilt||mat==M.teal))return bookG(w,h,d,mat==M.quilt?M.dark:mat==M.card?M.wood:mat,x,y,z,ry,rx,rz);
+  if((mat==M.quilt||mat==M.cloth||mat==M.quilt2)&&a>.045&&c<2.7)return add(soft(w,h,d),mat,x,y,z,rx,ry,rz);add(boxGeo(w,h,d,u,grainy(mat)),mat,x,y,z,rx,ry,rz)};
+/* 車床件：轉角分明、曲線圓順、開口的器皿有厚度 */
+function rev(P,n=30,hollow=true){P=P.map(p=>[Math.max(0,p[0]),p[1]]);const e=P.at(-1),mx=Math.max(...P.map(p=>p[0]));if(hollow&&P[0][0]<.003&&e[0]>.022&&e[1]>=Math.max(...P.map(p=>p[1]))-mx*.12){const t=Math.min(.012,mx*.07),y0=P[0][1];const I=P.slice(1).reverse().map(p=>[Math.max(.004,p[0]-t),Math.max(y0+t,p[1]-(p==e?0:t*.2))]);P=[...P,[e[0]-t*.5,e[1]+t*.45],...I,[0,y0+t]]}
+  const S=P.slice(1).map((p,i)=>Math.atan2(p[1]-P[i][1],p[0]-P[i][0])),runs=[];let cur=[P[0]];for(let i=1;i<P.length;i++){cur.push(P[i]);if(i<P.length-1){let a=Math.abs(S[i]-S[i-1]);if(a>Math.PI)a=6.2832-a;if(a>.78){runs.push(cur);cur=[P[i]]}}}runs.push(cur);
+  const Vp=[],Nn=[],Uv=[],Ix=[];let L=0;const tot=P.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-P[i][0],p[1]-P[i][1]),0)||1;for(let R of runs){if(R.length>2){const c=new T.CatmullRomCurve3(R.map(p=>new T.Vector3(p[0],p[1],0)),false,'centripetal'),m=(R.length-1)*3;R=Array.from({length:m+1},(_,i)=>{const p=c.getPoint(i/m);return[Math.max(0,p.x),p.y]})}const b=Vp.length/3;R.forEach((p,i)=>{const q=R[Math.min(R.length-1,i+1)],o=R[Math.max(0,i-1)],dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1;if(i)L+=Math.hypot(p[0]-R[i-1][0],p[1]-R[i-1][1]);for(let j=0;j<=n;j++){const a=j/n*6.28318,s=Math.sin(a),k=Math.cos(a);Vp.push(p[0]*s,p[1],p[0]*k);Nn.push(dy/l*s,-dx/l,dy/l*k);Uv.push(j/n,L/tot)}});for(let i=0;i<R.length-1;i++)for(let j=0;j<n;j++){const a=b+i*(n+1)+j,c=a+n+1;Ix.push(a,a+1,c,a+1,c+1,c)}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(Vp,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));g.setAttribute('uv',new T.Float32BufferAttribute(Uv,2));g.setIndex(Ix);return g}
+const lathe=(p,mat,x,y,z,n=20,s=1)=>add(rev(p,n<14?n+2:Math.max(Math.min(n,30),Math.max(...p.map(q=>q[0]))*s<.07?16:26)),mat==M.white?M.porc:mat,x,y,z,0,0,0,s);
 const ball=(r,mat,x,y,z,s=1,n=12)=>add(new T.SphereGeometry(r,n,n*.7|0),mat,x,y,z,0,0,0,s);
 /* 參數曲面：u 繞一圈（.5 是正面），t 由上到下 */
 function para(fn,nu,nv,closed=true){const P=[],Uv=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){P.push(...fn(i/nu,j/nv));Uv.push(i/nu,1-j/nv)}
@@ -215,11 +256,12 @@ function para(fn,nu,nv,closed=true){const P=[],Uv=[],I=[];for(let j=0;j<=nv;j++)
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('uv',new T.Float32BufferAttribute(Uv,2));g.setIndex(I);g.computeVertexNormals();
   if(closed){const n=g.attributes.normal;for(let j=0;j<=nv;j++){const a=j*w,b=a+nu,v=[0,1,2].map(k=>n.array[a*3+k]+n.array[b*3+k]),l=Math.hypot(...v)||1;n.setXYZ(a,v[0]/l,v[1]/l,v[2]/l);n.setXYZ(b,v[0]/l,v[1]/l,v[2]/l)}}return g}
 const ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
-const cyl=(r1,r2,h,mat,x,y,z,seg=10,rx=0,ry=0,rz=0)=>add(new T.CylinderGeometry(r1,r2,h,seg),mat,x,y,z,rx,ry,rz);
+const cylG=(r1,r2,h,seg=10)=>{const m=Math.min(r1,r2);if(m<.02||h<.01)return new T.CylinderGeometry(r1,r2,h,Math.min(m,1)>.008?Math.max(seg,10):seg);const c=Math.min(.007,h*.2,m*.2),g=rev([[0,-h/2],[r2-c,-h/2],[r2,-h/2+c],[r1,h/2-c],[r1-c,h/2],[0,h/2]],m<.05?Math.max(seg,12):m<.09?Math.max(seg,18):Math.max(seg,24),false);if(h>.8){const v=g.attributes.uv;for(let i=0;i<v.count;i++)v.setXY(i,v.getX(i)*Math.max(1,Math.round(m*6.28/.8)),v.getY(i)*h/1.6)}return g};
+const cyl=(r1,r2,h,mat,x,y,z,seg=10,rx=0,ry=0,rz=0)=>add(cylG(r1,r2,h,seg),mat,x,y,z,rx,ry,rz);
 const solid=(x,z,w,d)=>solids.push([x-w/2,x+w/2,z-d/2,z+d/2]);
-function flush(){for(const[mat,gs]of bins){let n=0;for(const g of gs)n+=g.attributes.position.count;const o=new T.BufferGeometry();
+function flush(to=scene){for(const[mat,gs]of bins){let n=0;for(const g of gs)n+=g.attributes.position.count;const o=new T.BufferGeometry();
   for(const[k,s]of[['position',3],['normal',3],['uv',2]]){const a=new Float32Array(n*s);let p=0;for(const g of gs){a.set(g.attributes[k].array,p);p+=g.attributes[k].array.length}o.setAttribute(k,new T.BufferAttribute(a,s))}
-  const m=new T.Mesh(o,mat);m.castShadow=m.receiveShadow=true;scene.add(m)}bins.clear()}
+  const m=new T.Mesh(o,mat);m.castShadow=m.receiveShadow=true;to.add(m)}bins.clear()}
 
 /* 把一組小零件依材質併成少數幾個網格，減少繪製次數 */
 function fuse(grp){const by=new Map();for(const o of[...grp.children])if(o.isMesh&&!o.children.length&&o.visible&&!o.material.isShaderMaterial){if(!by.has(o.material))by.set(o.material,[]);by.get(o.material).push(o)}
