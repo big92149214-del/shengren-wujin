@@ -530,8 +530,9 @@ function skinTex(src){ // 一張圖變兩張：顏色、還有毛孔與皺紋的
   bimg(src,i=>{const S=touch?512:1024,[a,b]=mk(S),[c,d]=mk(S);b.drawImage(i,0,0,S,S);const q=b.getImageData(0,0,S,S).data,o=d.createImageData(S,S),H=new Float32Array(S*S);for(let k=0;k<S*S;k++)H[k]=Math.sqrt((q[k*4]*.4+q[k*4+1]*.5+q[k*4+2]*.1)/255)+(at(n3,k%S,k/S|0)-.5)*.035;
     for(let y=0;y<S;y++)for(let x=0;x<S;x++){const k=y*S+x,l=H[y*S+Math.max(0,x-1)],r=H[y*S+Math.min(S-1,x+1)],u=H[Math.max(0,y-1)*S+x],w=H[Math.min(S-1,y+1)*S+x],e=k*4;o.data[e]=128+clamp((l-r)*5,-1,1)*120;o.data[e+1]=128+clamp((w-u)*5,-1,1)*120;o.data[e+2]=235;o.data[e+3]=255}d.putImageData(o,0,0);map.image=i;nm.image=c;map.needsUpdate=nm.needsUpdate=true});
   return BTX[src.length+src.slice(-40)]={map,normalMap:nm}}
-function strands(){if(BTX.st)return BTX.st;const S=touch?512:1024,[c,g]=mk(S),cw=S/8;g.lineCap='round';for(let q=0;q<8;q++){const n=[60,46,34,60,26,50,40,18][q];for(let i=0;i<n;i++){const x=cw*(q+.09+.82*Math.random()),e=S*(i<n*.3?1:rnd(1,.5)),k=rnd(6.3),m=rnd(4,.5)*S/1024,v=rnd(235,60)|0;g.strokeStyle=`rgb(${v},${v},${v})`;g.lineWidth=rnd(4.2,1.4)*S/1024;g.beginPath();for(let t=0;t<=16;t++){const u=t/16;g.lineTo(clamp(x+(cw*(q+.5)-x)*u*u*.55+Math.sin(u*5+k)*m,cw*q+2,cw*(q+1)-2),u*e)}g.stroke()}}
-  const im=g.getImageData(0,0,S,S),d=im.data;for(let i=0;i<d.length;i+=4)if(d[i+3]<8){d[i]=d[i+1]=d[i+2]=70}g.putImageData(im,0,0);const t=canvasTex(c);t.anisotropy=8;return BTX.st=t}
+function strands(){if(BTX.st)return BTX.st;const S=touch?512:1024,[c,g]=mk(S),cw=S/8;g.lineCap='round';for(let q=0;q<8;q++){const n=[150,124,96,150,80,132,104,60][q];for(let i=0;i<n;i++){const x=cw*(q+.09+.82*Math.random()),e=S*(i<n*.74?rnd(1.05,.84):rnd(1,.55)),k=rnd(6.3),m=rnd(2.6,.4)*S/1024,v=(Math.random()<.45?rnd(70,18):rnd(255,90))|0;g.strokeStyle=`rgb(${v},${v},${v})`;g.lineWidth=rnd(3,1)*S/1024;g.beginPath();for(let t=0;t<=16;t++){const u=t/16;g.lineTo(clamp(x+(cw*(q+.5)-x)*u*u*.16+Math.sin(u*5+k)*m,cw*q+2,cw*(q+1)-2),u*e)}g.stroke()}}
+  const im=g.getImageData(0,0,S,S),d=im.data;for(let i=0;i<d.length;i+=4)if(d[i+3]<8){d[i]=d[i+1]=d[i+2]=70}const[c2,g2]=mk(S),o=g2.createImageData(S,S),e=o.data;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=(y*S+x)*4,l=d[i-(x?4:0)],r=d[i+(x<S-1?4:0)];e[i]=128+clamp((l-r)/150,-1,1)*105;e[i+1]=128;e[i+2]=205;e[i+3]=255}g2.putImageData(o,0,0);
+  g.putImageData(im,0,0);const t=canvasTex(c);t.anisotropy=8;BTX.stn=canvasTex(c2,false);BTX.stn.anisotropy=8;return BTX.st=t}
 /* o.mats：蓋掉某個部位的材質；o.mk：包裝材質的函式（隧道要彎曲） */
 function body(p,id,o={}){const B=BOD[id],h=B.h,g=new T.Group();p.add(g);if(!B.a){const s=atob(B.b),a=B.a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i)}
   const W=o.wrap||patch,bones=h.j.map((j,i)=>{const b=new T.Bone(),q=BPAR[i];b.position.set(j[0]-(q<0?0:h.j[q][0]),j[1]-(q<0?0:h.j[q][1]),j[2]-(q<0?0:h.j[q][2]));return b});bones.forEach((b,i)=>BPAR[i]<0?g.add(b):bones[BPAR[i]].add(b));const sk=new T.Skeleton(bones);g.updateMatrixWorld(true);
@@ -541,7 +542,7 @@ function body(p,id,o={}){const B=BOD[id],h=B.h,g=new T.Group();p.add(g);if(!B.a)
       G.setAttribute('position',new T.BufferAttribute(P,3));G.setAttribute('normal',new T.BufferAttribute(N,3));G.setAttribute('uv',new T.BufferAttribute(V,2));G.setAttribute('color',new T.BufferAttribute(C,3));G.setAttribute('skinIndex',new T.BufferAttribute(I,4));G.setAttribute('skinWeight',new T.BufferAttribute(Q,4));G.setIndex(new T.BufferAttribute(ix,1));
       if(m.mo){const[k,s]=m.mo,id=new Uint16Array(a,q,k);q+=k*2;const v=new Int16Array(a,q,k*3),D=new Float32Array(n*3);for(let i=0;i<k;i++)for(let e=0;e<3;e++)D[id[i]*3+e]=v[i*3+e]/32767*s;G.morphAttributes.position=[new T.BufferAttribute(D,3)];G.morphTargetsRelative=true}}
     const D={vertexColors:true},c=(o.color||{})[m.m];let M=(o.mats||{})[m.m]||g.M[m.m];if(M&&M.isMaterial){if(m.m!='cap')M.vertexColors=true}else{const e=M||{};
-      if(m.m=='hair')M=W(new T.MeshStandardMaterial({...D,map:B.t.hair?skinTex(B.t.hair).map:strands(),color:c??0x1b1715,roughness:B.t.hair?.62:.38,side:2,alphaTest:.42,...e}));
+      if(m.m=='hair')M=W(new T.MeshStandardMaterial({...D,map:B.t.hair?skinTex(B.t.hair).map:strands(),normalMap:B.t.hair?null:BTX.stn,normalScale:new T.Vector2(.9,.9),color:c??0x1b1715,roughness:B.t.hair?.62:.38,side:2,alphaTest:.42,...e}));
       else if(m.m=='cap')M=W(new T.MeshStandardMaterial({color:c??0x0c0a09,roughness:.6,...e}));
       else if(m.m=='black')M=W(new T.MeshStandardMaterial({color:0x080304,roughness:.35,side:2}));
       else if(B.t[m.m])M=W(new T.MeshStandardMaterial({...D,...skinTex(B.t[m.m]),color:c??0xffffff,roughness:m.m=='skin'?.5:.85,normalScale:new T.Vector2(m.m=='skin'?.55:.8,m.m=='skin'?.55:.8),side:m.m=='skin'?0:2,...e}));
@@ -560,6 +561,10 @@ function reliefTick(){for(const g of BODS){let v=1;for(let q=g;q;q=q.parent)if(!
 const frontZ=(g,k,x,y)=>{const p=g.P[k].geometry.attributes.position;let z=-9,r=.03;for(let i=0;i<p.count;i++)if(Math.abs(p.getX(i)-x)<r&&Math.abs(p.getY(i)-y)<r&&p.getZ(i)>z)z=p.getZ(i);return z};
 /* 扣住門邊的手：真的手 */
 const gripH=(g,x,y,z,s=1,ry=0)=>{const h=body(g,'grip');h.position.set(x,y,z);h.rotation.y=ry;h.scale.setScalar(s);return h};
+
+/* 垂下來的一整片頭髮：用同一張髮絲圖，髮尾才會是一根一根的 */
+const hairMat=(W=patch)=>W(new T.MeshStandardMaterial({map:strands(),normalMap:BTX.stn,color:0x1b1715,roughness:.38,side:2,alphaTest:.42}));
+const hairStrip=(w,l,k=0,sw=.04,n=12)=>{const c=Math.random()*8|0,g=para((u,t)=>[(u-.5)*w*(1-.15*t*t)+Math.sin(t*4+k)*sw*t,-t*l,Math.cos(t*3+k)*sw*.6*t],2,n,false),q=g.attributes.uv;for(let i=0;i<q.count;i++)q.setX(i,(c+.03+.94*q.getX(i))/8);return g};
 /* ───────── 紙人：糊紙、描金、分層剪裁 ───────── */
 const FT={};const FW=touch?1024:2048,FH=FW/2;
 const dirPx=(x,y)=>[FW*(.5+Math.asin(clamp(x/Math.sqrt(1-y*y),-1,1))/6.2832),FH*Math.acos(y)/Math.PI];
