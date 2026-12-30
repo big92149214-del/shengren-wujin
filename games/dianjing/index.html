@@ -23,7 +23,7 @@ input[type=checkbox]{accent-color:var(--red);width:22px;height:22px;flex:none}
 .panel{position:fixed;inset:0;display:none;z-index:20;overflow:auto;touch-action:pan-y}
 .panel.on{display:flex}
 [hidden]{display:none!important}
-#how{background:#060505;z-index:24}#how .sheet{margin:auto;width:min(520px,calc(100% - 40px));padding:22px 0;color:#efe6d4;font-size:17px;line-height:1.75}#how h2{margin:0 0 10px;font-size:28px;font-weight:400}#how ol{margin:0 0 22px;padding:0;list-style:none}#how li{padding:9px 0;border-bottom:1px solid #efe6d426}#how button{min-height:48px;padding:0 26px;background:#c8372a;color:#fff;border:0;font:inherit;cursor:pointer}@media(max-height:480px){#how .sheet{font-size:15.5px;line-height:1.6;padding:12px 0;width:min(680px,calc(100% - 60px))}#how h2{font-size:22px;margin:0 0 4px}#how li{padding:5px 0}#how ol{margin-bottom:12px}}
+#how{background:#060505;z-index:24}#how .sheet{margin:auto;width:min(520px,calc(100% - 40px));padding:22px 0;color:#efe6d4;font-size:17px;line-height:1.75}#how h2{margin:0 0 10px;font-size:28px;font-weight:400}#how ol{margin:0 0 22px;padding:0;list-style:none}#how li{padding:9px 0;border-bottom:1px solid #efe6d426}#how button{min-height:48px;padding:0 26px;background:#c8372a;color:#fff;border:0;font:inherit;cursor:pointer}@media(max-height:480px){#how .sheet{font-size:15.5px;line-height:1.6;padding:12px 0;width:min(680px,calc(100% - 60px))}#how h2{font-size:22px;margin:0 0 4px}#how li{padding:5px 0}#how ol{margin-bottom:12px}}#rc{margin:0 0 18px;padding:14px 0 4px;border-top:1px solid #efe6d433}#rc h3{margin:0 0 8px;font-size:20px;font-weight:600}#rc p{margin:0 0 12px;line-height:1.8}#rc ul{margin:0 0 12px;padding:0;list-style:none;font-size:15px;opacity:.8}#rc .nx{padding-left:12px;border-left:2px solid #c8372a}#end .sheet:has(#rc:not([hidden])){margin:0 auto;padding-bottom:40px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap">
 <style>em,#eh{font-family:"LXGW WenKai TC","Cactus Classical Serif",serif!important;font-style:normal;font-weight:700;letter-spacing:.08em;text-shadow:0 0 1px #5a0000,1px 2px 3px #7a0a0a99}em{font-size:1.18em}</style>
@@ -161,7 +161,7 @@ body:not(.touch) #sh{display:none}
 </div></section>
 <section class="panel" id="note"><div id="paper"></div></section>
 <section class="panel" id="choice"><div class="sheet"><p id="cq"></p><div class="row" id="cb"></div></div></section>
-<section class="panel dark" id="end"><div class="sheet"><h2 class="t" id="eh"></h2><p id="ep"></p><small id="es"></small><button class="main" id="again">回到標題</button></div></section>
+<section class="panel dark" id="end"><div class="sheet"><h2 class="t" id="eh"></h2><p id="ep"></p><small id="es"></small><div id="rc" hidden><h3>這扇門的故事（第一晚）</h3><ul><li>你：糊紙店的孫子</li><li>阿公：林水旺，糊紙店的師傅，剛過世</li></ul><p>阿公開了一輩子的糊紙店，做紙紮燒給過世的人。他過世第四十九天，你回到店裡，替他守最後一夜。</p><p>二十年前你三歲，發高燒一直不退。替身書上寫，阿公糊了一尊紙人，寫上你的名字，讓它替你生病。從那以後，你再也沒有生過病。</p><p>今晚來取件的，就是那尊沒有臉的紙人。你替它取了名字，它才走得出這間店。它帶走了阿公生前做好、來不及送出去的四樣東西：制服、鑰匙、小鞋、黑傘。</p><p class="nx">替身書的最後一頁為什麼被撕掉，要到最後一扇門才會知道。同一個晚上，有個男人正在一棟舊校舍裡，敲女廁的門。</p></div><button class="main" id="again">回到標題</button></div></section>
 <section class="panel on" id="load"><span id="lt" class="t">正在裁紙…</span><div><i id="lb"></i></div></section>
 <script>
 /* 回走廊：獨立於遊戲本體，畫面沒載入成功也按得到 */
@@ -934,26 +934,27 @@ const NOTE1=()=>`*訂單　第四十九號*
 const LEDGER=()=>`林記糊紙　*未取件*
 
 四十五　紙鑰匙五把，四樓五位小姐自己來訂的
-四十六　黑紙傘一把，*阿滿*
-四十七　紅色小鞋一雙，還沒有取名字
-四十八　學生制服一套，*小雨*
+四十六　黑紙傘一把，給我太太*阿滿*
+四十七　紅色小鞋一雙，給還沒取名字的小孫子
+四十八　學生制服一套，給我女兒*小雨*
 四十九　紙人一尊，*${name()}*
 
 最後一頁夾著一張空白的單子：
 第五十號，門一扇。
 
 阿公在旁邊寫：
-「送不出去的，先讓他們住四樓。」`;
+「這些人都不在了，東西卻一直送不到。
+　送不出去的，先讓他們住四樓。」`;
 function ledger(){const m=new T.Mesh(boxGeo(.3,.035,.22,1.6),M.crim);m.castShadow=m.receiveShadow=true;m.position.set(2.42,.9,-3.95);m.rotation.y=.25;scene.add(m);G.items.push(m);act('ledger',2.42,.93,-3.95,'翻帳簿',()=>note(LEDGER(),()=>{}),1.6)}
 const WATCH={
 1(){goal('拿起工作桌上的油燈');G.lamp=false;D.lampW.visible=true;put(D.girl,-2.35,-15.4,.35);put(D.boy,.85,-15.4,-.35);
   act('lamp',2.32,1,-2.4,'拿起油燈',()=>{drop('lamp');D.lampW.visible=false;G.lamp=true;G.lit=true;sfx('key',null,.6);goal('看看桌上那張訂單');
     act('n1',2.42,.88,-3.4,'讀訂單',()=>{drop('n1');note(NOTE1(),()=>{goal('去後面的廳，替阿公點蠟燭');say('後面傳來紙張摩擦的聲音。',3);sfx('rustle',{x:1.7,y:1,z:-11},.8);
-      act('candle',-.8,1.15,-15.6,'點亮蠟燭',()=>{drop('candle');sfx('match');G.altar=1;D.can.forEach(f=>f.visible=true);say('阿公，我回來了。',3);
+      act('candle',-.8,1.15,-15.6,'點亮蠟燭',()=>{drop('candle');sfx('match');G.altar=1;D.can.forEach(f=>f.visible=true);say('阿公，我回來了。\n今天是你走的第四十九天，我替你守最後一夜。',4);
         soon(3.2,()=>{sfx('rustle',{x:-2.3,y:1,z:-15.4},1);goal('穿過天井，從後門出去');G.ready=true;D.girl.head.rotation.y=.9;D.boy.head.rotation.y=-.9;D.girl.track=D.boy.track=true})},2)})})},2);
   act('house',-1.3,1,-3.75,'看紙厝',()=>say('阿公沒做完的紙厝。跟這間店一模一樣，還缺門、窗和燈籠。',4.5),1.3);
   act('mirror',-2.8,1.4,-31.5,'看鏡子',()=>say('鏡子用白布蓋著。\n家裡有人過世，鏡子要遮起來。',4.5),1.5);
-  act('pic',-.8,2.1,-16.8,'看遺照',()=>say('糊了六十年的紙。他說，紙人最怕的就是像人。',4.5),2.1);
+  act('pic',-.8,2.1,-16.8,'看遺照',()=>say('阿公林水旺，做了六十年的紙紮，燒給過世的人。\n他說，紙人最怕的就是像人。',5),2.1);
   backDoor(()=>G.ready,()=>'還沒給阿公點蠟燭。')},
 2(){goal('找齊紙厝缺的三樣：紙門、紙窗、紙燈籠');G.n=0;put(D.girl,-2.35,-15.4,.35);put(D.boy,.85,-15.4,-.35);D.girl.track=D.boy.track=true;D.pDoor.visible=D.pWin.visible=D.pLan.visible=false;
   const got=k=>{G.n++;say(`找到${k}。`,2.5);if(k=='紙燈籠')gustSoon(1.2,true);if(k=='紙門'){D.girl.gone=1;if(opt.scare>2)soon(1.1,()=>pop(.62,.4));else soon(1.5,ghost)}if(G.n==3){goal('回到前面的工坊，把紙厝補齊');act('fix',-1.3,1,-3.75,'補上門、窗、燈籠',fix,1.5)}};
@@ -1004,10 +1005,10 @@ async function startWatch(n,again){
   if(g!=G.gen)return;G.mode='play';grab();black(0,1.6)}
 
 function choose(){release();G.mode='choice';show('hud',0);G.look={p:V(-.8,1.45,-14.3),k:4};D.sub.turn=true;sfx('rustle',{x:-.8,y:1,z:-14.3});
-  $('cq').textContent='它轉過來，低著頭。它沒有臉。桌上有一支硃砂筆，你的手裡有火。';const o=[['替它畫一張臉，點上眼睛',endA],['把它燒給阿公',endB]];if(G.lotus.size>2)o.push(['給它一個名字',endC]);
+  $('cq').textContent='這就是寫著你名字的紙人，二十年來一直替你生病。它低著頭，沒有臉，也沒有自己的名字。桌上有一支硃砂筆，你的手裡有火。';const o=[['替它畫一張臉，點上眼睛',endA],['把它燒給阿公',endB]];if(G.lotus.size>2)o.push(['給它一個名字',endC]);
   $('cb').replaceChildren(...o.map(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{show('choice',0);G.mode='cut';drop('sub');f()};return b}));setTimeout(()=>G.mode=='choice'&&show('choice'),1400)}
 const front=(d=.62)=>{G.pos.set(-.8,1.55,-14.3+d)};
-async function fin(t,p,k){store.set({w:0,ends:[...new Set([...(store.get().ends||[]),k])]});show('hud',0);await wait(.4);$('eh').textContent=t;$('ep').textContent=p;const n=store.get().ends.length;$('es').textContent=`已見過的結局 ${n}／3`+(G.lotus.size<3?`　紙蓮花 ${G.lotus.size}／3，二更、三更、四更各藏一朵`:'');G.mode='end';show('end')}
+async function fin(t,p,k){store.set({w:0,ends:[...new Set([...(store.get().ends||[]),k])]});show('hud',0);await wait(.4);$('eh').textContent=t;$('ep').textContent=p;const n=store.get().ends.length;$('es').textContent=`已見過的結局 ${n}／3`+(G.lotus.size<3?`　紙蓮花 ${G.lotus.size}／3，二更、三更、四更各藏一朵`:'');G.mode='end';$('rc').hidden=k!='C';show('end');$('end').scrollTop=0}
 async function endA(){const f=D.sub;show('hud',0);f.turn=false;f.rotation.y=0;f.head.rotation.set(.25,0,0);
   await lines('左眼。',1.4);sfx('pluck',null,1,220);await lines('右眼。',1.4);sfx('pluck',null,1,207);await wait(.6);f.face('eyes');G.fear=1;if(!calm()){sfx('sting');if(!opt.flash)G.fl=1}else sfx('low');G.look={p:V(-.8,1.5,-14.3),k:20};
   for(let i=0;i<20;i++){f.head.rotation.x=lerp(.25,-.05,i/19);await wait(.05)}await wait(1.2);await black(1,.5);
