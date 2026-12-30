@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>點睛</title>
-<meta name="claude:search" content="點睛：第一人稱 3D 台灣民俗恐怖遊戲。玩家提著油燈在接下午夜訂單的老糊紙店巡夜，從一更巡到五更，護住燈火、盯住沒有眼睛的紙人，並在天亮前做出選擇。可選三級難度與三級恐怖程度。暗色、燭光、雨夜、紙紮風格。A first-person Taiwanese folk horror walking game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Serif+TC:wght@400;600;900&display=swap">
 <style>
@@ -482,7 +481,7 @@ function build(){
     for(const[y,r]of[[.05,.26],[.2,.235],[.35,.21],[.5,.18],[.62,.15],[.7,.17],[.78,.19]])add(new T.TorusGeometry(r,.006,5,26),M.bamboo,x,y*h,z,Math.PI/2);cyl(.009,.009,h,M.bamboo,x,h/2,z,5);for(let i=0;i<6;i++)add(new T.TorusGeometry(.11,.0045,5,22),M.bamboo,x,h*.94,z,0,i*.5236);add(new T.TorusGeometry(.11,.005,5,22),M.bamboo,x,h*.94,z,Math.PI/2);cyl(.007,.007,.75,M.bamboo,x,h*.77,z,5,0,.4,Math.PI/2);
     add(para((u,t)=>{const a=(u-.5)*3.4,r=.2+.06*t;return[Math.sin(a)*r,h*.7-t*h*.42,Math.cos(a)*r*.85]},18,8,false),M.cloth,x,0,z,0,sr()*6);solid(x,z,.45,.45)};
   skel(-2.4,-1.35,1.6);skel(-1.75,-.95,1.35);sheet(-2.55,-2.55,1.72,.3,.3,1);sheet(-2.5,-4.6,1.35,.34,0,2);sheet(2.6,-7.45,1.75,.3,1,3);sheet(2.55,-8.35,1.55,.31,2,5);horse(-1.2,-7.75,.35);
-  for(const[z,n]of[[-2.6,6],[-6.3,7]]){cyl(.004,.004,6,M.bamboo,0,2.78,z,4,0,0,Math.PI/2);for(let i=0;i<n;i++){const x=-2.3+i*.72,m=[M.white,M.crim,M.yel,M.pink][(i+n)%4],l=.42+sr()*.35;if(x>-2&&x<-.6&&z<-4)continue;add(para((u,t)=>[(u-.5)*.46,-t*l,Math.sin(t*3+u*2)*.045],6,8,false),m,x,2.79,z,0,(sr()-.5)*.3)}}
+  for(const[z,n]of[[-2.6,6],[-6.3,7]]){cyl(.004,.004,6,M.bamboo,0,2.78,z,4,0,0,Math.PI/2);for(let i=0;i<n;i++){const x=-2.3+i*.72,m=(M.hang||=[0xe8dcc0,0x94201a,0xb08a3a,0xb0707a].map(c=>patch(new T.MeshStandardMaterial({color:c,roughness:.8,side:2,normalMap:M.paper.normalMap,normalScale:new T.Vector2(.12,.12)}))))[(i+n)%4],l=.42+sr()*.35;if(x>-2&&x<-.6&&z<-4)continue;add(para((u,t)=>[(u-.5)*.46,-t*l,Math.sin(t*3+u*2)*.045],6,8,false),m,x,2.79,z,0,(sr()-.5)*.3)}}
   for(let i=0;i<170;i++){const x=(sr()-.5)*5.4,z=-.5-sr()*8.2,s=.015+sr()*.055;add(new T.PlaneGeometry(s,s*(1+sr()*2.4)),[M.white,M.crim,M.yel,M.pink,M.gold,M.grn][i%6],x,.006+sr()*.008,z,-Math.PI/2+(sr()-.5)*.3,0,sr()*6)}
   box(.04,.34,.26,M.black,2.96,1.6,-7.9);for(let i=0;i<3;i++)cyl(.012,.012,1.6,M.black,2.97,2.5,-7.83-i*.06,6);cyl(.004,.004,.55,M.black,.55,3,-3.4,4);lathe([[.02,.1],[.05,.08],[.19,0]],M.grn,.55,2.64,-3.4,22);ball(.045,M.white,.55,2.63,-3.4);
   for(let i=0;i<3;i++)box(.42-.05*i,.26,.36,M.card,-.05+i*.03,.13+i*.265,-8.65,.1-i*.14);solid(0,-8.65,.5,.45);
@@ -567,6 +566,10 @@ function body(p,id,o={}){const B=BOD[id],h=B.h,g=new T.Group();p.add(g);if(!B.a)
   g.mo=v=>{for(const k in g.P)if(g.P[k].morphTargetInfluences)g.P[k].morphTargetInfluences[0]=v};return g}
 /* 泡過水、洗到發黃的布 */
 function TXC(){if(BTX.cl)return BTX.cl;const S=512,[c,g]=mk(S),im=g.createImageData(S,S),d=im.data;for(let y=0,i=0;y<S;y++)for(let x=0;x<S;x++,i++){const a=n1[i],b=n2[i],e=((x>>1)+(y>>1))%2,s=clamp((b-.55)*3)*.35,k=(.74+(b-.5)*.36+e*.05+n3[i]*.10)*(1-s*.45),w=clamp((a-.5)*3);d[i*4]=250*k*lerp(1,.86,w);d[i*4+1]=243*k*lerp(1,.80,w);d[i*4+2]=226*k*lerp(1,.68,w);d[i*4+3]=255}g.putImageData(im,0,0);return BTX.cl=canvasTex(c)}
+/* 舉手之前，把袖子跟衣身黏在一起的布剪開，不然會拉出一片翅膀 */
+function cutArm(g,A,top=1.24){for(const k in g.P){const m=g.P[k];if(m.userData.cut||k=='skin')continue;m.userData.cut=1;const G=m.geometry=m.geometry.clone(),P=G.attributes.position,I=G.attributes.skinIndex,W=G.attributes.skinWeight,X=G.index,on=[],arm=j=>A.includes(j);
+  for(let i=0;i<P.count;i++){const a=I.getX(i),b=I.getY(i),w=W.getX(i),aa=arm(a),ab=arm(b),k=(aa?w:0)+(ab?1-w:0);on[i]=k>.5;if(aa!=ab&&P.getY(i)<top){const u=(k>.5)==aa?1:0;W.setX(i,u);W.setY(i,1-u)}}
+  const o=[];for(let i=0;i<X.count;i+=3){const a=X.getX(i),b=X.getX(i+1),c=X.getX(i+2);if((on[a]!=on[b]||on[b]!=on[c])&&Math.min(P.getY(a),P.getY(b),P.getY(c))<top)continue;o.push(a,b,c)}G.setIndex(o)}}
 /* 慢慢轉向鏡頭（o.off：偏多少） */
 const _bw=new T.Vector3();function turnTo(g,off=0,k=1){g.getWorldPosition(_bw);let a=Math.atan2(cam.position.x-_bw.x,cam.position.z-_bw.z)+off;for(let q=g.parent;q;q=q.parent)a-=q.rotation.y;g.rotation.y=k>=1?a:g.rotation.y+Math.atan2(Math.sin(a-g.rotation.y),Math.cos(a-g.rotation.y))*k}
 
@@ -650,7 +653,12 @@ function figure(type,name){
     if(!sub){R('uaL',0,0,-.48);R('uaR',0,0,.48);R('faL',.1,-.85,.30);R('faR',.1,.85,-.30);if(p==1){R('uaL',.25,0,-.55);R('uaR',.25,0,.55);R('faL',1.05,0,0);R('faR',1.05,0,0);R('haL',.2,0,0);R('haR',.2,0,0)}
       if(p==2){R('uaL',-1.0,0,-.42);R('uaR',-1.0,0,.42);R('faL',.35,0,0);R('faR',.35,0,0);R('haL',.5,0,0);R('haR',.5,0,0)}if(p==3){R('uaL',-1.7,0,0);R('uaR',-1.7,0,0)}if(p==4){R('uaR',-1.0,0,.42);R('faR',.35,0,0);R('haR',.5,0,0)}}
     else{R('uaL',0,0,-.42);R('uaR',0,0,.42);if(p==0){R('uaL',-.35,0,-.42);R('uaR',-.35,0,.42);R('faL',-.9,0,0);R('faR',-.9,0,0)}if(p==2){R('uaL',-1.3,0,-.42);R('uaR',-1.3,0,.42);R('haL',.4,0,0);R('haR',.4,0,0)}if(p==3){R('uaL',-2.3,0,.2);R('uaR',-2.3,0,-.2)}if(p==4)R('uaR',-1.35,0,.42)}};
-  pose();fuse(head);scene.add(g);return Object.assign(g,{head:bd.head,pose,burn,type,bd,face:k=>{const e=k=='eyes',f=e?f1:f0;skin.map=f.map;skin.normalMap=f.normalMap;bd.mo(e?1:0)},b});
+  /* 沒有臉的那一個：把五官抹平成一張素面的紙，點了眼睛才長出臉 */
+  let flat=()=>{};if(sub){const G=bd.P.skin.geometry,P=G.attributes.position,N=G.attributes.normal,C=G.attributes.color,U0=G.attributes.uv,s0=[P,N,C,U0].map(a=>a.array.slice()),s1=s0.map(a=>a.slice()),v=V3(0,0,0),ax=[.079,.117,.095];
+    for(let i=0;i<P.count;i++){const y=P.getY(i);if(y<1.375)continue;v.set(P.getX(i),y-1.487,P.getZ(i)-.045);const l=v.length()||1;v.divideScalar(l);const w=ss(.02,.42,v.z)*ss(1.378,1.402,y),R=1/Math.hypot(v.x/ax[0],v.y/ax[1],v.z/ax[2]),n=[v.x/ax[0]**2,v.y/ax[1]**2,v.z/ax[2]**2],nl=Math.hypot(...n),p=[v.x*R,1.487+v.y*R,.045+v.z*R];for(let k=0;k<3;k++){s1[0][i*3+k]=lerp(s0[0][i*3+k],p[k],w);s1[1][i*3+k]=lerp(s0[1][i*3+k],n[k]/nl,w);s1[2][i*3+k]=lerp(s0[2][i*3+k],1,w)}}
+    for(let i=0;i<P.count;i++){s1[3][i*2]=P.getX(i)*2.2+P.getZ(i)*1.1;s1[3][i*2+1]=P.getY(i)*2.2}
+    flat=on=>[P,N,C,U0].forEach((a,k)=>{a.array.set(on?s1[k]:s0[k]);a.needsUpdate=true})}
+  pose();fuse(head);scene.add(g);return Object.assign(g,{head:bd.head,pose,burn,type,bd,face:k=>{const e=k=='eyes',f=e?f1:f0,B=sub&&!e;skin.map=B?M.paper.map:f.map;skin.normalMap=B?M.paper.normalMap:f.normalMap;if(sub){flat(!e);skin.color.set(e?0xa49c90:0xa89a78);skin.normalScale.setScalar(e?.35:.13);for(const q in bd.P)if(!/jacket|sleeve|skin|shoe|skirt|yoke/.test(q))bd.P[q].visible=e}bd.mo(e?1:0)},b});
 }
 
 /* 架上的紙頭：同一張臉，還沒接上身體 */
@@ -860,7 +868,7 @@ let subT=0;function say(t,s=3.5){$('sub').textContent=t;$('sub').style.opacity=1
 function goal(t){$('obj').innerHTML='';const b=document.createElement('b');b.textContent=HAN[G.w]+'更';$('obj').append(b,t)}
 async function black(on,s=.8){$('black').style.transition=`opacity ${s}s`;$('black').style.opacity=on?1:0;await wait(s)}
 async function card(a,b,s=2.6){$('card').firstElementChild.textContent=a;$('card').lastElementChild.textContent=b;$('card').style.opacity=1;await wait(s);$('card').style.opacity=0;await wait(.7)}
-async function lines(t,s=3.6){const e=$('lines');e.textContent=t;e.style.opacity=1;await wait(s);e.style.opacity=0;await wait(1.1)}
+async function lines(t,s=3.6){$('sub').style.opacity=0;const e=$('lines');e.textContent=t;e.style.opacity=1;await wait(s);e.style.opacity=0;await wait(1.1)}
 let noteCb;function note(t,cb){release();G.mode='note';$('paper').innerHTML='';const s=document.createElement('div');t.split('*').forEach((x,i)=>{const e=document.createElement(i%2?'em':'span');e.textContent=x;s.append(e)});const b=document.createElement('button');b.textContent='收起來';b.onclick=closeNote;$('paper').append(s,b);show('note');noteCb=cb;sfx('rustle',null,.5)}
 function closeNote(){show('note',0);G.mode='play';grab();const c=noteCb;noteCb=null;c?.()}
 const act=(id,x,y,z,label,fn,r=2.1)=>{const a={id,p:V(x,y,z),label,fn,r};G.acts.push(a);return a};
@@ -1018,7 +1026,7 @@ async function endA(){const f=D.sub;show('hud',0);f.turn=false;f.rotation.y=0;f.
   sfx('step',f.position);for(let i=0;i<150;i++){const t=i/149;f.position.x=lerp(-.4,1.7,clamp(t*1.6));f.position.z=lerp(-13.6,-9.6,t);f.rotation.y=lerp(.4,.05,t);if(i%16==0)sfx('step',{x:f.position.x,y:0,z:f.position.z});if(i==60)lines('你想喊，嘴巴卻是畫上去的。\n你跟紙人，交換了位置。',3.2);await wait(.045)}
   sfx('door',{x:0,y:1,z:0});await wait(1.2);await black(1,1.6);f.carry=false;G.hold=false;await lines(G.answered?`「${name()}，吃飯了。」\n門外有人在叫。這次，它應了。`:`門外有人喊「${name()}」。\n它應得很自然。`,4.2);fin('結局：點睛','紙人代替你走出店門，你留在店裡，變成了紙人。天亮以後，沒有人發現有什麼不一樣。大家只覺得，你怎麼再也不喝熱湯了。','A')}
 async function endB(){const f=D.sub;show('hud',0);f.turn=false;await lines('你把燈靠近它的袖口。',2.4);sfx('match');G.fire=1;f.pose(1);
-  for(let i=0;i<150;i++){const t=i/149;f.burn.value=t*1.15;G.warm=Math.sin(Math.min(1,t*1.3)*Math.PI)*1;f.head.rotation.x=.3*(1-t);if(i==30)lines('它沒有躲。',2.2);if(i==95)lines('它的手抬起來，像是要替你擋煙。',2.8);if(i==60)f.pose(4);await wait(.055)}
+  for(let i=0;i<150;i++){const t=i/149;f.burn.value=t<.76?t*.62:.471+(t-.76)*2.9;G.warm=Math.sin(Math.min(1,t*1.3)*Math.PI)*1;f.head.rotation.x=.3*(1-t);if(i==30)lines('它沒有躲。',2.2);if(i==95)lines('它的手抬起來，像是要替你擋煙。',2.8);if(i==60)f.pose(4);await wait(.055)}
   G.fire=0;hide(f);await wait(1);for(let i=0;i<40;i++){G.dawn=lerp(.12,1,i/39);await wait(.05)}await lines('天亮了。',2.2);await black(1,1.6);await lines('隔天早上，你洗臉的時候，\n毛巾上沾了一小片紙。',4.4);fin('結局：燒化','你以為是昨晚沾到的紙灰。擦掉一片，又有一片。','B')}
 async function endC(){const f=D.sub;f.turn=false;
   const nm=await new Promise(r=>{$('cq').textContent='三朵紙蓮花在你手心。你想叫它……';const i=document.createElement('input');i.type='text';i.maxLength=6;i.id='subname';i.placeholder='阿紙';i.setAttribute('aria-label','給它的名字');const b=document.createElement('button');b.className='main';b.textContent='叫它';b.onclick=()=>{i.blur();show('choice',0);r(i.value.trim()||'阿紙')};$('cb').replaceChildren(i,b);show('choice');if(!touch)i.focus()});

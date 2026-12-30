@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>熟人請進</title>
-<meta name="claude:search" content="熟人請進：生人勿進的最後一扇門。把前面五張沒送出去的訂單收齊，替畫在牆上的人畫一扇門。The finale of a Taiwanese folk-horror anthology.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
@@ -466,7 +465,7 @@ let subT=0;const say=(t,s=3.6)=>{$('sub').textContent=t;$('sub').style.opacity=1
 const goal=(t,b='')=>{const e=$('obj');e.textContent='';if(b){const q=document.createElement('b');q.textContent=b;e.append(q)}e.append(t)};
 async function black(on,s=.8){$('black').style.transition=`opacity ${s}s`;$('black').style.opacity=on?1:0;await wait(s)}
 const cut=on=>{$('black').style.transition='none';$('black').style.opacity=on?1:0};
-async function lines(t,s=3.2){const e=$('lines');e.textContent=t;e.style.opacity=1;await wait(s);e.style.opacity=0;await wait(.9)}
+async function lines(t,s=3.2){$('sub').style.opacity=0;const e=$('lines');e.textContent=t;e.style.opacity=1;await wait(s);e.style.opacity=0;await wait(.9)}
 async function card(a,b='',s=2.2){const e=$('card');e.firstElementChild.textContent=a;e.lastElementChild.textContent=b;e.style.opacity=1;await wait(s);e.style.opacity=0;await wait(.7)}
 const soon=(s,f)=>{const g=G.gen;wait(s).then(async()=>{while(alive(g)&&G.mode!='play')await wait(.3);if(alive(g))f()})};
 let noteCb;function note(t,lb='收起來'){rel();const m=G.mode;G.mode='note';const s=document.createElement('div');t.split('*').forEach((x,i)=>{const e=document.createElement(i%2?'em':'span');e.textContent=x;s.append(e)});const b=document.createElement('button');b.textContent=lb;$('paper').replaceChildren(s,b);show('note');sfx('rustle',null,.5);return new Promise(r=>{noteCb=()=>{show('note',0);G.mode=m=='note'?'play':m;noteCb=null;if(G.mode=='play')grab();r()};b.onclick=noteCb})}
@@ -564,8 +563,14 @@ const SKIN=f(0xa8aca0,{roughness:.45}),SKIN2=f(0xc2b8a6,{roughness:.5}),NAIL=f(0
 /* 扣住邊緣的手指：side 'top' 從門頂垂下，'edge' 從門縫伸出 */
 function grip(g,x,y,z,side,s=1,m=SKIN,dir=1){for(let i=0;i<4;i++){const l=(.1-Math.abs(i-1.4)*.012)*s,o=(i-1.5)*.027*s;if(side=='top'){gm(g,new T.CapsuleGeometry(.0105*s,l,6,12),m,x+o,y-l*.42,z,.08,0,(i-1.5)*.07);gm(g,new T.SphereGeometry(.009*s,10,8),NAIL,x+o+(i-1.5)*.007*s,y-l*.92,z+.008*s,0,0,0,[.8,1.3,.4]);gm(g,new T.SphereGeometry(.0135*s,10,8),m,x+o,y+.004,z-.004)}
   else{gm(g,new T.CapsuleGeometry(.0105*s,l,6,12),m,x+dir*l*.42,y+o,z,0,.1*dir,Math.PI/2+(i-1.5)*.08);gm(g,new T.SphereGeometry(.009*s,10,8),NAIL,x+dir*l*.92,y+o+(i-1.5)*.006,z+.008*s,0,0,0,[1.3,.8,.4])}}}
-const hands=(w,h,n,col,sz,yr)=>{const[c,g]=mk(w,h);g.clearRect(0,0,w,h);for(let i=0;i<n;i++){g.save();g.translate(rnd(w*.93,w*.07),rnd(h*yr[1],h*yr[0]));g.rotate(rnd(.7,-.7));const s=sz*rnd(1.25,.8);g.filter='blur(1.4px)';g.scale(s*(i%2?1:-1),s);g.globalAlpha=rnd(.6,.14);g.fillStyle=col;g.beginPath();g.ellipse(0,8,15,17,0,0,7);g.fill();for(let k=0;k<4;k++){g.save();g.rotate((k-1.5)*.2);g.beginPath();g.ellipse(0,-26-(k==1||k==2?5:0),4.4,15,0,0,7);g.fill();g.restore()}g.save();g.translate(14,6);g.rotate(1);g.beginPath();g.ellipse(0,-11,4.6,12,0,0,7);g.fill();g.restore();if(i%3==0){const q=g.createLinearGradient(0,10,0,120);q.addColorStop(0,col);q.addColorStop(1,'transparent');g.fillStyle=q;g.globalAlpha*=.6;g.fillRect(-12,12,24,100)}g.restore()}
-  g.globalCompositeOperation='destination-out';for(let i=0;i<w*h/45;i++){g.globalAlpha=rnd(.8);g.fillRect(rnd(w),rnd(h),rnd(5,1),rnd(4,1))}return canvasTex(c)};
+/* 手印：掌根、掌緣、指節、指腹分開蓋，指頭之間留縫，才像真的手 */
+const hands=(w,h,n,col,sz,yr)=>{const[c,g]=mk(w,h);g.clearRect(0,0,w,h);const E=(x,y,a,b,r=0,k=1)=>{g.globalAlpha=A*k;g.beginPath();g.ellipse(x,y,a,b,r,0,7);g.fill()};let A=1;
+  for(let i=0;i<n;i++){const s=sz*rnd(1.12,.88);g.save();g.translate(w*(.05+.9*(i+.5)/n)+rnd(w/n*.3,-w/n*.3),h*(yr[0]+(yr[1]-yr[0])*(((i*.618)%1)*.8+Math.random()*.2)));g.rotate(rnd(.38,-.38));g.scale(s*(i%2?1:-1),s);g.filter=`blur(${Math.max(.5,s*.5)}px)`;g.fillStyle=col;A=rnd(.85,.4);
+    E(9,12,7.5,12,.38);E(-7,12,6.5,12.5,-.16,.9);E(-1,-4,13.5,5.2,.04);E(-1,5,9,8,0,.38);
+    [[-11.2,-9,-.24,.80],[-4.2,-12,-.07,1],[3,-12.4,.06,1.06],[9.8,-10,.2,.94]].forEach(([x,y,r,l])=>{g.save();g.translate(x,y);g.rotate(r);E(0,-3.4*l,2.9,3.3*l,0,.85);E(0,-11.4*l,2.8,3.6*l,0,.8);E(0,-20*l,3.05,4.6*l);g.restore()});
+    g.save();g.translate(15,7);g.rotate(.92);E(0,-3,3.1,4.4,0,.85);E(0,-12.5,3.5,5.4);g.restore();
+    if(i%4==1){const q=g.createLinearGradient(0,20,0,76);q.addColorStop(0,col);q.addColorStop(1,'transparent');g.fillStyle=q;g.globalAlpha=A*.5;for(const x of[-7,1,8])g.fillRect(x,20,2.2,rnd(56,20))}g.restore()}
+  g.globalCompositeOperation='destination-out';for(let i=0;i<w*h/40;i++){g.globalAlpha=rnd(.8);g.fillRect(rnd(w),rnd(h),rnd(4,1),rnd(3,1))}return canvasTex(c)};
 
 Object.assign(GK,{ghost,grip,hands,SKIN,SKIN2,HAIRM,f,gm});
 GK.dress=(D,h=1)=>{const pr=prof([[1.4,.045],[1.34,.1],[1.28,.165],[1.12,.165],[.9,.15],[.55,.19],[.06,.27]]);return para((u,t)=>{const a=(u-.5)*6.2832,[r,y]=pr(t),k=1+ss(.2,1,t)*(.09*Math.cos(a*8+t*2)+.07*Math.cos(a*13+1)+.04*Math.cos(a*3));return[Math.sin(a)*r*k*(1+.2*ss(.1,.25,t)*(1-ss(.3,.6,t)))*h,y*h,Math.cos(a)*r*k*.68*h]},90,34)}}
