@@ -139,7 +139,7 @@ body:not(.touch) #sh{display:none}
 <section class="panel" id="intro"><form id="slip">
   <header><h2 class="t">林記糊紙　訂單</h2><span>第四十九號</span></header>
   <div class="f"><b>品項</b><span>紙人一尊，與真人同高</span></div>
-  <div class="f"><b>寫名</b><input type="text" id="nm" maxlength="6" placeholder="阿明" autocomplete="off" aria-label="寫在紙人背後的名字"></div>
+  <div class="f"><b>寫名</b><input type="text" id="nm" maxlength="6" placeholder="吳建宏" autocomplete="off" aria-label="寫在紙人背後的名字"></div>
   <div class="f"><b>難度</b><div class="stars" data-k="hard"></div></div>
   <div class="f"><b>恐怖</b><div class="stars" data-k="scare"></div></div>
   <div class="f"><b>取件</b><span>今夜五更</span></div>
@@ -432,14 +432,15 @@ Object.assign(Z3,{tb,sm,tor,
   add(para((u,t)=>{const a=(.5-u)*6.28318,[y,w,f,b]=at(t);return[Math.sin(a)*w,y,Math.cos(a)*(Math.cos(a)>0?f:b)]},56,90),M.porc);
   add(new T.CircleGeometry(1,40),WT,0,.262,.028,-Math.PI/2,0,0,[.088,.112,1]);
   add(para((u,t)=>{const a=(.5-u)*6.28318,b=t*6.28318,c=Math.cos(a)>0,W=.166+Math.cos(b)*.027,Z=(c?.262:.126)+Math.cos(b)*.027;return[Math.sin(a)*W,.420+Math.sin(b)*.010,Math.cos(a)*Z]},60,14),M.porc);
-  /* 掀起來靠在水箱上的蓋子 */for(const s of[1,-1])add(para((u,t)=>{const a=(s>0?u:1-u)*6.28318,r=t*t*(3-2*t)*.02+t*.98;return[Math.cos(a)*.176*r,Math.sin(a)*.188*r,s*(.011-.007*t*t*t)]},48,10),M.porc,0,.625,-.135,-.10);for(const q of[-1,1]){cyl(.013,.013,.05,M.porc,q*.075,.432,-.135,14,0,0,Math.PI/2)}
-  sm(.40,.34,.165,M.porc,0,.605,-.245,.028);sm(.42,.036,.185,M.porc,0,.790,-.243,.014);box(.16,.10,.10,M.porc,0,.41,-.20);tb([[-.150,.705,-.158],[-.150,.705,-.140],[-.118,.698,-.134],[-.092,.692,-.136]],.0075,M.chr,12,8);cyl(.015,.015,.012,M.chr,-.150,.705,-.160,16,Math.PI/2);
+  /* 掀起來靠在水箱上的蓋子 */for(const s of[1,-1])add(para((u,t)=>{const a=(s>0?u:1-u)*6.28318,r=t*t*(3-2*t)*.02+t*.98;return[Math.cos(a)*.174*r,Math.sin(a)*.166*r,s*(.011-.007*t*t*t)]},48,10),M.porc,0,.602,-.137,-.10);for(const q of[-1,1]){cyl(.013,.013,.05,M.porc,q*.075,.432,-.135,14,0,0,Math.PI/2)}
+  sm(.40,.40,.165,M.porc,0,.635,-.245,.028);sm(.42,.036,.185,M.porc,0,.850,-.243,.014);box(.16,.10,.10,M.porc,0,.41,-.20);
+  /* 沖水把手：圓座、短軸、往下微彎的扳手，全部在蓋子上面 */cyl(.0175,.0195,.008,M.chr,-.140,.803,-.1590,28,Math.PI/2);cyl(.0085,.0085,.022,M.chr,-.140,.803,-.1460,20,Math.PI/2);add(para((u,t)=>{const a=(.5-u)*6.28318,k=Math.sin(Math.min(1,t*9)*1.5708)*Math.sin(Math.min(1,(1-t)*7)*1.5708),w=(.0070+.0030*t)*k;return[-.150+t*.078,.804-.010*t*t+Math.sin(a)*w,-.1360+.004*Math.sin(t*3.1)+Math.cos(a)*.0048*k]},20,28),M.chr);
   for(const q of[-1,1])cyl(.011,.013,.014,M.porc,q*.098,.026,.02,12);tb([[-.15,.45,-.28],[-.20,.34,-.30],[-.205,.16,-.31],[-.205,.14,-.36]],.008,M.chr,16,8);cyl(.016,.016,.03,M.chr,-.205,.15,-.325,12,Math.PI/2)},
- roll(){const H=Math.PI/2,m=M.tp||=patch(new T.MeshStandardMaterial({color:0xd9d6cc,roughness:.96,side:2,normalMap:M.paper.normalMap,normalScale:new T.Vector2(.25,.25)}));
-  /* 紙捲：外圈、兩個端面（有捲紋與紙筒洞）、垂下來的一張 */cyl(.052,.052,.098,m,0,0,0,44,0,0,H);for(const q of[-1,1]){for(let k=0;k<5;k++)tor(.0235+k*.0055,.0007,M.cloth,q*.0494,0,0,0,H,0,1,40);cyl(.0195,.0195,.0008,M.card,q*.0494,0,0,28,0,0,H);cyl(.0165,.0165,.0010,M.black,q*.0495,0,0,28,0,0,H)}
-  add(para((u,t)=>{const a=1.15-t*2.2;if(t<.5){const g=1.15-t*2*1.15;return[(u-.5)*.098,Math.sin(g)*.0528,Math.cos(g)*.0528]}const k=(t-.5)*2;return[(u-.5)*.098+.002*Math.sin(k*5),-k*.135-.0015*Math.abs(Math.sin(u*28))*(k>.96?1:0),.0528-.006*k+.004*Math.sin(k*3.1)]},16,30,false),m);
-  /* 半圓鐵蓋 */add(para((u,t)=>{const a=-1.25+t*2.95;return[(u-.5)*.118,Math.cos(a)*.060,Math.sin(a)*.060*-1]},4,26,false),M.tpc||=patch(new T.MeshStandardMaterial({color:0xa9b0ae,metalness:.45,roughness:.38,side:2})));for(const q of[-1,1])add(new T.CircleGeometry(.060,26,0,Math.PI),M.tpc,q*.059,0,0,0,H,0);
-  cyl(.005,.005,.122,M.chr,0,0,0,10,0,0,H);sm(.118,.055,.008,M.chr,0,.03,-.068,.004)},
+ roll(){const H=Math.PI/2,P=.056,m=M.tp||=patch(new T.MeshStandardMaterial({color:0xd6d2c6,roughness:.97,side:2})),e=M.tpe||=patch(new T.MeshStandardMaterial({color:0xb9b4a6,roughness:1})),c=M.tpc||=patch(new T.MeshStandardMaterial({color:0xb4bab8,metalness:.5,roughness:.34,side:2}));
+  /* 紙捲：外圈、兩個端面（淡淡的捲紋）、紙筒和中間的洞 */cyl(P,P,.098,m,0,0,0,56,0,0,H);for(const q of[-1,1]){for(let k=0;k<4;k++)tor(.027+k*.0072,.0005,e,q*.0490,0,0,0,H,0,1,48);cyl(.0215,.0215,.0012,M.card,q*.0492,0,0,36,0,0,H);cyl(.0180,.0180,.0012,M.black,q*.0496,0,0,36,0,0,H)}
+  /* 從上面繞過前面、再垂下來的那一張 */add(para((u,t)=>{const x=(u-.5)*.097;if(t<.5){const g=1.5*(1-t*2);return[x,Math.sin(g)*(P+.0012),Math.cos(g)*(P+.0012)]}const k=(t-.5)*2;return[x+.0025*k*k,-k*.118+(k>.97?.0022*Math.sin(u*21)+.004*u:0),P+.0012-.010*k*k+.0022*Math.sin(u*5+1)*k]},24,40,false),m);
+  /* 不鏽鋼架：牆上的底板、兩支側臂、中間的軸、上面一片弧形蓋 */sm(.128,.070,.006,c,0,.022,-.074,.003);for(const q of[-1,1]){sm(.005,.026,.082,c,q*.0585,.0,-.034,.0022);cyl(.0145,.0145,.005,c,q*.0585,0,.004,24,0,0,H)}cyl(.006,.006,.120,c,0,0,0,14,0,0,H);
+  for(const o of[0,.0016])add(para((u,t)=>{const g=2.62-t*1.95,R0=P+.0105+o;return[(u-.5)*.128,Math.sin(g)*R0,Math.cos(g)*R0]},4,30,false),c);cyl(.0022,.0022,.128,c,0,Math.sin(.67)*(P+.0113),Math.cos(.67)*(P+.0113),10,0,0,H)},
  socket(){sm(.075,.115,.012,M.ivory,0,0,0,.004);for(const y of[.026,-.026])for(const s of[-1,1])box(.004,.016,.003,M.rubr,s*.009,y,.0068);cyl(.003,.003,.002,M.chr,0,0,.0068,8,Math.PI/2)},
  swit(){sm(.075,.115,.012,M.ivory,0,0,0,.004);sm(.028,.05,.012,M.ivory,0,0,.006,.004,0,.12)},
  /* 塑膠袋 */
@@ -1001,7 +1002,7 @@ async function lift(m,d=.45,z=-.42,face=false){const p=m.position.clone(),q=m.qu
 const ordHome=()=>{const h=D.ord.home;D.ord.visible=true;D.ord.position.set(h[0],h[1],h[2]);D.ord.rotation.set(0,h[3],0)};
 const drop=id=>{G.acts=G.acts.filter(a=>a.id!=id)};
 function item(id,mesh,x,y,z,label,fn,ry=0){mesh.position.set(x,y,z);mesh.rotation.y=ry;scene.add(mesh);G.items.push(mesh);act(id,x,y+.03,z,label,async()=>{const g=G.gen;drop(id);sfx('pick',null,.8);await lift(mesh,.38,-.34);if(g!=G.gen)return;scene.remove(mesh);fn()})}
-const name=()=>opt.name||'阿明';
+const name=()=>opt.name&&opt.name!='阿明'?opt.name:'吳建宏';
 
 /* 視線：紙人只在你沒看著的時候動 */
 const fr=new T.Frustum(),pm=new T.Matrix4(),tmp=V(0,0,0);
@@ -1208,7 +1209,7 @@ const tidy=()=>{if($('paper'))fitP();for(const e of document.querySelectorAll('.
 const HOW=["每一更要做的事，寫在畫面左上角。做完以後從後門出去，就會進入下一更。", "起風的時候，{按住「護燈」|按住空白鍵}，用手擋住風。沒有擋，燈會被吹熄。", "紙人會趁你沒在看它的時候靠近。發現它靠近了，就一直看著它，它就不會動。", "聽到有人叫你的名字，不要回應。"];let howCb=null;const howTx=()=>$('how').querySelector('ol').replaceChildren(...HOW.map(t=>{const l=document.createElement('li');l.textContent=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>touch?a:b);return l}));howTx();onTouch.push(howTx);
 const howTo=f=>{howCb=f;show('how');$('how').scrollTop=0;$('howok').focus({preventScroll:true})},howFirst=f=>store.get().how?f():howTo(()=>{store.set({how:1});f()});$('howok').onclick=()=>{show('how',0);const f=howCb;howCb=null;f?.()};$('howb').onclick=()=>howTo(null);
 addEventListener('keydown',e=>{if(!$('how').classList.contains('on'))return;e.stopImmediatePropagation();if(e.code=='Escape'){e.preventDefault();$('howok').click()}},true);
-$('new').onclick=()=>{audioInit();A.c?.resume();show('title',0);show('intro');$('nm').value=opt.name};$('back1').onclick=()=>{show('intro',0);show('title')};
+$('new').onclick=()=>{audioInit();A.c?.resume();show('title',0);show('intro');$('nm').value=opt.name=='阿明'?'':opt.name};$('back1').onclick=()=>{show('intro',0);show('title')};
 function begin(n){opt.name=opt.name||'';D.sub.b.material.map=subTex(name());D.sub.b.material.map.offset.x=.5;show('title',0);show('intro',0);n==1?film():startWatch(n)}
 
 /* 開場：鏡頭從工作坊推進紙厝的門裡 */

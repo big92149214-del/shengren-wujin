@@ -75,7 +75,7 @@ input[type=checkbox]{accent-color:var(--or);width:22px;height:22px;flex:none}
 <section class="panel" id="intro"><form id="nav">
   <div id="map"><svg viewBox="0 0 430 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#24323a" stroke-width="10"><path d="M-10 40C90 60 120 10 220 30S380 70 450 20M40 160C80 110 60 70 130 40M320 160C300 110 350 80 330 30"/></g><path d="M70 160C110 120 180 140 214 96" fill="none" stroke="#3fa777" stroke-width="7"/><path d="M214 96C240 62 300 80 330 40" fill="none" stroke="#3fa777" stroke-width="7" stroke-dasharray="3 12" stroke-linecap="round"/><circle cx="214" cy="96" r="11" fill="#fff"/><circle cx="214" cy="96" r="6" fill="#3fa777"/><text x="250" y="112" fill="#7f9299" font-size="14">無名隧道</text></svg></div>
   <div class="b"><h2>老家</h2><p class="g">還有 1 小時 12 分　夜間山路　有雨</p>
-  <div class="f"><b>媽媽都叫你</b><input type="text" id="nm" maxlength="6" placeholder="阿明" autocomplete="off" aria-label="媽媽怎麼叫你"></div>
+  <div class="f"><b>媽媽都叫你</b><input type="text" id="nm" maxlength="6" placeholder="阿宏" autocomplete="off" aria-label="媽媽怎麼叫你"></div>
   <div class="f"><b>難度</b><div class="stars" data-k="hard"></div></div>
   <div class="f"><b>恐怖</b><div class="stars" data-k="scare"></div></div>
   <label class="f"><b>降低閃光</b><input type="checkbox" id="flash"></label>
@@ -752,7 +752,7 @@ GH.wrap=m=>bend(patch(m));GH.lady=(o={})=>{const g=body(scene,o.id||'lady',{wrap
 /* ───────── 狀態 ───────── */
 const G=window.G={mode:'load',yaw:0,pitch:0,z:60,v:0,lap:0,found:0,miss:0,odd:null,hit:false,used:[],gen:0,slow:false,fear:0,alarm:0,drive:false,cam:0,sag:0,dawn:0,shake:0};
 let clock=0;const timers=[];const wait=s=>new Promise(r=>timers.push([clock+s,r]));const alive=g=>g==G.gen;
-const show=(id,on=true)=>$(id).classList.toggle('on',on),name=()=>opt.name||'阿明';
+const show=(id,on=true)=>$(id).classList.toggle('on',on),name=()=>opt.name&&opt.name!='阿明'?opt.name:'阿宏';
 let subT=0;const say=(t,s=3.6)=>{$('sub').textContent=t;$('sub').style.opacity=1;subT=clock+s};
 async function black(on,s=.8){$('black').style.transition=`opacity ${s}s`;$('black').style.opacity=on?1:0;await wait(s)}
 async function lines(t,s=3.4){$('sub').style.opacity=0;const e=$('lines');e.textContent=t;e.style.opacity=1;await wait(s);e.style.opacity=0;await wait(1)}
@@ -865,7 +865,7 @@ const tidy=()=>{if($('paper'))fitP();for(const e of document.querySelectorAll('.
 const HOW=["你在開車，車子會自己往前走。{拖著畫面|移動滑鼠}可以轉頭看四周。", "進山洞的第一圈，一切正常。先記住山洞和車子裡原本的樣子。", "從第二圈開始，每一圈會有一個地方跟原本不一樣。找到了就看著它，按{「喇叭」|空白鍵}。", "每找對一次，離出口就近 100 公尺。漏看太多次，會有東西上車。", "來不及看的時候，按住{「慢行」| S 鍵}，車子會開慢一點。"];let howCb=null;const howTx=()=>$('how').querySelector('ol').replaceChildren(...HOW.map(t=>{const l=document.createElement('li');l.textContent=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>touch?a:b);return l}));howTx();onTouch.push(howTx);
 const howTo=f=>{howCb=f;show('how');$('how').scrollTop=0;$('howok').focus({preventScroll:true})},howFirst=f=>store.get().how?f():howTo(()=>{store.set({how:1});f()});$('howok').onclick=()=>{show('how',0);const f=howCb;howCb=null;f?.()};$('howb').onclick=()=>howTo(null);
 addEventListener('keydown',e=>{if(!$('how').classList.contains('on'))return;e.stopImmediatePropagation();if(e.code=='Escape'){e.preventDefault();$('howok').click()}},true);
-$('new').onclick=()=>{audioInit();engine();A.c?.resume();show('title',0);show('intro');$('nm').value=opt.name};$('back1').onclick=()=>{show('intro',0);show('title')};
+$('new').onclick=()=>{audioInit();engine();A.c?.resume();show('title',0);show('intro');$('nm').value=opt.name=='阿明'?'':opt.name};$('back1').onclick=()=>{show('intro',0);show('title')};
 $('nav').onsubmit=e=>{e.preventDefault();$('nm').blur();opt.name=$('nm').value.trim();store.set({name:opt.name,lap:0,found:0});audioInit();engine();A.c?.resume();howFirst(()=>start(0))};
 $('cont').onclick=()=>{audioInit();engine();A.c?.resume();start(1,clamp(store.get().found||0,0,5))};
 addEventListener('four-exit',()=>A.c?.suspend());

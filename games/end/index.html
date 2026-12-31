@@ -66,7 +66,7 @@ body.cine #dot,body.cine #cross{opacity:0!important}body.cine #sub{bottom:22px}
 #paper.led{line-height:1.8;transform:none}#paper.led em:first-child{font-size:21px}#paper.st em+em,#paper.st span+em{display:inline-block;border:2px solid #a91f14;padding:0 10px;margin:4px 6px;font-weight:700;line-height:1.7;transform:rotate(-5deg)}#paper.st em:first-of-type{display:inline;border:0;padding:0;margin:0;font-weight:400}#paper.st em:nth-of-type(even){transform:rotate(4deg)}</style>
 <section class="panel" id="title"><div id="tt"><h1 class="t hw"><img src="../../doors/t6.webp" alt="熟人請進" draggable="false"></h1><p>五張訂單都有人簽收了。只剩牆上那個人，還沒有門。</p></div><div id="menu"><button class="plain" id="new">走過去</button><button class="plain" id="cont" hidden></button><button class="plain" id="set">設定</button><button class="plain home" hidden>回走廊</button></div></section>
 <section class="panel" id="intro"><form id="form"><h2 class="t">最後一扇門</h2>
-<div class="f"><b>你的名字</b><input type="text" id="nm" maxlength="6" placeholder="阿明" autocomplete="off" aria-label="你的名字"></div>
+<div class="f"><b>你的名字</b><input type="text" id="nm" maxlength="6" placeholder="吳建宏" autocomplete="off" aria-label="你的名字"></div>
 <div class="f"><b>難度</b><div class="stars" data-k="hard"></div></div>
 <div class="f"><b>恐怖</b><div class="stars" data-k="scare"></div></div>
 <label class="f"><b>降低閃光</b><input type="checkbox" id="flash"></label>
@@ -350,14 +350,15 @@ Object.assign(Z3,{tb,sm,tor,
   add(para((u,t)=>{const a=(.5-u)*6.28318,[y,w,f,b]=at(t);return[Math.sin(a)*w,y,Math.cos(a)*(Math.cos(a)>0?f:b)]},56,90),M.porc);
   add(new T.CircleGeometry(1,40),WT,0,.262,.028,-Math.PI/2,0,0,[.088,.112,1]);
   add(para((u,t)=>{const a=(.5-u)*6.28318,b=t*6.28318,c=Math.cos(a)>0,W=.166+Math.cos(b)*.027,Z=(c?.262:.126)+Math.cos(b)*.027;return[Math.sin(a)*W,.420+Math.sin(b)*.010,Math.cos(a)*Z]},60,14),M.porc);
-  /* 掀起來靠在水箱上的蓋子 */for(const s of[1,-1])add(para((u,t)=>{const a=(s>0?u:1-u)*6.28318,r=t*t*(3-2*t)*.02+t*.98;return[Math.cos(a)*.176*r,Math.sin(a)*.188*r,s*(.011-.007*t*t*t)]},48,10),M.porc,0,.625,-.135,-.10);for(const q of[-1,1]){cyl(.013,.013,.05,M.porc,q*.075,.432,-.135,14,0,0,Math.PI/2)}
-  sm(.40,.34,.165,M.porc,0,.605,-.245,.028);sm(.42,.036,.185,M.porc,0,.790,-.243,.014);box(.16,.10,.10,M.porc,0,.41,-.20);tb([[-.150,.705,-.158],[-.150,.705,-.140],[-.118,.698,-.134],[-.092,.692,-.136]],.0075,M.chr,12,8);cyl(.015,.015,.012,M.chr,-.150,.705,-.160,16,Math.PI/2);
+  /* 掀起來靠在水箱上的蓋子 */for(const s of[1,-1])add(para((u,t)=>{const a=(s>0?u:1-u)*6.28318,r=t*t*(3-2*t)*.02+t*.98;return[Math.cos(a)*.174*r,Math.sin(a)*.166*r,s*(.011-.007*t*t*t)]},48,10),M.porc,0,.602,-.137,-.10);for(const q of[-1,1]){cyl(.013,.013,.05,M.porc,q*.075,.432,-.135,14,0,0,Math.PI/2)}
+  sm(.40,.40,.165,M.porc,0,.635,-.245,.028);sm(.42,.036,.185,M.porc,0,.850,-.243,.014);box(.16,.10,.10,M.porc,0,.41,-.20);
+  /* 沖水把手：圓座、短軸、往下微彎的扳手，全部在蓋子上面 */cyl(.0175,.0195,.008,M.chr,-.140,.803,-.1590,28,Math.PI/2);cyl(.0085,.0085,.022,M.chr,-.140,.803,-.1460,20,Math.PI/2);add(para((u,t)=>{const a=(.5-u)*6.28318,k=Math.sin(Math.min(1,t*9)*1.5708)*Math.sin(Math.min(1,(1-t)*7)*1.5708),w=(.0070+.0030*t)*k;return[-.150+t*.078,.804-.010*t*t+Math.sin(a)*w,-.1360+.004*Math.sin(t*3.1)+Math.cos(a)*.0048*k]},20,28),M.chr);
   for(const q of[-1,1])cyl(.011,.013,.014,M.porc,q*.098,.026,.02,12);tb([[-.15,.45,-.28],[-.20,.34,-.30],[-.205,.16,-.31],[-.205,.14,-.36]],.008,M.chr,16,8);cyl(.016,.016,.03,M.chr,-.205,.15,-.325,12,Math.PI/2)},
- roll(){const H=Math.PI/2,m=M.tp||=patch(new T.MeshStandardMaterial({color:0xd9d6cc,roughness:.96,side:2,normalMap:M.paper.normalMap,normalScale:new T.Vector2(.25,.25)}));
-  /* 紙捲：外圈、兩個端面（有捲紋與紙筒洞）、垂下來的一張 */cyl(.052,.052,.098,m,0,0,0,44,0,0,H);for(const q of[-1,1]){for(let k=0;k<5;k++)tor(.0235+k*.0055,.0007,M.cloth,q*.0494,0,0,0,H,0,1,40);cyl(.0195,.0195,.0008,M.card,q*.0494,0,0,28,0,0,H);cyl(.0165,.0165,.0010,M.black,q*.0495,0,0,28,0,0,H)}
-  add(para((u,t)=>{const a=1.15-t*2.2;if(t<.5){const g=1.15-t*2*1.15;return[(u-.5)*.098,Math.sin(g)*.0528,Math.cos(g)*.0528]}const k=(t-.5)*2;return[(u-.5)*.098+.002*Math.sin(k*5),-k*.135-.0015*Math.abs(Math.sin(u*28))*(k>.96?1:0),.0528-.006*k+.004*Math.sin(k*3.1)]},16,30,false),m);
-  /* 半圓鐵蓋 */add(para((u,t)=>{const a=-1.25+t*2.95;return[(u-.5)*.118,Math.cos(a)*.060,Math.sin(a)*.060*-1]},4,26,false),M.tpc||=patch(new T.MeshStandardMaterial({color:0xa9b0ae,metalness:.45,roughness:.38,side:2})));for(const q of[-1,1])add(new T.CircleGeometry(.060,26,0,Math.PI),M.tpc,q*.059,0,0,0,H,0);
-  cyl(.005,.005,.122,M.chr,0,0,0,10,0,0,H);sm(.118,.055,.008,M.chr,0,.03,-.068,.004)},
+ roll(){const H=Math.PI/2,P=.056,m=M.tp||=patch(new T.MeshStandardMaterial({color:0xd6d2c6,roughness:.97,side:2})),e=M.tpe||=patch(new T.MeshStandardMaterial({color:0xb9b4a6,roughness:1})),c=M.tpc||=patch(new T.MeshStandardMaterial({color:0xb4bab8,metalness:.5,roughness:.34,side:2}));
+  /* 紙捲：外圈、兩個端面（淡淡的捲紋）、紙筒和中間的洞 */cyl(P,P,.098,m,0,0,0,56,0,0,H);for(const q of[-1,1]){for(let k=0;k<4;k++)tor(.027+k*.0072,.0005,e,q*.0490,0,0,0,H,0,1,48);cyl(.0215,.0215,.0012,M.card,q*.0492,0,0,36,0,0,H);cyl(.0180,.0180,.0012,M.black,q*.0496,0,0,36,0,0,H)}
+  /* 從上面繞過前面、再垂下來的那一張 */add(para((u,t)=>{const x=(u-.5)*.097;if(t<.5){const g=1.5*(1-t*2);return[x,Math.sin(g)*(P+.0012),Math.cos(g)*(P+.0012)]}const k=(t-.5)*2;return[x+.0025*k*k,-k*.118+(k>.97?.0022*Math.sin(u*21)+.004*u:0),P+.0012-.010*k*k+.0022*Math.sin(u*5+1)*k]},24,40,false),m);
+  /* 不鏽鋼架：牆上的底板、兩支側臂、中間的軸、上面一片弧形蓋 */sm(.128,.070,.006,c,0,.022,-.074,.003);for(const q of[-1,1]){sm(.005,.026,.082,c,q*.0585,.0,-.034,.0022);cyl(.0145,.0145,.005,c,q*.0585,0,.004,24,0,0,H)}cyl(.006,.006,.120,c,0,0,0,14,0,0,H);
+  for(const o of[0,.0016])add(para((u,t)=>{const g=2.62-t*1.95,R0=P+.0105+o;return[(u-.5)*.128,Math.sin(g)*R0,Math.cos(g)*R0]},4,30,false),c);cyl(.0022,.0022,.128,c,0,Math.sin(.67)*(P+.0113),Math.cos(.67)*(P+.0113),10,0,0,H)},
  socket(){sm(.075,.115,.012,M.ivory,0,0,0,.004);for(const y of[.026,-.026])for(const s of[-1,1])box(.004,.016,.003,M.rubr,s*.009,y,.0068);cyl(.003,.003,.002,M.chr,0,0,.0068,8,Math.PI/2)},
  swit(){sm(.075,.115,.012,M.ivory,0,0,0,.004);sm(.028,.05,.012,M.ivory,0,0,.006,.004,0,.12)},
  /* 塑膠袋 */
@@ -550,7 +551,7 @@ const uiTex=n=>{const t=new T.Texture();t.colorSpace=T.SRGBColorSpace;t.anisotro
 const G=window.G={mode:'load',yaw:0,pitch:0,pos:new T.Vector3(0,1.6,0),gen:0,fear:0,shake:0,hold:false,acts:[],fl:0};
 const L={},K={title(){},start(){},tick(){},reset(){},look:{y:[-9,9],p:[-1.2,1.2]},walk:document.body.classList.contains('walk'),total:3,hint:''};
 let clock=0;const timers=[];const wait=s=>new Promise(r=>timers.push([clock+s,r])),alive=g=>g==G.gen;
-const show=(id,on=true)=>$(id).classList.toggle('on',on),name=()=>opt.name||K.defName||'阿明';
+const show=(id,on=true)=>$(id).classList.toggle('on',on),name=()=>opt.name&&opt.name!='阿明'?opt.name:K.defName||'吳建宏';
 let subT=0;const say=(t,s=3.6)=>{$('sub').textContent=t;$('sub').style.opacity=1;subT=clock+s};
 const goal=(t,b='')=>{const e=$('obj');e.textContent='';if(b){const q=document.createElement('b');q.textContent=b;e.append(q)}e.append(t)};
 async function black(on,s=.8){$('black').style.transition=`opacity ${s}s`;$('black').style.opacity=on?1:0;await wait(s)}
@@ -615,7 +616,7 @@ const tidy=()=>{if($('paper'))fitP();for(const e of document.querySelectorAll('.
 const HOW=["沿著走廊走，把五扇門上的訂單一張一張撕下來。", "走到盡頭以後，要在牆上畫一扇門。{用手指|按住滑鼠}沿著亮點畫，亮點都畫到，才算完成一筆。", "畫的時候，走廊的燈會一盞一盞熄掉。全部熄掉以前沒有畫完，就要從第一筆重來。"];let howCb=null;const howTx=()=>$('how').querySelector('ol').replaceChildren(...HOW.map(t=>{const l=document.createElement('li');l.textContent=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>touch?a:b);return l}));howTx();onTouch.push(howTx);
 const howTo=f=>{howCb=f;show('how');$('how').scrollTop=0;$('howok').focus({preventScroll:true})},howFirst=f=>store.get().how?f():howTo(()=>{store.set({how:1});f()});$('howok').onclick=()=>{show('how',0);const f=howCb;howCb=null;f?.()};$('howb').onclick=()=>howTo(null);
 addEventListener('keydown',e=>{if(!$('how').classList.contains('on'))return;e.stopImmediatePropagation();if(e.code=='Escape'){e.preventDefault();$('howok').click()}},true);
-$('new').onclick=()=>{snd();show('title',0);show('intro');if($('nm'))$('nm').value=opt.name};for(const b of document.querySelectorAll('.back'))b.onclick=()=>{show('intro',0);show('title')};
+$('new').onclick=()=>{snd();show('title',0);show('intro');if($('nm'))$('nm').value=opt.name=='阿明'?'':opt.name};for(const b of document.querySelectorAll('.back'))b.onclick=()=>{show('intro',0);show('title')};
 $('form').onsubmit=e=>{e.preventDefault();if($('nm')){$('nm').blur();opt.name=$('nm').value.trim()}store.set({name:opt.name,w:0});snd();howFirst(()=>begin(0))};
 $('cont').onclick=()=>{snd();begin(store.get().w||1)};
 addEventListener('four-exit',()=>A.c?.suspend());document.addEventListener('visibilitychange',()=>{if(document.hidden){if(G.mode=='play')pause();else A.c?.suspend()}else if(G.mode!='pause')A.c?.resume()});
@@ -627,7 +628,7 @@ let bob=0,stepD=0;const SOL=solids;function collide(p,r){for(let k=0;k<2;k++)for
 function walkTick(dt){let x=(Ky.r||0)-(Ky.l||0)+mv.x,z=(Ky.f||0)-(Ky.b||0)-mv.y;const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}const sp=K.speed||1.9,s=Math.sin(G.yaw),c=Math.cos(G.yaw),ox=G.pos.x,oz=G.pos.z;G.pos.x+=(x*c-z*s)*sp*dt;G.pos.z+=(-x*s-z*c)*sp*dt;collide(G.pos,.24);const m=Math.hypot(G.pos.x-ox,G.pos.z-oz);bob+=m*4.4;stepD+=m;if(stepD>.68){stepD=0;sfx('step',{x:G.pos.x,y:0,z:G.pos.z},.4)}}
 /* 每一格 */
 let last=0,fT=0,fN=0,hb=0;
-function tick(dt){cursorTick(dt);U.t.value+=dt;if(G.mode!='pause'&&G.mode!='note'&&G.mode!='choice')clock+=dt;const t=U.t.value;for(let i=timers.length-1;i>=0;i--)if(timers[i][0]<=clock){const[,r]=timers.splice(i,1)[0];r()}if(subT&&clock>subT){$('sub').style.opacity=0;subT=0}
+function tick(dt){cursorTick(dt);const cs=$('cross').style,cv=G.mode=='cut'?'hidden':'';if(cs.visibility!=cv)cs.visibility=cv;/* 過場時不要有準心點在臉上 */U.t.value+=dt;if(G.mode!='pause'&&G.mode!='note'&&G.mode!='choice')clock+=dt;const t=U.t.value;for(let i=timers.length-1;i>=0;i--)if(timers[i][0]<=clock){const[,r]=timers.splice(i,1)[0];r()}if(subT&&clock>subT){$('sub').style.opacity=0;subT=0}
   if(K.walk&&G.mode=='play')walkTick(dt);
   if(G.look){const p=G.look.p,k=Math.min(1,dt*G.look.k),d=Math.hypot(p.x-G.pos.x,p.z-G.pos.z);let a=(Math.atan2(G.pos.x-p.x,G.pos.z-p.z)-G.yaw)%6.28318;if(a>Math.PI)a-=6.28318;if(a<-Math.PI)a+=6.28318;G.yaw+=a*k;G.pitch+=(Math.atan2(p.y-G.pos.y,d)-G.pitch)*k;if(G.mode=='play'&&!G.look.keep)G.look=null}
   G.shake=Math.max(0,G.shake-dt*1.5);const q=()=>(Math.random()-.5)*.035*G.shake;cam.position.set(G.pos.x+q(),G.pos.y+Math.sin(bob*2)*.016+Math.sin(t*1.4)*.003+q(),G.pos.z+q());cam.rotation.set(G.pitch+q(),G.yaw,q());
@@ -681,7 +682,7 @@ async function boot(jobs,chars=''){try{await Promise.race([Promise.all(['900 40p
   const y=()=>new Promise(r=>setTimeout(r,0));const js=[...buildMats(),ghostKit,...jobs,()=>{size();title();sync();tick(.016);twoFace();R.compile(scene,cam);draw()}];for(let i=0;i<js.length;i++){js[i]();$('lb').style.width=(i+1)/js.length*100+'%';await y()}await Promise.race([Promise.all((window.UIP||[]).map(i=>i.decode().catch(()=>0))),new Promise(r=>setTimeout(r,8000))]);show('load',0);Object.assign(G,{tick,draw,begin,K,L,R,camera:cam,press,scene});requestAnimationFrame(loop)}
 const run=(jobs,chars)=>boot(jobs,chars).catch(e=>{console.error(e);$('lt').style.cssText='font-size:15px;padding:0 24px;text-align:center';$('lt').textContent='這台裝置開不了 3D 畫面，請截圖給我：'+(e&&e.message||e)});
 /* ───────── 粉筆門 ───────── */
-K.defName='阿明';K.speed=1.7;K.look={y:[-1e9,1e9],p:[-1,1]};K.fovP=80;K.hint='門畫好了，要讓誰先走？';K.contLabel=()=>'回到牆壁前面';
+K.defName='吳建宏';K.speed=1.7;K.look={y:[-1e9,1e9],p:[-1,1]};K.fovP=80;K.hint='門畫好了，要讓誰先走？';K.contLabel=()=>'回到牆壁前面';
 SD.hard[1]='黑暗走得很慢';SD.hard[2]='一筆一筆，不要停';SD.hard[3]='沒有時間猶豫';
 const Q={got:{}};const std2=(c,o={})=>patch(new T.MeshStandardMaterial({color:c,roughness:.7,...o}));const ZW=-11.9,LN=[-1.5,-3.7,-5.9,-8.1,-10.2];
 const D5=[['dj',-1,-1.9,'一','點睛',0x7a1f18,'第四十九號　紙人一尊\n收件人：*你*\n\n有人替他取了名字。\n他自己走出店門的。'],['wc',1,-3.1,'二','有人',0x3f6664,'第四十八號　學生制服一套\n收件人：*小雨*\n下訂人：她阿爸，林水旺\n\n點名簿上的「早退」劃掉了。\n旁邊寫著：到。'],['rm',-1,-4.9,'三','前房客',0x6b5236,'第四十五號　紙鑰匙五把\n收件人：*四樓五位小姐*\n\n五雙鞋都走了。\n這次，門是她們自己開的。'],['tn',1,-6.4,'四','過山洞了',0x44505a,'第四十六號　黑紙傘一把\n收件人：*阿滿*\n\n雨停了。\n有人喊了她一聲。'],['sh',-1,-8.0,'五','小鞋',0x8a2a22,'第四十七號　紅色小鞋一雙\n收件人：*（還沒有取名字）*\n\n鞋底磨破了一點。\n他跑得很快。']];
