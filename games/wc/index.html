@@ -42,7 +42,7 @@ input[type=range]{accent-color:var(--ac);flex:1;min-width:0;height:44px}input[ty
 .warn{font-size:13px;line-height:1.7;opacity:.78;margin:12px 0}
 #load{flex-direction:column;align-items:center;justify-content:center;background:var(--bg);gap:16px;z-index:30}#load div{width:180px;height:1px;background:#3a2b1d}#load i{display:block;height:1px;width:0;background:var(--ac)}
 #how{background:#060505;z-index:24}#how .sheet{margin:auto;width:min(520px,calc(100% - 40px));padding:22px 0;color:#efe6d4;font-size:17px;line-height:1.75}#how h2{margin:0 0 10px;font-size:28px;font-weight:400}#how ol{margin:0 0 22px;padding:0;list-style:none}#how li{padding:9px 0;border-bottom:1px solid #efe6d426}#how button{min-height:48px;padding:0 26px;background:#c8372a;color:#fff;border:0;font:inherit;cursor:pointer}@media(max-height:480px){#how .sheet{font-size:15.5px;line-height:1.6;padding:12px 0;width:min(680px,calc(100% - 60px))}#how h2{font-size:22px;margin:0 0 4px}#how li{padding:5px 0}#how ol{margin-bottom:12px}}#rc{margin:0 0 18px;padding:14px 0 4px;border-top:1px solid #efe6d433}#rc h3{margin:0 0 8px;font-size:20px;font-weight:600}#rc p{margin:0 0 12px;line-height:1.8}#rc ul{margin:0 0 12px;padding:0;list-style:none;font-size:15px;opacity:.8}#rc .nx{padding-left:12px;border-left:2px solid #c8372a}#end .sheet:has(#rc:not([hidden])){margin:0 auto;padding-bottom:40px}
-</style>
+.hw{writing-mode:horizontal-tb!important;letter-spacing:0!important;margin:0!important;line-height:0!important}.hw img{display:inline-block;width:auto;height:auto;max-width:min(78vw,520px);max-height:40vh}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap">
 <style>em,#eh{font-family:"LXGW WenKai TC","Cactus Classical Serif",serif!important;font-style:normal;font-weight:700;letter-spacing:.08em;text-shadow:0 0 1px #5a0000,1px 2px 3px #7a0a0a99}em{font-size:1.18em}</style>
 </head>
@@ -65,7 +65,7 @@ input[type=range]{accent-color:var(--ac);flex:1;min-width:0;height:44px}input[ty
 #rip{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 #eye{position:absolute;left:20px;bottom:34px;width:112px;min-height:64px;font-size:20px;pointer-events:auto;touch-action:none;background:#050808d0;border:1px solid #dfe8e08c}.shut #eye{background:#dfe8e0;color:#060a09}
 body.touch #act{left:auto;right:20px;transform:none}.shut #act,.shut #dot,.shut #cross{opacity:0;pointer-events:none}</style>
-<section class="panel" id="title"><div id="tt"><h1 class="t">全棟<br>無人</h1><p>舊校舍明天就要拆了。<br>最後一個要確認的，是四樓的女廁。</p></div><div id="menu"><button class="plain" id="new">進去點交</button><button class="plain" id="cont" hidden></button><button class="plain" id="set">設定</button><button class="plain home" hidden>回走廊</button></div></section>
+<section class="panel" id="title"><div id="tt"><h1 class="t hw"><img src="../../doors/t2.webp" alt="全棟無人" draggable="false"></h1><p>舊校舍明天就要拆了。<br>最後一個要確認的，是四樓的女廁。</p></div><div id="menu"><button class="plain" id="new">進去點交</button><button class="plain" id="cont" hidden></button><button class="plain" id="set">設定</button><button class="plain home" hidden>回走廊</button></div></section>
 <section class="panel" id="intro"><form id="form"><h2 class="t">舊校舍拆除　點交單</h2>
 <div class="f"><b>地點</b><span>四樓　女廁　共六間</span></div>
 <div class="f"><b>現況</b><span>全棟已清空，無人</span></div>

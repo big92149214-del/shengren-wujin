@@ -5,7 +5,7 @@
 <title>生人勿進</title>
 <meta name="description" content="一條不該有人的走廊。每扇門後面，是一款台灣恐怖遊戲，用瀏覽器就能玩。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Serif+TC:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Noto+Serif+TC:wght@400;600&family=Iansui&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#efe6d2;--dim:#b9ad95;--red:#c8372a;--bg:#050605}
 *{box-sizing:border-box;min-width:0}
@@ -16,37 +16,43 @@ body{margin:0;--h:clamp(460px,100vh,1080px);background:var(--bg);color:var(--ink
 .t{font-family:'Cactus Classical Serif','Noto Serif TC','Noto Serif CJK TC',serif;font-weight:400}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media (max-height:520px) and (orientation:landscape){.i h1 img,.i h2 img{max-height:calc(var(--h)*var(--k,.3)*.72)}.s p{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* 走廊 */
 #hall{display:flex;height:100%;-webkit-overflow-scrolling:touch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 #hall::-webkit-scrollbar{display:none}
 .u{position:relative;flex:none;width:min(calc(var(--h)*.75),100vw);height:100%;scroll-snap-align:center;overflow:hidden;background:#0b0d0b}
-.u img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.85);transition:filter .7s}
-.u.on img,.u:hover img{filter:brightness(1.12)}
+.u>img,.u>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.85);transition:filter .7s}
+.u.on>img,.u:hover>img,.u.on>canvas,.u:hover>canvas{filter:brightness(1.12)}
 .u::before,.u::after{content:'';position:absolute;top:0;bottom:0;width:14%;z-index:1;pointer-events:none}
 .u::before{left:0;background:linear-gradient(90deg,#050605,transparent)}.u::after{right:0;background:linear-gradient(-90deg,#050605,transparent)}
-.i{position:absolute;inset:auto 0 0;z-index:2;padding:110px clamp(22px,9%,60px) max(84px,calc(var(--h)*.11));background:linear-gradient(0deg,#050605 6%,#050605a8 48%,transparent)}
-.i h1{margin:0 0 4px -10px;line-height:0}.u .i h1 img{position:static;display:block;width:auto;height:min(calc(var(--h)*.41),420px);filter:none;animation:none!important;transition:none}
-.i h2{font-size:clamp(34px,calc(var(--h)*.064),54px);line-height:1.15;margin:0 0 6px;font-weight:400;letter-spacing:.05em}
-.i p,.i small,.i h2{text-shadow:0 1px 8px #000,0 0 3px #000}
-.i p{margin:0 0 14px;max-width:24em;text-wrap:pretty}
-.i small{display:block;font-size:14px;color:var(--dim);margin-bottom:12px}
-.i button{display:inline-grid;place-items:center;text-decoration:none;color:inherit;min-height:50px;padding:8px 26px;font-size:19px;letter-spacing:.14em;border:1px solid #efe6d266}
-.i button:hover{border-color:var(--ink)}
-.i button.open{background:var(--red);border-color:var(--red);color:#fff4e4}
-.u[data-fl].on img{animation:fl 7s infinite}
+.i{position:absolute;inset:auto 0 0;z-index:2;padding:90px clamp(16px,6%,44px) max(76px,calc(var(--h)*.1));background:linear-gradient(0deg,#050605 5%,#050605b0 22%,transparent 62%)}
+/* 標題：每扇門一種材質，外加會流下來的痕跡 */
+.i h1,.i h2{position:relative;margin:0 0 14px 2px;line-height:0;width:max-content;max-width:100%}
+.i h1 img,.i h2 img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(var(--h)*var(--k,.3))}
+.i h1 canvas,.i h2 canvas{position:absolute;left:0;top:0;pointer-events:none}
+/* 簽收單：一張貼在門上的舊紙，右邊蓋章進門 */
+.s{position:relative;display:flex;align-items:center;gap:12px;max-width:470px;min-height:98px;padding:13px 13px 13px 20px;background:url(doors/slip.webp) 0 0/100% 100%;color:#1f1710;filter:drop-shadow(0 5px 9px #000c);transform:rotate(var(--r,-.8deg))}
+.s::before{content:'';position:absolute;top:-9px;left:var(--tp,16%);width:62px;height:20px;background:#b79c62a8;transform:rotate(-4deg);clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,100% 100%,97% 80%,100% 60%,97% 40%,100% 20%,97% 0)}
+.s>div{flex:1}.s p{margin:0;font:17px/1.42 Iansui,'Noto Serif TC','Noto Serif CJK TC',serif;text-wrap:pretty}
+.s small{display:block;margin-top:4px;font-size:13px;line-height:1.4;font-weight:600;color:#43321f}
+.s button{flex:none;width:72px;height:72px;padding:0;display:grid;place-items:center;white-space:pre;text-align:center;font:600 21px/1.18 'Noto Serif TC','Noto Serif CJK TC',serif;letter-spacing:.06em;color:#f6e6c8;background:url(doors/seal.webp) 0 0/100% 100%;transform:rotate(3deg);transition:transform .15s}
+.s button:hover{transform:rotate(0) scale(1.06)}.s button:active{transform:rotate(1deg) scale(.94)}.s button.sm{font-size:16px}
+.u[data-fl].on>img,.u[data-fl].on>canvas{animation:fl 7s infinite}
 @keyframes fl{0%,61%,64%,66%,71%,100%{filter:brightness(1.12)}62.5%{filter:brightness(.35)}65%{filter:brightness(.6)}69%{filter:brightness(.45)}}
 .u .b{opacity:0;filter:none!important;animation:none!important;transition:none}
-.u.dk img{filter:brightness(0)!important;transition:none;animation:none!important}
+.u.dk>img,.u.dk>canvas{filter:brightness(0)!important;transition:none;animation:none!important}
 .u.bo .b{opacity:1;transform-origin:50% 36%;animation:cr 2.1s cubic-bezier(.2,.7,.3,1) forwards!important}
 #u-toilet .b{transform-origin:50% 0!important}
 .u.gl .b{opacity:.85}
 @keyframes cr{0%{transform:scale(1.02)}8%{transform:scale(1.13) rotate(.5deg)}100%{transform:scale(1.22)}}
 .u .i{transition:opacity .25s}.u.dk .i,.u.bo .i{opacity:0}
-/* 門牌列 */
-nav{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:2px;padding:6px 10px max(10px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#050605,#050605cc 60%,transparent)}
-nav button{min-width:44px;min-height:46px;padding:4px 8px;font-size:15px;color:var(--dim);border-bottom:2px solid transparent}
-nav button.on{color:var(--ink);border-color:var(--red)}
+/* 樓層按鈕：就是電梯裡那一排 */
+nav{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:4px;padding:6px 8px max(12px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#050605,#050605cc 60%,transparent)}
+nav button{width:46px;height:48px;padding:0;display:grid;place-items:center;font-size:16px;line-height:1;color:#a89d86}
+nav button::before{content:'';grid-area:1/1;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#4a4d4b,#1d2020 62%,#0c0e0e);box-shadow:0 0 0 2px #0a0b0b,0 0 0 3px #5b5d58,0 2px 5px #000}
+nav button span{grid-area:1/1;z-index:1}
+nav button.on{color:#ffd9c4;text-shadow:0 0 8px #ff4a2c}nav button.on::before{background:radial-gradient(circle at 50% 45%,#c23020,#6d140c 60%,#2b0705);box-shadow:0 0 0 2px #0a0b0b,0 0 0 3px #b8503e,0 0 18px #e0301c88}
 #warn{position:absolute;left:12px;right:12px;top:12px;z-index:9;padding:12px 16px;background:#8f1d13;color:#fff3e2;font-size:15px;line-height:1.6;user-select:text;-webkit-user-select:text;opacity:0;animation:wa .3s 3s forwards;pointer-events:none}
 @keyframes wa{to{opacity:1}}
 #mus{position:absolute;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));z-index:6;min-width:44px;min-height:44px;padding:4px 12px;font-size:15px;color:var(--ink);text-shadow:0 1px 6px #000,0 0 3px #000}
@@ -59,14 +65,16 @@ nav button.on{color:var(--ink);border-color:var(--red)}
 #room iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #veil{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}
 #veil.on{opacity:1}
-.u.done .i::before{content:'已簽收';display:inline-block;margin-bottom:8px;padding:2px 10px;border:2px solid #b3261e;color:#e0493c;transform:rotate(-6deg);letter-spacing:.3em}
-.u.done>img{filter:sepia(.35) brightness(1.18)}
+.u.done .s::after{content:'已簽收';position:absolute;right:78px;top:-15px;background:#a8966ee8;font-size:15px;line-height:1.5;padding:2px 10px;border:2px solid #b3261e;color:#e0493c;transform:rotate(-6deg);letter-spacing:.2em}
+.u.done>img,.u.done>canvas{filter:sepia(.35) brightness(1.18)}
 </style>
 </head>
 <body>
 <div id="wrap">
-<main id="hall" tabindex="-1"><section class="u on" id="u-lift" data-i="0" data-fl="" aria-label="生人勿進"><img src="doors/0.jpg" alt="" draggable="false"><div class="i"><h1 class="t"><img src="doors/title.webp" alt="生人勿進" draggable="false"></h1><p aria-live="polite">這棟樓沒有四樓，電梯卻在這裡停了。六扇門是同一個故事，照一到五的順序走，最後再進「？」。</p><small>建議 15 歲以上。敲門會有突然的畫面和聲音。<span class="sv"></span></small><button class="nx">往裡面走</button></div></section><section class="u" id="u-dianjing" data-i="1" aria-label="點睛"><img src="doors/1.jpg" alt="" draggable="false"><div class="i"><h2 class="t">點睛</h2><p aria-live="polite">糊紙店接到一張午夜訂單，寫的是你的名字。紙人沒有眼睛，所以還不知道你在這裡。</p><small>第一晚　民俗／紙紮　約 15 至 20 分鐘　難度與恐怖各三級<span class="sv"></span></small><button class="open">進門</button></div></section><section class="u" id="u-toilet" data-i="2" aria-label="全棟無人"><img src="doors/2.jpg" alt="" draggable="false"><img class="b" src="doors/2b.jpg" alt="" draggable="false"><div class="i"><h2 class="t">全棟<br>無人</h2><p aria-live="polite">學校四樓的女廁，最裡面那一間永遠有人。別抬頭。</p><small>同一個晚上　閉眼聽聲音找人　約 10 分鐘　建議戴耳機<span class="sv"></span></small><button class="open">進門</button></div></section><section class="u" id="u-room" data-i="3" aria-label="記得鎖門"><img src="doors/3.jpg" alt="" loading="lazy" draggable="false"><img class="b" src="doors/3b.jpg" alt="" draggable="false"><div class="i"><h2 class="t">記得<br>鎖門</h2><p aria-live="polite">雅房出租，租金便宜，附家具。前一位房客還沒搬走。</p><small>第二天　守夜／同時顧四樣東西　約 10 至 12 分鐘<span class="sv"></span></small><button class="open">進門</button></div></section><section class="u" id="u-tunnel" data-i="4" aria-label="媽，過山洞了"><img src="doors/4.jpg" alt="" loading="lazy" draggable="false"><img class="b" src="doors/4b.jpg" alt="" draggable="false"><div class="i"><h2 class="t">媽，<br>過山洞了</h2><p aria-live="polite">雨夜，導航帶你進了一座沒有出口的老山洞。每一圈都有一個地方不一樣，看到了，就按喇叭。</p><small>第二天晚上　開車／找異常　約 8 至 10 分鐘<span class="sv"></span></small><button class="open">進門</button></div></section><section class="u" id="u-child" data-i="5" aria-label="小鞋"><img src="doors/5.jpg" alt="" loading="lazy" draggable="false"><img class="b" src="doors/5b.jpg" alt="" draggable="false"><div class="i"><h2 class="t">小鞋</h2><p aria-live="polite">那麼多小手印，都是同一個孩子的。他想找你玩。</p><small>同一個晚上　躲貓貓／走路探索　約 10 至 12 分鐘　情節涉及失去孩子<span class="sv"></span></small><button class="open">進門</button></div></section><section class="u" id="u-more" data-i="6" aria-label="熟人請進"><img src="doors/6.jpg" alt="" loading="lazy" draggable="false"><div class="i"><h2 class="t">熟人<br>請進</h2><p aria-live="polite">有人先用粉筆畫好了門，和裡面的人。五扇門都走到真結局，這扇才算打開。現在 0／5。</p><small>第三晚　最後一扇　約 6 分鐘<span class="sv"></span></small><button class="open">先看結尾（會爆雷）</button></div></section></main>
-<nav id="nav" aria-label="門牌"><button data-i="0" aria-label="電梯" class="on" aria-current="true">電梯</button><button data-i="1" aria-label="點睛" aria-current="false">一</button><button data-i="2" aria-label="全棟無人" aria-current="false">二</button><button data-i="3" aria-label="記得鎖門" aria-current="false">三</button><button data-i="4" aria-label="媽，過山洞了" aria-current="false">四</button><button data-i="5" aria-label="小鞋" aria-current="false">五</button><button data-i="6" aria-label="熟人請進" aria-current="false">？</button></nav>
+<main id="hall" tabindex="-1"><section class="u on" id="u-lift" data-i="0" data-fl="" aria-label="生人勿進"><img src="doors/0.jpg" alt="" draggable="false" loading="eager"><div class="i"><h1 style="--k:0.36"><img src="doors/t0.webp" alt="生人勿進" draggable="false"></h1><div class="s" style="--r:-0.9deg;--tp:14%"><div><p aria-live="polite">這棟樓沒有四樓，電梯卻停在這裡。一到五照順序走，最後進「？」。</p><small>15 歲以上　有突然的畫面和聲音<span class="sv"></span></small></div><button class="nx">往裡
+面走</button></div></div></section><section class="u" id="u-dianjing" data-i="1" aria-label="點睛"><img src="doors/1.jpg" alt="" draggable="false" loading="eager"><div class="i"><h2 style="--k:0.21"><img src="doors/t1.webp" alt="點睛" draggable="false"></h2><div class="s" style="--r:0.7deg;--tp:58%"><div><p aria-live="polite">午夜的紙紮訂單，寫的是你的名字。紙人還沒有眼睛，所以找不到你。</p><small>第一晚　約 15 分鐘<span class="sv"></span></small></div><button class="open">進門</button></div></div></section><section class="u" id="u-toilet" data-i="2" aria-label="全棟無人"><img src="doors/2.jpg" alt="" draggable="false"><img class="b" src="doors/2b.jpg" alt="" draggable="false"><div class="i"><h2 style="--k:0.33"><img src="doors/t2.webp" alt="全棟無人" draggable="false"></h2><div class="s" style="--r:-0.6deg;--tp:30%"><div><p aria-live="polite">學校四樓的女廁，最裡面那間永遠有人。別抬頭。</p><small>同一晚　約 10 分鐘　建議戴耳機<span class="sv"></span></small></div><button class="open">進門</button></div></div></section><section class="u" id="u-room" data-i="3" aria-label="記得鎖門"><img src="doors/3.jpg" alt="" loading="lazy" draggable="false"><img class="b" src="doors/3b.jpg" alt="" draggable="false"><div class="i"><h2 style="--k:0.33"><img src="doors/t3.webp" alt="記得鎖門" draggable="false"></h2><div class="s" style="--r:1deg;--tp:10%"><div><p aria-live="polite">雅房出租，租金便宜。前一位房客還沒搬走。</p><small>第二天　約 10 分鐘<span class="sv"></span></small></div><button class="open">進門</button></div></div></section><section class="u" id="u-tunnel" data-i="4" aria-label="媽，過山洞了"><img src="doors/4.jpg" alt="" loading="lazy" draggable="false"><img class="b" src="doors/4b.jpg" alt="" draggable="false"><div class="i"><h2 style="--k:0.27"><img src="doors/t4.webp" alt="媽，過山洞了" draggable="false"></h2><div class="s" style="--r:-0.8deg;--tp:52%"><div><p aria-live="polite">雨夜開進沒有出口的老山洞。看到哪裡不一樣，就按喇叭。</p><small>第二天晚上　約 10 分鐘<span class="sv"></span></small></div><button class="open">進門</button></div></div></section><section class="u" id="u-child" data-i="5" aria-label="小鞋"><img src="doors/5.jpg" alt="" loading="lazy" draggable="false"><img class="b" src="doors/5b.jpg" alt="" draggable="false"><div class="i"><h2 style="--k:0.23"><img src="doors/t5.webp" alt="小鞋" draggable="false"></h2><div class="s" style="--r:0.8deg;--tp:22%"><div><p aria-live="polite">那麼多小手印，都是同一個孩子的。他想找你玩。</p><small>約 10 分鐘　情節涉及失去孩子<span class="sv"></span></small></div><button class="open">進門</button></div></div></section><section class="u" id="u-more" data-i="6" aria-label="熟人請進"><img src="doors/6.jpg" alt="" loading="lazy" draggable="false"><div class="i"><h2 style="--k:0.33"><img src="doors/t6.webp" alt="熟人請進" draggable="false"></h2><div class="s" style="--r:-0.5deg;--tp:44%"><div><p aria-live="polite">有人先用粉筆畫好了門，和裡面的人。五扇門都走到真結局才算打開，現在 0／5。</p><small>第三晚　約 6 分鐘<span class="sv"></span></small></div><button class="open sm">看結尾
+會爆雷</button></div></div></section></main>
+<nav id="nav" aria-label="門牌"><button data-i="0" aria-label="生人勿進" class="on" aria-current="true"><span>梯</span></button><button data-i="1" aria-label="點睛" aria-current="false"><span>一</span></button><button data-i="2" aria-label="全棟無人" aria-current="false"><span>二</span></button><button data-i="3" aria-label="記得鎖門" aria-current="false"><span>三</span></button><button data-i="4" aria-label="媽，過山洞了" aria-current="false"><span>四</span></button><button data-i="5" aria-label="小鞋" aria-current="false"><span>五</span></button><button data-i="6" aria-label="熟人請進" aria-current="false"><span>？</span></button></nav>
 <button id="sto">故事</button>
 <button id="mus" aria-pressed="true">音樂 開</button>
 <p id="warn">這個預覽視窗擋住了遊戲程式，進不了門。請改用 Safari 或 Chrome 打開。</p>
@@ -81,17 +89,17 @@ addEventListener('error',e=>{const w=document.getElementById('warn')||document.g
    play 填遊戲資料夾就會開門；沒有 play 的門只能敲。
    門的圖片放在 doors/，直式 3:4。 */
 const DOORS=[
-  {id:'lift',tab:'電梯',img:0,h1:'<img src="doors/title.webp" alt="生人勿進" draggable="false">',name:'生人勿進',text:'這棟樓沒有四樓，電梯卻在這裡停了。六扇門是同一個故事，照一到五的順序走，最後再進「？」。',meta:'建議 15 歲以上。敲門會有突然的畫面和聲音。',next:'往裡面走',flicker:1},
-  {id:'dianjing',tab:'一',img:1,title:'點睛',text:'糊紙店接到一張午夜訂單，寫的是你的名字。紙人沒有眼睛，所以還不知道你在這裡。',meta:'第一晚　民俗／紙紮　約 15 至 20 分鐘　難度與恐怖各三級',play:'games/dianjing/index.html',save:'dianjing2'},
-  {id:'toilet',tab:'二',img:2,b:1,title:'全棟無人',big:'全棟<br>無人',text:'學校四樓的女廁，最裡面那一間永遠有人。別抬頭。',meta:'同一個晚上　閉眼聽聲音找人　約 10 分鐘　建議戴耳機',play:'games/wc/index.html',save:'wc1',knock:['「……有人。」','門縫底下那雙腳，不見了。','你抬頭了，對不對。']},
-  {id:'room',tab:'三',img:3,b:1,title:'記得鎖門',big:'記得<br>鎖門',text:'雅房出租，租金便宜，附家具。前一位房客還沒搬走。',meta:'第二天　守夜／同時顧四樣東西　約 10 至 12 分鐘',play:'games/room/index.html',save:'room1',knock:['「鑰匙……你也有一把，對吧？」','鍊子還扣著，是從外面扣的。','門口的鞋，多了一雙。']},
-  {id:'tunnel',tab:'四',img:4,b:1,title:'媽，過山洞了',big:'媽，<br>過山洞了',text:'雨夜，導航帶你進了一座沒有出口的老山洞。每一圈都有一個地方不一樣，看到了，就按喇叭。',meta:'第二天晚上　開車／找異常　約 8 至 10 分鐘',play:'games/tunnel/index.html',save:'tunnel1'},
-  {id:'child',tab:'五',img:5,b:1,title:'小鞋',text:'那麼多小手印，都是同一個孩子的。他想找你玩。',meta:'同一個晚上　躲貓貓／走路探索　約 10 至 12 分鐘　情節涉及失去孩子',play:'games/shoe/index.html',save:'shoe1',knock:['「你是來帶我回家的嗎？」','風車全部停了。走廊本來就沒有風。','有東西，輕輕拉了你的衣角。']},
-  {id:'more',tab:'？',img:6,title:'熟人請進',big:'熟人<br>請進',text:'有人先用粉筆畫好了門，和裡面的人。前面五扇門都走到真結局，這扇才打得開。',meta:'第三晚　最後一扇　約 6 分鐘',play:'games/end/index.html',save:'end1',need:1}
+  {id:'lift',tab:'梯',img:0,k:.36,name:'生人勿進',text:'這棟樓沒有四樓，電梯卻停在這裡。一到五照順序走，最後進「？」。',meta:'15 歲以上　有突然的畫面和聲音',next:'往裡\n面走',flicker:1},
+  {id:'dianjing',tab:'一',img:1,k:.21,title:'點睛',text:'午夜的紙紮訂單，寫的是你的名字。紙人還沒有眼睛，所以找不到你。',meta:'第一晚　約 15 分鐘',play:'games/dianjing/index.html',save:'dianjing2'},
+  {id:'toilet',tab:'二',img:2,b:1,k:.33,title:'全棟無人',text:'學校四樓的女廁，最裡面那間永遠有人。別抬頭。',meta:'同一晚　約 10 分鐘　建議戴耳機',play:'games/wc/index.html',save:'wc1',knock:['「……有人。」','門縫底下那雙腳，不見了。','你抬頭了，對不對。']},
+  {id:'room',tab:'三',img:3,b:1,k:.33,title:'記得鎖門',text:'雅房出租，租金便宜。前一位房客還沒搬走。',meta:'第二天　約 10 分鐘',play:'games/room/index.html',save:'room1',knock:['「鑰匙……你也有一把，對吧？」','鍊子還扣著，是從外面扣的。','門口的鞋，多了一雙。']},
+  {id:'tunnel',tab:'四',img:4,b:1,k:.27,title:'媽，過山洞了',text:'雨夜開進沒有出口的老山洞。看到哪裡不一樣，就按喇叭。',meta:'第二天晚上　約 10 分鐘',play:'games/tunnel/index.html',save:'tunnel1'},
+  {id:'child',tab:'五',img:5,b:1,k:.23,title:'小鞋',text:'那麼多小手印，都是同一個孩子的。他想找你玩。',meta:'約 10 分鐘　情節涉及失去孩子',play:'games/shoe/index.html',save:'shoe1',knock:['「你是來帶我回家的嗎？」','風車全部停了。走廊本來就沒有風。','有東西，輕輕拉了你的衣角。']},
+  {id:'more',tab:'？',img:6,k:.33,title:'熟人請進',text:'有人先用粉筆畫好了門，和裡面的人。',meta:'第三晚　約 6 分鐘',play:'games/end/index.html',save:'end1',need:1}
 ];
 const $=i=>document.getElementById(i),hall=$('hall'),nav=$('nav');
-if(!hall.children.length)hall.innerHTML=DOORS.map((d,i)=>`<section class="u" id="u-${d.id}" data-i="${i}" ${d.flicker?'data-fl':''} aria-label="${d.title||d.name}"><img src="doors/${d.img}.jpg" alt="" ${i>2?'loading="lazy"':''} draggable="false">${d.b?`<img class="b" src="doors/${d.img}b.jpg" alt="" draggable="false">`:''}<div class="i">${d.h1?`<h1 class="t">${d.h1}</h1>`:`<h2 class="t">${d.big||d.title}</h2>`}<p aria-live="polite">${d.text}</p>${d.meta?`<small>${d.meta}<span class="sv"></span></small>`:d.knock?'<small>還沒開放</small>':''}${d.play?'<button class="open">'+(d.need?'先看結尾（會爆雷）':'進門')+'</button>':d.knock?'<button class="kn">敲門</button>':d.next?`<button class="nx">${d.next}</button>`:''}</div></section>`).join('');
-if(!nav.children.length)nav.innerHTML=DOORS.map((d,i)=>`<button data-i="${i}" aria-label="${d.title||d.tab}">${d.tab}</button>`).join('');
+if(!hall.children.length)hall.innerHTML=DOORS.map((d,i)=>{const H=i?'h2':'h1',n=d.title||d.name;return`<section class="u" id="u-${d.id}" data-i="${i}" ${d.flicker?'data-fl':''} aria-label="${n}"><img src="doors/${d.img}.jpg" alt="" ${i>2?'loading="lazy"':''} draggable="false">${d.b?`<img class="b" src="doors/${d.img}b.jpg" alt="" draggable="false">`:''}<div class="i"><${H} style="--k:${d.k}"><img src="doors/t${d.img}.webp" alt="${n}" draggable="false"></${H}><div class="s" style="--r:${[-.9,.7,-.6,1,-.8,.8,-.5][i]}deg;--tp:${[14,58,30,10,52,22,44][i]}%"><div><p aria-live="polite">${d.text}</p><small>${d.meta}<span class="sv"></span></small></div>${d.play?'<button class="open">進門</button>':`<button class="nx">${d.next}</button>`}</div></div></section>`}).join('');
+if(!nav.children.length)nav.innerHTML=DOORS.map((d,i)=>`<button data-i="${i}" aria-label="${d.title||d.name}"><span>${d.tab}</span></button>`).join('');
 const us=[...hall.children],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0;
 const go=i=>us[Math.max(0,Math.min(us.length-1,i))].scrollIntoView({behavior:calm?'auto':'smooth',inline:'center',block:'nearest'});
 const mark=()=>{const c=hall.scrollLeft+hall.clientWidth/2;let b=0,m=1e9;us.forEach((u,i)=>{const d=Math.abs(u.offsetLeft+u.offsetWidth/2-c);if(d<m){m=d;b=i}});if(hall.scrollLeft<8)b=0;if(hall.scrollLeft>hall.scrollWidth-hall.clientWidth-8)b=us.length-1;if(sel>=0&&performance.now()<selT)b=sel;cur=b;us.forEach((u,i)=>u.classList.toggle('on',i==b));[...nav.children].forEach((u,i)=>{u.classList.toggle('on',i==b);u.setAttribute('aria-current',i==b)})};
@@ -110,9 +118,46 @@ hall.onclick=e=>{const b=e.target.closest('button'),u=e.target.closest('.u');if(
   if(b.className=='nx')pick(1);else if(d.play)enter(d);else if(d.knock)knock(i,b)};
 /* 停在門前太久，它會閃一下 */
 if(!calm)(async()=>{for(;;){await nap(6500+Math.random()*8000);const i=cur,u=us[i];if(!DOORS[i].b||inside||document.hidden||/dk|bo/.test(u.className))continue;u.classList.add('gl');await nap(90);u.classList.remove('gl')}})();
+/* 手持鏡頭：用每扇門的遠近圖（doors/<n>d.jpg）做出真的有前後的晃動。所有門共用同一個鏡頭位置，牆線才不會斷 */
+const DEPTH=['doors/0d.jpg','doors/1d.jpg','doors/2d.jpg','doors/3d.jpg','doors/4d.jpg','doors/5d.jpg','doors/6d.jpg'],cam={x:0,y:0,gx:0,gy:0,z:1,mx:0,my:0,px:0,py:0};
+if(!calm)(()=>{const g=document.createElement('canvas'),gl=g.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!gl)return;g.width=840;g.height=1120;gl.viewport(0,0,840,1120);
+  const sh=(t,c)=>{const o=gl.createShader(t);gl.shaderSource(o,c);gl.compileShader(o);return o},P=gl.createProgram();
+  gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,1.-a.y);gl_Position=vec4(a*2.-1.,0.,1.);}'));
+  gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D t,d;uniform vec2 c,g;uniform float z;
+   void main(){vec2 o=(v-.5)/z+.5+g,u=o;for(int i=0;i<6;i++)u=o+c*(texture2D(d,u).r/.95-.2667);gl_FragColor=vec4(texture2D(t,clamp(u,.002,.998)).rgb,1.);}`));
+  gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return;gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);gl.useProgram(P);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(P,n),uc=U('c'),ug=U('g'),uz=U('z');gl.uniform1i(U('t'),0);gl.uniform1i(U('d'),1);let lost=false;g.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;us.forEach(u=>u.querySelector(':scope>canvas')?.remove())});
+  const T=[],tex=im=>{const x=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);for(const[k,q]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,q);return x};
+  const load=async i=>{if(T[i])return;T[i]={};try{const a=us[i].querySelector(':scope>img'),b=new Image;b.src=DEPTH[i];await Promise.all([b.decode(),a.complete&&a.naturalWidth?0:new Promise((r,j)=>{a.loading='eager';a.addEventListener('load',r,{once:true});a.addEventListener('error',j,{once:true})})]);if(lost)return;
+    const t=tex(a),d=tex(b),c=document.createElement('canvas');c.width=840;c.height=1120;c.setAttribute('aria-hidden','true');T[i]={t,d,c,x:c.getContext('2d')}}catch{}};
+  addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){cam.mx=e.clientX/innerWidth-.5;cam.my=e.clientY/innerHeight-.5}},{passive:true});
+  const S=(t,...a)=>a.reduce((v,[f,k,p])=>v+Math.sin(t*f+p)*k,0);let last=0;
+  const tick=n=>{requestAnimationFrame(tick);if(lost||inside||document.hidden||n-last<30||$('book').classList.contains('on'))return;const t=n/1000,dt=Math.min(.1,(n-last)/1000);last=n;
+    cam.px+=(cam.mx-cam.px)*dt*2.5;cam.py+=(cam.my-cam.py)*dt*2.5;
+    const x=S(t,[.53,.085,0],[.91,.04,1.7],[2.3,.010,.4])+cam.px*.18,y=S(t,[.71,.045,2.1],[1.27,.022,.3],[2.9,.007,1.1])+cam.py*.08;   /* 鏡頭位移（公尺） */
+    const gx=S(t,[.47,.0085,.6],[1.13,.0034,2.4],[3.7,.0008,0]),gy=S(t,[1.35,.0058,0],[.62,.0062,1.2],[4.3,.0008,2]),z=1.06+.010*Math.sin(t*.39);
+    gl.uniform2f(uc,x*1.533,y*1.15);gl.uniform2f(ug,gx,gy);gl.uniform1f(uz,z);
+    const L=hall.scrollLeft,W=hall.clientWidth;us.forEach((u,i)=>{if(u.offsetLeft>L+W+40||u.offsetLeft+u.offsetWidth<L-40)return;load(i);const o=T[i];if(!o.c)return;
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,o.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,o.d);gl.activeTexture(gl.TEXTURE0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);o.x.drawImage(g,0,0);if(!o.c.parentNode)u.querySelector(':scope>img').after(o.c)});
+    if(cur+1<us.length)load(cur+1)};requestAnimationFrame(tick)})();
+/* 標題的滴落：慢慢聚成一滴、往下爬、停一下、再掉下去 */
+const DRIP={"0":[[0.258,0.7687],[0.5844,0.6657],[0.0809,0.7123],[0.1269,0.1862],[0.8452,0.3992],[0.6709,0.323],[0.1729,0.1777],[0.3194,0.8717],[0.583,0.3131],[0.1646,0.4189],[0.795,0.426],[0.1144,0.4217],[0.3208,0.299],[0.7364,0.9591]],"1":[[0.5877,0.493],[0.5563,0.5629],[0.5238,0.521]],"4":[[0.2717,0.4267],[0.5792,0.814],[0.545,0.7302],[0.1192,0.2605],[0.1967,0.7953],[0.65,0.786],[0.4183,0.6407],[0.8617,0.6047],[0.1642,0.7942],[0.3383,0.4267],[0.7875,0.8209],[0.3317,0.8047],[0.3967,0.7988],[0.4575,0.6535]]},DC={0:[[204,34,22],6],1:[[204,30,20],2],4:[[168,190,198],5]};
+Object.keys(DC).forEach(k=>{const u=us[k],h=u.querySelector('h1,h2'),im=h.querySelector('img'),[col,max]=DC[k],pt=DRIP[k],rgb=a=>`rgba(${col},${a})`,wet=k==4;let c,x,w=0,H=0,hh=0,dp=1;const D=[],R=(a,b)=>a+Math.random()*(b-a);
+  const fit=()=>{if(!im.naturalWidth||!im.clientWidth)return false;if(w==im.clientWidth&&hh==im.clientHeight&&c)return true;w=im.clientWidth;hh=im.clientHeight;H=Math.round(u.getBoundingClientRect().bottom-im.getBoundingClientRect().top);dp=Math.min(2,devicePixelRatio||1);if(!c){c=document.createElement('canvas');c.setAttribute('aria-hidden','true');h.append(c);x=c.getContext('2d')}c.width=w*dp;c.height=H*dp;c.style.width=w+'px';c.style.height=H+'px';D.length=0;for(let i=0;i<Math.min(max,pt.length);i++)born(i<max*.6);return true};
+  const born=old=>{const f=pt.filter(p=>!D.some(d=>d.p==p));if(!f.length)return;const p=f[Math.random()*f.length|0],s=w/340;D.push({p,x:p[0]*w,y0:p[1]*hh-3,l:old?R(12,60)*s:0,end:R(40,150)*s,r:R(1.5,2.5)*s,g:old?1:0,v:0,hold:0,a:1,f:0,fy:0,s:Math.random()*99,st:old||calm?1:0})};
+  const step=(d,dt,t)=>{if(d.st==0){d.g+=dt/R(1.6,3.2);if(d.g>=1){d.g=1;d.st=1}}
+    else if(d.st==1){if(d.hold>0)d.hold-=dt;else{d.v+=(R(10,34)-d.v)*dt*3;d.l+=d.v*dt*(w/340)*(1-.55*d.l/d.end);if(Math.random()<dt*.5)d.hold=R(.3,1.5)}if(d.l>=d.end*.97){d.st=2;d.hold=R(.5,1.8)}}
+    else if(d.st==2){d.hold-=dt;if(d.hold<0){d.st=3;d.fy=d.y0+d.l;d.f=20}}
+    else{d.f+=620*dt;d.fy+=d.f*dt;d.a-=dt/5;if(d.a<=0){D.splice(D.indexOf(d),1);setTimeout(()=>D.length<max&&born(),R(200,1800))}}};
+  const paint=()=>{x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,w,H);for(const d of D){const X=q=>d.x+Math.sin(q*.045+d.s)*1.1+Math.sin(q*.013+d.s*2)*1.3,a=Math.max(0,d.a);
+      if(d.l>0){x.fillStyle=rgb((wet?.42:.94)*a);x.beginPath();const n=Math.max(3,d.l/5|0);for(let i=0;i<=n;i++){const q=i/n*d.l;x.lineTo(X(q)-d.r*(.75-.38*i/n),d.y0+q)}for(let i=n;i>=0;i--){const q=i/n*d.l;x.lineTo(X(q)+d.r*(.75-.38*i/n),d.y0+q)}x.fill()}
+      if(d.st<3){const r=d.r*(.4+.75*d.g),X1=X(d.l),Y=d.y0+d.l;bead(X1,Y,r,1)}else if(d.fy<H)bead(X(d.l),d.fy,d.r*1.02,Math.min(2.2,1.1+d.f/420))}};
+  const bead=(X,Y,r,k)=>{x.fillStyle=rgb(wet?.72:1);x.beginPath();x.moveTo(X,Y-r*2.6*k);x.bezierCurveTo(X+r*.5,Y-r*1.2*k,X+r*1.15,Y-r*.4,X+r*1.1,Y+r*.25);x.arc(X,Y+r*.25,r*1.1,0,Math.PI);x.bezierCurveTo(X-r*1.15,Y-r*.4,X-r*.5,Y-r*1.2*k,X,Y-r*2.6*k);x.fill();x.fillStyle=`rgba(255,235,220,${wet?.75:.42})`;x.beginPath();x.arc(X-r*.35,Y-r*.05,r*.27,0,7);x.fill()};
+  if(calm){const f=()=>{w=0;fit()&&paint()};im.complete?f():im.addEventListener('load',f);addEventListener('resize',f);return}
+  let L=0;const run=n=>{requestAnimationFrame(run);if(cur!=k||inside||document.hidden||n-L<30)return;const dt=Math.min(.1,(n-L)/1000);L=n;if(!fit())return;[...D].forEach(d=>step(d,dt,n));paint()};requestAnimationFrame(run)});
 /* 進門、離開 */
 const room=$('room'),veil=f=>{$('veil').classList.add('on');setTimeout(()=>{f();setTimeout(()=>$('veil').classList.remove('on'),250)},calm?0:600)};
-const saves=()=>{const C=DOORS.filter(d=>d.save&&!d.need).filter(d=>{try{return(JSON.parse(localStorage.getItem(d.save)||'{}').ends||[]).includes('C')}catch{return false}}).length,m=DOORS.findIndex(d=>d.need),a=us[m].querySelector('.open');a.textContent=C>4?'進門':'先看結尾（會爆雷）';us[m].querySelector('p').textContent=C>4?'五張訂單都有人簽收了。牆上那個人，在等你。':`有人先用粉筆畫好了門，和裡面的人。五扇門都走到真結局，這扇才算打開。現在 ${C}／5。`;DOORS.forEach((d,i)=>{if(!d.save)return;let s={};try{s=JSON.parse(localStorage.getItem(d.save)||'{}')}catch{}const n=(s.ends||[]).length;us[i].classList.toggle('done',(s.ends||[]).includes('C'));us[i].querySelector('.sv').textContent=n?`　看過 ${n}／3 個結局`:s.w>1?'　有存檔':''})};
+const saves=()=>{const C=DOORS.filter(d=>d.save&&!d.need).filter(d=>{try{return(JSON.parse(localStorage.getItem(d.save)||'{}').ends||[]).includes('C')}catch{return false}}).length,m=DOORS.findIndex(d=>d.need),a=us[m].querySelector('.open');a.textContent=C>4?'進門':'看結尾\n會爆雷';a.classList.toggle('sm',C<5);us[m].querySelector('p').textContent=C>4?'五張訂單都有人簽收了。牆上那個人，在等你。':`有人先用粉筆畫好了門，和裡面的人。五扇門都走到真結局才算打開，現在 ${C}／5。`;DOORS.forEach((d,i)=>{if(!d.save)return;let s={};try{s=JSON.parse(localStorage.getItem(d.save)||'{}')}catch{}const n=(s.ends||[]).length;us[i].classList.toggle('done',(s.ends||[]).includes('C'));us[i].querySelector('.sv').textContent=n?`　看過 ${n}／3 個結局`:s.w>1?'　有存檔':''})};
 let inside=null,ping=0;const setHash=h=>{try{if(location.hash!=h)location.hash=h}catch{}};
 const enter=d=>{if(inside)return;inside=d;thud(1);setHash('#'+d.id);veil(()=>{const f=document.createElement('iframe');f.src=d.play;f.title=d.title;f.allow='autoplay; fullscreen';room.replaceChildren(f);room.classList.add('on');f.onload=()=>f.contentWindow.focus();ping=setInterval(()=>{try{f.contentWindow.postMessage({four:'hello'},'*')}catch{}},500)})};
 const leave=()=>{if(!inside)return;inside=null;clearInterval(ping);room.replaceChildren();setHash('#hall');veil(()=>{room.classList.remove('on');saves()})};
