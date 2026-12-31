@@ -41,7 +41,7 @@ input[type=range]{accent-color:var(--ac);flex:1;min-width:0;height:44px}input[ty
 .stars{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px}.stars span{display:flex}.stars label{position:relative;display:grid;place-items:center;width:44px;height:44px;font-size:27px;line-height:1;opacity:.22}.stars label.on{opacity:1;color:var(--ac)}.stars input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}.stars em{font-style:normal;font-size:13px;opacity:.75}
 .warn{font-size:13px;line-height:1.7;opacity:.78;margin:12px 0}
 #load{flex-direction:column;align-items:center;justify-content:center;background:var(--bg);gap:16px;z-index:30}#load div{width:180px;height:1px;background:#3a2b1d}#load i{display:block;height:1px;width:0;background:var(--ac)}
-#how{background:#060505;z-index:24}#how .sheet{margin:auto;width:min(520px,calc(100% - 40px));padding:22px 0;color:#efe6d4;font-size:17px;line-height:1.75}#how h2{margin:0 0 10px;font-size:28px;font-weight:400}#how ol{margin:0 0 22px;padding:0;list-style:none}#how li{padding:9px 0;border-bottom:1px solid #efe6d426}#how button{min-height:48px;padding:0 26px;background:#c8372a;color:#fff;border:0;font:inherit;cursor:pointer}@media(max-height:480px){#how .sheet{font-size:15.5px;line-height:1.6;padding:12px 0;width:min(680px,calc(100% - 60px))}#how h2{font-size:22px;margin:0 0 4px}#how li{padding:5px 0}#how ol{margin-bottom:12px}}#rc{margin:0 0 18px;padding:14px 0 4px;border-top:1px solid #efe6d433}#rc h3{margin:0 0 8px;font-size:20px;font-weight:600}#rc p{margin:0 0 12px;line-height:1.8}#rc ul{margin:0 0 12px;padding:0;list-style:none;font-size:15px;opacity:.8}#rc .nx{padding-left:12px;border-left:2px solid #c8372a}#end .sheet:has(#rc:not([hidden])){margin:0 auto;padding-bottom:40px}
+#lines,#sub,#card p,#cq,.sheet p,#tt p,#ad p,#logo p{text-wrap:balance}#rc p,.warn,#slip .w,#how li,#paper>div{text-wrap:pretty}@media(max-width:600px){#lines{padding:16px!important}#sub{padding:0 14px!important}}#how{background:#060505;z-index:24}#how .sheet{margin:auto;width:min(520px,calc(100% - 40px));padding:22px 0;color:#efe6d4;font-size:17px;line-height:1.75}#how h2{margin:0 0 10px;font-size:28px;font-weight:400}#how ol{margin:0 0 22px;padding:0;list-style:none}#how li{padding:9px 0;border-bottom:1px solid #efe6d426}#how button{min-height:48px;padding:0 26px;background:#c8372a;color:#fff;border:0;font:inherit;cursor:pointer}@media(max-height:480px){#how .sheet{font-size:15.5px;line-height:1.6;padding:12px 0;width:min(680px,calc(100% - 60px))}#how h2{font-size:22px;margin:0 0 4px}#how li{padding:5px 0}#how ol{margin-bottom:12px}}#rc{margin:0 0 18px;padding:14px 0 4px;border-top:1px solid #efe6d433}#rc h3{margin:0 0 8px;font-size:20px;font-weight:600}#rc p{margin:0 0 12px;line-height:1.8}#rc ul{margin:0 0 12px;padding:0;list-style:none;font-size:15px;opacity:.8}#rc .nx{padding-left:12px;border-left:2px solid #c8372a}#end .sheet:has(#rc:not([hidden])){margin:0 auto;padding-bottom:40px}
 .hw{writing-mode:horizontal-tb!important;letter-spacing:0!important;margin:0!important;line-height:0!important}.hw img{display:inline-block;width:auto;height:auto;max-width:min(78vw,520px);max-height:40vh}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap">
 <style>em,#eh{font-family:"LXGW WenKai TC","Cactus Classical Serif",serif!important;font-style:normal;font-weight:700;letter-spacing:.08em;text-shadow:0 0 1px #5a0000,1px 2px 3px #7a0a0a99}em{font-size:1.18em}</style>
@@ -497,11 +497,12 @@ const mA=sm({...uD,time:U.t},`varying vec2 v;${LZ}vec3 vp(vec2 u){float z=lz(u);
  void main(){vec3 p=vp(v);if(p.z<.95||p.z>22.){gl_FragColor=vec4(1.);return;}vec3 n=normalize(cross(dFdx(p),dFdy(p)));if(dot(n,p)>0.)n=-n;
  float a0=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))*6.283,o=0.;for(int i=0;i<12;i++){float f=(float(i)+.5)/12.,a=a0+float(i)*2.4;vec2 q=v+vec2(cos(a),sin(a))*f*.42/(p.z*tn*2.);vec3 d=vp(q)-p;float l=length(d);o+=max(0.,dot(n,d)/max(l,.001)-.12)*smoothstep(.62,.05,l);}
  gl_FragColor=vec4(vec3(clamp(1.-o/12.*2.3,0.,1.)),1.);}`);
-const mC=sm({...uD,t:{value:null},b:{value:null},f:{value:null},ao:{value:null},apx:{value:new T.Vector2()},time:U.t,fear:{value:0},exp:{value:1},white:{value:0},asp:{value:1},dof:{value:0},foc:{value:1}},`varying vec2 v;uniform sampler2D t,b,f,ao;uniform vec2 apx;uniform float time,fear,exp,white,asp,dof,foc;${LZ}
+const mC=sm({...uD,t:{value:null},b:{value:null},f:{value:null},ao:{value:null},apx:{value:new T.Vector2()},time:U.t,fear:{value:0},exp:{value:1},white:{value:0},asp:{value:1},shp:{value:0},spx:{value:new T.Vector2()},dof:{value:0},foc:{value:1}},`varying vec2 v;uniform sampler2D t,b,f,ao;uniform vec2 apx;uniform vec2 spx;uniform float time,fear,exp,white,asp,dof,foc,shp;${LZ}
  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
  vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
  void main(){vec2 c=v-.5;float r=dot(c,c);vec2 u=v+c*(r-.5)*.05*(1.+fear);float ca=(.0003+fear*.0032)*(.2+min(r,.4)*3.4);
  vec3 s=vec3(texture2D(t,u+c*ca*4.).r,texture2D(t,u).g,texture2D(t,u-c*ca*4.).b);
+ if(shp>0.){vec3 m=texture2D(t,u).rgb,n1=texture2D(t,u+vec2(spx.x,0.)).rgb,n2=texture2D(t,u-vec2(spx.x,0.)).rgb,n3=texture2D(t,u+vec2(0.,spx.y)).rgb,n4=texture2D(t,u-vec2(0.,spx.y)).rgb;vec3 lo=min(m,min(min(n1,n2),min(n3,n4))),hi=max(m,max(max(n1,n2),max(n3,n4)));s+=clamp(m+(m*4.-n1-n2-n3-n4)*shp,lo*.88,hi*1.10+.004)-m;}
  float a=0.;for(int i=0;i<4;i++)a+=texture2D(ao,u+apx*(vec2(mod(float(i),2.),floor(float(i)/2.))*2.-1.)).r;a*=.25;s*=mix(a,1.,.18);
  float z=lz(u),co=max(smoothstep(.0,1.,abs(z-foc)/foc*1.5)*dof,smoothstep(.75,.35,z)*.0);s=mix(s,texture2D(f,u).rgb,co);
  vec3 bl=texture2D(b,u).rgb;s+=bl*vec3(.62,.44,.36)*(1.+fear*.5);
@@ -510,9 +511,15 @@ const mC=sm({...uD,t:{value:null},b:{value:null},f:{value:null},ao:{value:null},
  g=dot(s,vec3(.3,.59,.11));s=mix(s*vec3(.86,.99,1.12)+vec3(.0,.004,.009)*(1.-g),s*vec3(1.03,.99,.93),smoothstep(.04,.55,g));
  vec2 q=c*vec2(mix(1.,asp,.35),1.);s*=1.-smoothstep(.2,.85,length(q)*(1.+fear*.25))*.78;
  float gr=h(floor(v*vec2(900.*asp,900.))+fract(time)*71.)-.5;s+=gr*(.028+fear*.045)*(1.-g*.6);s=mix(s,vec3(1.,.95,.85),white);gl_FragColor=vec4(s,1.);}`);
-let pr=Math.min(devicePixelRatio||1,touch?1.4:1.5),PR=pr;
+let pr=Math.min(devicePixelRatio||1,touch?2:1.75),PR=pr;
+/* 畫質：真的跑不動才降；降了沒變快（例如低耗電模式鎖 30 格）就還原，不再降 */
+const Q0={t:0,n:0,bad:0,good:0,was:0,lock:0,up:0,skip:2,min:Math.min(pr,touch?1.3:1)};
+function quality(raw){mC.uniforms.shp.value=touch?.55:.35;if(raw>.25||Q0.lock)return;Q0.t+=raw;if(++Q0.n<45)return;const f=Q0.t/Q0.n;Q0.t=Q0.n=0;if(Q0.skip-->0)return;
+  if(Q0.was){const w=Q0.was;Q0.was=0;if(f>w*.93){PR=Q0.old;Q0.lock=1;size();return}}
+  if(f>.042){Q0.good=0;if(++Q0.bad>=2&&PR>Q0.min+.01){Q0.bad=0;Q0.was=f;Q0.old=PR;PR=Math.max(Q0.min,PR*.86);Q0.skip=1;size()}}
+  else{Q0.bad=0;if(PR<pr&&f<.036&&Q0.up<2&&++Q0.good>=8){Q0.good=0;Q0.up++;PR=Math.min(pr,PR/.86);Q0.skip=1;size()}}}
 function size(){const w=innerWidth,h=innerHeight;R.setPixelRatio(1);const W=Math.max(2,w*PR|0),H=Math.max(2,h*PR|0);R.setSize(W,H,false);RT0.setSize(W,H);RTa.setSize(W>>2||1,H>>2||1);for(const q of[RTb,RTc,RTd])q.setSize(W>>2||1,H>>2||1);RTo.setSize(W>>1||1,H>>1||1);cam.aspect=w/h;cam.fov=w<h?80:68;cam.updateProjectionMatrix();mC.uniforms.asp.value=w/h;lens()}
-function lens(){const k=Math.tan(cam.fov*Math.PI/360);uD.tn.value.set(k*cam.aspect,k);mC.uniforms.apx.value.set(1/RTo.width,1/RTo.height)}
+function lens(){const k=Math.tan(cam.fov*Math.PI/360);uD.tn.value.set(k*cam.aspect,k);mC.uniforms.spx.value.set(1/RT0.width,1/RT0.height);mC.uniforms.apx.value.set(1/RTo.width,1/RTo.height)}
 addEventListener('resize',size);
 const pass=(m,o)=>{fs.material=m;R.setRenderTarget(o);R.render(fsS,fsC)};
 function draw(){R.setRenderTarget(RT0);R.render(scene,cam);const u=mB.uniforms,p=u.p.value.set(1/RTa.width,1/RTa.height);
@@ -576,6 +583,9 @@ function resume(){show('pause',0);A.c?.resume();if(from=='play'){G.mode='play';g
 $('pz').onclick=()=>pause();$('res').onclick=resume;$('quit').onclick=()=>{show('pause',0);A.c?.resume();title()};$('again').onclick=()=>{show('end',0);title()};
 $('set').onclick=()=>{from='title';$('ph').textContent='設定';G.mode='pause';$('quit').hidden=true;show('pause')};
 const snd=()=>{audioInit();A.c?.resume()};
+/* 一句話一行說完：放不下就把整段字縮小，真的太長才平均分成兩行 */
+const fitC=document.createElement('canvas').getContext('2d');function fitTx(e){const c=getComputedStyle(e),b=+(e.dataset.fs||=parseFloat(c.fontSize)),w=innerWidth-(parseFloat(c.paddingLeft)+parseFloat(c.paddingRight))-4;fitC.font=`${c.fontWeight} 100px ${c.fontFamily}`;let m=0;for(const l of e.textContent.split('\n'))m=Math.max(m,fitC.measureText(l).width);const f=Math.min(b,w/m*100||b);e.style.fontSize=(f<15?16:f)+'px'}
+for(const i of['lines','sub'])new MutationObserver(()=>fitTx($(i))).observe($(i),{childList:true,characterData:true,subtree:true});addEventListener('resize',()=>{fitTx($('lines'));fitTx($('sub'))});
 /* 玩法 */
 const HOW=["沿著走廊走，把五扇門上的訂單一張一張撕下來。", "走到盡頭以後，要在牆上畫一扇門。{用手指|按住滑鼠}沿著亮點畫，亮點都畫到，才算完成一筆。", "畫的時候，走廊的燈會一盞一盞熄掉。全部熄掉以前沒有畫完，就要從第一筆重來。"];let howCb=null;const howTx=()=>$('how').querySelector('ol').replaceChildren(...HOW.map(t=>{const l=document.createElement('li');l.textContent=t.replace(/\{([^|}]*)\|([^}]*)\}/g,(_,a,b)=>touch?a:b);return l}));howTx();onTouch.push(howTx);
 const howTo=f=>{howCb=f;show('how');$('how').scrollTop=0;$('howok').focus({preventScroll:true})},howFirst=f=>store.get().how?f():howTo(()=>{store.set({how:1});f()});$('howok').onclick=()=>{show('how',0);const f=howCb;howCb=null;f?.()};$('howb').onclick=()=>howTo(null);
@@ -600,7 +610,7 @@ function tick(dt){cursorTick(dt);U.t.value+=dt;if(G.mode!='pause'&&G.mode!='note
   if(G.fl>0)G.fl-=dt*6;mC.uniforms.white.value=Math.max(0,G.fl||0)*.3;G.fear+=(G.want-G.fear)*Math.min(1,dt*(G.want>G.fear?3:.8));mC.uniforms.fear.value=G.fear*(opt.flash?.5:1);mC.uniforms.exp.value=opt.bri*(K.exp||1);mC.uniforms.dof.value=G.dof?1:0;mC.uniforms.foc.value=G.dof||1;
   if(A.on){const n=A.c.currentTime,s=(p,v)=>p.setTargetAtTime(v,n,.25);s(A.dr.gain,(K.drone??.03)+G.fear*(K.quiet?.04:.1));s(A.hi.gain,K.quiet?Math.max(0,G.fear-.6)*.12:G.fear*G.fear*.45);const li=A.c.listener,f=_d.set(0,0,-1).applyQuaternion(cam.quaternion),c=cam.position;if(li.positionX){li.positionX.value=c.x;li.positionY.value=c.y;li.positionZ.value=c.z;li.forwardX.value=f.x;li.forwardY.value=f.y;li.forwardZ.value=f.z}else{li.setPosition(c.x,c.y,c.z);li.setOrientation(f.x,f.y,f.z,0,1,0)}if(G.fear>.35&&(hb-=dt)<0){hb=lerp(1.2,.55,G.fear);sfx('heart',null,G.fear)}}}
 const size1=size;size=function(){size1();if(innerWidth<innerHeight){cam.fov=K.fovP||82;cam.updateProjectionMatrix();lens()}};
-function loop(n){if(!G.stop)requestAnimationFrame(loop);const raw=(n-last)/1000;last=n;tick(Math.min(.05,raw||.016));draw();if(raw<.5){fT+=raw;if(++fN>=50){const f=fT/fN;if(f>.027&&PR>pr*.5){PR=Math.max(pr*.5,PR*.85);size()}fT=fN=0}}}
+function loop(n){if(!G.stop)requestAnimationFrame(loop);const raw=(n-last)/1000;last=n;tick(Math.min(.05,raw||.016));draw();quality(raw)}
 const TF="'Noto Serif TC','Noto Serif CJK TC',serif",SFN="'Noto Sans TC','Noto Sans CJK TC','PingFang TC',sans-serif";
 const TX=(w,h,f)=>{const[c,g]=mk(w,h);f(g,w,h);return canvasTex(c)},old=(g,w,h,n=160)=>{for(let i=0;i<n;i++){g.fillStyle=i%2?'#5a3a1a16':'#0002';g.fillRect(rnd(w),rnd(h),rnd(w*.12),rnd(h*.08))}};
 const mesh=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0,s=1)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);typeof s=='number'?o.scale.setScalar(s):o.scale.set(...s);o.castShadow=o.receiveShadow=true;g.add(o);return o};
