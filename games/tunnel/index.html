@@ -89,6 +89,30 @@ input[type=checkbox]{accent-color:var(--or);width:22px;height:22px;flex:none}
   <label class="k"><input type="checkbox" id="flash2">降低閃光</label>
   <div class="row" style="margin-top:16px"><button class="bt m" id="res">繼續</button><button class="bt" id="howb">怎麼玩</button><button class="bt" id="quit">回到標題</button><button class="bt home" hidden>回走廊</button></div></div></section>
 <section class="panel dark" id="end"><div class="sheet"><h2 class="t" id="eh"></h2><p id="ep"></p><small id="es"></small><div id="rc" hidden><h3>這扇門的故事（第二天晚上）</h3><ul><li>你：阿公的兒子，小雨的哥哥</li><li>媽媽：阿滿，阿公的太太，三個月前過世</li><li>兒子：第一扇門裡，糊紙店的孫子</li></ul><p>媽媽從小教你和小雨：走散了不要亂跑，留在原地，我會來找你。</p><p>今年九月媽媽住院，打了六通電話給你，你都在忙，沒有接到，她只好留言。她過世以後，你捧著她的骨灰回家。經過山洞時應該喊她一聲，讓她跟上，你卻在講電話。那通電話講的，正是小雨過世的那棟舊校舍，你的公司要去拆掉它。</p><p>媽媽沒有跟上，就留在山洞裡，等了你三個月。今天早上你才從兒子那裡知道，小雨是被人關住才死的。你停掉工程，開車回家，也終於回來接她。</p><p class="nx">後座的黑紙傘，是爸爸生前替媽媽糊的。同一個晚上，你太太在家接到一通電話。打來的人，正在替一位師姐顧嬰靈壇。</p></div><div class="row"><button class="bt m" id="again">回到標題</button><button class="bt home" hidden>回走廊</button></div></div></section>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
+<style>/* ── 紙與按鈕 ── */
+#menu button,.plain,.bt,button.main,#act,#ans,#cb button,#paper button,#how #howok,#skip,#pause .row button,#end button,#eye,#rb button,#slow,#horn,#call,#acts button,#go,#form .bt,#form .plain,#slip .plain{background:url(../../ui/b_tun1.webp) center/100% 100% no-repeat;border:0;border-radius:0;color:#f4f7ee;text-shadow:0 -1px 0 #0008;min-height:50px;min-width:92px;padding:9px 22px 10px;font-size:17px;font-weight:600;letter-spacing:.1em;line-height:1.35;clip-path:none;filter:drop-shadow(0 3px 5px #000a);transition:filter .15s,translate .1s,scale .1s;cursor:pointer}
+#menu #new,.bt.m,button.main,#how #howok,#form .bt,#paper button,#pause #res,#end #again,#ans,#horn,#go{background-image:url(../../ui/b_tun2.webp);color:#241202;text-shadow:none}
+#menu #new{font-size:21px;padding:12px 32px 13px;border:0}#menu{gap:10px 12px}.warn,#slip .w{opacity:1!important;color:#bfd2c5!important}@media(orientation:portrait){#menu button{min-width:0;padding-inline:17px;letter-spacing:.05em}#menu #new{padding:11px 22px 12px}#logo,#ad,#tt{bottom:166px!important;top:auto!important}}
+@media(hover:hover){#menu button:hover,.plain:hover,.bt:hover,button.main:hover,#act:hover,#ans:hover,#cb button:hover,#paper button:hover,#how #howok:hover,#skip:hover,#pause .row button:hover,#end button:hover,#eye:hover,#rb button:hover,#slow:hover,#horn:hover,#call:hover,#acts button:hover,#go:hover,#form .bt:hover,#form .plain:hover,#slip .plain:hover{filter:brightness(1.22) drop-shadow(0 4px 7px #000c)}}
+#menu button:active,.plain:active,.bt:active,button.main:active,#act:active,#ans:active,#cb button:active,#paper button:active,#how #howok:active,#skip:active,#pause .row button:active,#end button:active,#eye:active,#rb button:active,#slow:active,#horn:active,#call:active,#acts button:active,#go:active,#form .bt:active,#form .plain:active,#slip .plain:active{translate:0 2px;scale:.975;filter:brightness(.82) drop-shadow(0 1px 1px #000)}
+#act{min-width:172px;min-height:62px;font-size:20px;background:linear-gradient(90deg,#fff7 var(--p,0%),transparent var(--p,0%)) center/calc(100% - 20px) calc(100% - 18px) no-repeat,url(../../ui/b_tun1.webp) center/100% 100% no-repeat}
+#pz{background:url(../../ui/b_tun0.webp) center/100% 100% no-repeat;border:0;border-radius:0;filter:drop-shadow(0 2px 4px #000a)}#pz i{border-color:#f4f7ee!important}
+#form,#pause .sheet,#how .sheet,#end .sheet{background:url(../../ui/s_tun.webp) center/100% 100% no-repeat;color:#f1f4ea;--dim:#bfd2c5;--ink:#f1f4ea;border:0;box-shadow:none;clip-path:none;padding:40px clamp(30px,7vw,50px) 36px;filter:drop-shadow(0 16px 22px #000b);width:min(600px,calc(100% - 16px))}
+#pause .sheet,#end .sheet,#how .sheet{margin:auto}
+#form h2,#pause h2,#how h2{color:#f1f4ea}#form .f,#how li,#rc{border-color:#f1f4ea38!important}
+#form input[type=text]{font-family:'Iansui','LXGW WenKai TC','Noto Serif TC','Noto Serif CJK TC',serif;font-size:25px;font-weight:400;color:#f1f4ea;border:0;letter-spacing:.06em}#form .f>span:not(.stars):not(:has(input)){font-family:'Iansui','LXGW WenKai TC','Noto Serif TC','Noto Serif CJK TC',serif;font-size:18.5px}
+#form footer{margin-top:12px}#how ol{font-size:17px}#how button{font-family:inherit}
+.stars label,.dark .stars label{color:#bfd2c5;opacity:.34;text-shadow:none}.stars label.on,.dark .stars label.on{color:#ffb25a;opacity:1}.stars em,.dark .stars em{color:#bfd2c5;text-shadow:none!important;font-family:inherit!important;font-weight:400;font-size:14px;letter-spacing:.02em;opacity:1}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;width:24px;height:24px;border:2px solid #f1f4ea;border-radius:2px;opacity:.9;background:none;cursor:pointer}input[type=checkbox]:checked::after{content:'';position:absolute;left:6px;top:-6px;width:9px;height:20px;border:solid #ffb25a;border-width:0 4px 4px 0;border-radius:2px;transform:rotate(38deg) skewY(8deg)}
+input[type=range]{appearance:none;-webkit-appearance:none;background:linear-gradient(#f1f4ea,#f1f4ea) center/100% 2px no-repeat;opacity:.95}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:30px;border:0;background:url(../../ui/b_tun0.webp) center/100% 100%}input[type=range]::-moz-range-thumb{width:26px;height:30px;border:0;border-radius:0;background:url(../../ui/b_tun0.webp) center/100% 100%}
+#ph,#eh{text-shadow:none!important}#eh{color:#ffb25a}
+#note #paper{background:url(../../ui/s_note.webp) center/100% 100% no-repeat;box-shadow:none;clip-path:none;filter:drop-shadow(0 14px 20px #000c);padding:46px clamp(32px,9vw,52px) 40px;width:min(520px,calc(100% - 20px));font-family:'Iansui','LXGW WenKai TC','Noto Serif TC','Noto Serif CJK TC',serif;font-size:20px;line-height:1.9;color:#2b1c10}#note.on #paper{animation:pp .5s cubic-bezier(.2,.9,.3,1.15)}@keyframes pp{from{transform:translateY(46vh) rotate(9deg) scale(.72);opacity:.2}}#paper em{text-shadow:none}#paper button{margin-top:26px}
+#form{position:relative}.panel.on>#form,.panel.dark.on>.sheet,#how.on .sheet{animation:pi .42s cubic-bezier(.2,.9,.3,1.1)}@keyframes pi{from{transform:translateY(26px) rotate(1.4deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#note.on #paper,.panel.on>#form,.panel.dark.on>.sheet,#how.on .sheet{animation:none}}
+@media(max-height:480px){#how .sheet{padding:26px 44px 22px!important}}
+#pause .sheet,#how .sheet,#end .sheet{font-family:'Noto Sans TC','Noto Sans CJK TC','PingFang TC',sans-serif}
+#nav{border-radius:22px;padding:14px 14px 18px;background:linear-gradient(160deg,#3a3d3f,#17191b 22%,#0e1011 70%,#26292b);box-shadow:0 24px 70px #000,inset 0 1px 1px #fff5,inset 0 -2px 3px #000,0 0 0 1px #000}#nav #map{border-radius:8px 8px 0 0;box-shadow:inset 0 0 0 1px #000,inset 0 6px 22px #000a}#nav .b{background:linear-gradient(115deg,#ffffff12 0,#ffffff05 26%,transparent 27%),#12191d;border-radius:0 0 8px 8px;box-shadow:inset 0 0 0 1px #000}#horn,#slow{background:url(../../ui/b_tun0.webp) center/100% 100% no-repeat;border:0;min-width:0;padding:0;letter-spacing:.06em}#horn{background-image:url(../../ui/b_tun9.webp);font-size:23px}#slow.on,#horn.hit{filter:brightness(1.35)}#go{width:100%;min-height:58px;font-size:20px}#nav footer{margin-top:10px}#call{min-height:58px}</style>
 <section class="panel on" id="load"><span id="lt" class="t">雨越下越大…</span><div><i id="lb"></i></div></section>
 <script>
 /* 回走廊：獨立於遊戲本體，畫面沒載入成功也按得到 */
@@ -321,7 +345,12 @@ function body(p,id,o={}){const B=BOD[id],h=B.h,g=new T.Group();p.add(g);if(!B.a)
       else if(B.t[m.m])M=W(new T.MeshStandardMaterial({...D,...skinTex(B.t[m.m]),color:c??0xffffff,roughness:m.m=='skin'?.5:.85,normalScale:new T.Vector2(m.m=='skin'?.55:.8,m.m=='skin'?.55:.8),side:m.m=='skin'?0:2,...e}));
       else M=W(new T.MeshStandardMaterial({...D,map:TXC(),normalMap:o.nm||null,color:c??0xb9b2a2,roughness:.9,side:2,normalScale:new T.Vector2(.5,.5),...e}))}
     const s=new T.SkinnedMesh(G,M);s.castShadow=o.shadow!==false&&m.m!='cap';s.receiveShadow=true;s.frustumCulled=false;g.add(s);s.bind(sk,new T.Matrix4());s.bindMode='attached';if(m.mo)s.morphTargetInfluences=[0];g.M[m.m]=M;g.P[m.m]=s}
+  if(o.shadow!==false&&!['grip','drop','idol'].includes(id))foot(g,W,o);
   g.mo=v=>{for(const k in g.P)if(g.P[k].morphTargetInfluences)g.P[k].morphTargetInfluences[0]=v};return g}
+/* 腳下的影子：貼著地板，人離地就變淡，倒掛就沒有 */
+function footTex(){if(BTX.ft)return BTX.ft;const S=256,[c,g]=mk(S),b=(x,y,rx,ry,a,p=2)=>{g.save();g.translate(x,y);g.scale(rx,ry);const q=g.createRadialGradient(0,0,0,0,0,1);for(let i=0;i<=8;i++)q.addColorStop(i/8,`rgba(0,0,0,${a*Math.pow(1-i/8,p)})`);g.fillStyle=q;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()};g.clearRect(0,0,S,S);b(128,128,126,112,.80,1.25);b(128,130,92,80,.92,.95);for(const s of[-1,1])b(128+s*21,136,22,40,.8,1.1);return BTX.ft=canvasTex(c)}
+function foot(g,W,o){const m=new T.Mesh(new T.PlaneGeometry(1.25,1.25).rotateX(-Math.PI/2),W(new T.MeshStandardMaterial({map:footTex(),color:0,roughness:1,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4})));m.frustumCulled=false;m.castShadow=m.receiveShadow=false;m.renderOrder=-1;g.add(m);g.foot=m;const e=[0,0,0];
+  m.onBeforeRender=()=>{const a=g.matrixWorld.elements,h=a[13]-(g.floor||0),up=a[5]>0,s=Math.hypot(a[0],a[1],a[2])||1;m.material.opacity=up?clamp(1-(h-.12)/.45):0;const q=m.matrixWorld.elements;q[0]=a[0];q[1]=0;q[2]=a[2];q[4]=0;q[5]=s;q[6]=0;q[8]=a[8];q[9]=0;q[10]=a[10];q[12]=a[12];q[13]=(h<.13?a[13]:(g.floor||0))+.009;q[14]=a[14]}}
 /* 泡過水、洗到發黃的布 */
 function TXC(){if(BTX.cl)return BTX.cl;const S=512,[c,g]=mk(S),im=g.createImageData(S,S),d=im.data;for(let y=0,i=0;y<S;y++)for(let x=0;x<S;x++,i++){const a=n1[i],b=n2[i],e=((x>>1)+(y>>1))%2,s=clamp((b-.55)*3)*.35,k=(.74+(b-.5)*.36+e*.05+n3[i]*.10)*(1-s*.45),w=clamp((a-.5)*3);d[i*4]=250*k*lerp(1,.86,w);d[i*4+1]=243*k*lerp(1,.80,w);d[i*4+2]=226*k*lerp(1,.68,w);d[i*4+3]=255}g.putImageData(im,0,0);return BTX.cl=canvasTex(c)}
 /* 舉手之前，把袖子跟衣身黏在一起的布剪開，不然會拉出一片翅膀 */
@@ -408,7 +437,7 @@ const mA=sm({...uD,time:U.t},`varying vec2 v;${LZ}vec3 vp(vec2 u){float z=lz(u);
 const mC=sm({...uD,t:{value:null},b:{value:null},f:{value:null},ao:{value:null},apx:{value:new T.Vector2()},time:U.t,fear:{value:0},exp:{value:1},white:{value:0},asp:{value:1},dof:{value:0},foc:{value:1}},`varying vec2 v;uniform sampler2D t,b,f,ao;uniform vec2 apx;uniform float time,fear,exp,white,asp,dof,foc;${LZ}
  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
  vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
- void main(){vec2 c=v-.5;float r=dot(c,c);vec2 u=v+c*r*.05*(1.+fear);float ca=(.0008+fear*.006)*(.2+r*4.);
+ void main(){vec2 c=v-.5;float r=dot(c,c);vec2 u=v+c*(r-.5)*.05*(1.+fear);float ca=(.0003+fear*.0032)*(.2+min(r,.4)*3.4);
  vec3 s=vec3(texture2D(t,u+c*ca*4.).r,texture2D(t,u).g,texture2D(t,u-c*ca*4.).b);
  float a=0.;for(int i=0;i<4;i++)a+=texture2D(ao,u+apx*(vec2(mod(float(i),2.),floor(float(i)/2.))*2.-1.)).r;a*=.25;s*=mix(a,1.,.18);
  float z=lz(u),co=max(smoothstep(.0,1.,abs(z-foc)/foc*1.5)*dof,smoothstep(.75,.35,z)*.0);s=mix(s,texture2D(f,u).rgb,co);
@@ -428,6 +457,8 @@ function draw(){R.setRenderTarget(RT0);R.render(scene,cam);const u=mB.uniforms,p
   pass(mA,RTo);if(mC.uniforms.dof.value>0){u.t.value=RT0.texture;u.d.value.set(1,0);pass(mB,RTc);u.t.value=RTc.texture;u.d.value.set(0,1);pass(mB,RTd)}mC.uniforms.f.value=RTd.texture;mC.uniforms.ao.value=RTo.texture;
   mC.uniforms.t.value=RT0.texture;mC.uniforms.b.value=RTb.texture;pass(mC,null)}
 
+/* 紙的圖（site/ui） */
+const uiTex=n=>{const t=new T.Texture();t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const i=new Image();i.onload=()=>{t.image=i;t.needsUpdate=true};i.src={cal:'../../ui/cal.webp',ord:'../../ui/ord.webp'}[n];return t};
 const LEN=260,RAD=4.3,SP=10;
 const UB={k:{value:.0012},z:{value:0}};
 /* 世界彎曲：整條隧道緩緩轉彎，盡頭永遠看不見 */

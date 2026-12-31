@@ -85,6 +85,29 @@ body.touch #act{left:auto;right:20px;transform:none}.shut #act,.shut #dot,.shut 
 <section class="panel" id="note"><div id="paper"></div></section>
 <section class="panel" id="choice"><div class="sheet"><p id="cq"></p><div id="ci"></div><div class="row" id="cb"></div></div></section>
 <section class="panel dark" id="end"><div class="sheet"><h2 class="t" id="eh"></h2><p id="ep"></p><small id="es"></small><div id="rc" hidden><h3>這扇門的故事（同一個晚上）</h3><ul><li>你：拆除公司的人，小雨的國中同學</li><li>小雨：林小雨，糊紙店阿公的女兒</li><li>蔡志強、黃麗雲：當年跟你一起關住小雨的同學</li></ul><p>二十八年前的九月，颱風要來。你跟蔡志強、黃麗雲把小雨騙進四樓最裡面那間廁所，用拖把頂住門，說好十分鐘就回來開。</p><p>學校提早放學，你們都走了。小雨有氣喘，沒有等到天亮。後來那兩個人偷偷把拖把拿走，學校以為是門壞了，當成意外，沒有人被追究。</p><p>小雨的媽媽一個一個同學問，你說你不記得了。這句話你說了二十八年，今晚才終於承認。訂單上的制服，是阿公做給女兒的。</p><p class="nx">天一亮，你走到糊紙店，把三個人的名字都說出來。店裡的年輕人是小雨的姪子，他打電話告訴爸爸，也報了警。三個人裡面的蔡志強，現在是個房東。</p></div><div class="row"><button class="bt m" id="again">回到標題</button><button class="bt home" hidden>回走廊</button></div></div></section>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
+<style>/* ── 紙與按鈕 ── */
+#menu button,.plain,.bt,button.main,#act,#ans,#cb button,#paper button,#how #howok,#skip,#pause .row button,#end button,#eye,#rb button,#slow,#horn,#call,#acts button,#go,#form .bt,#form .plain,#slip .plain{background:url(../../ui/b_wc1.webp) center/100% 100% no-repeat;border:0;border-radius:0;color:#0f211a;text-shadow:0 1px 0 #fff4;min-height:50px;min-width:92px;padding:9px 22px 10px;font-size:17px;font-weight:600;letter-spacing:.1em;line-height:1.35;clip-path:none;filter:drop-shadow(0 3px 5px #000a);transition:filter .15s,translate .1s,scale .1s;cursor:pointer}
+#menu #new,.bt.m,button.main,#how #howok,#form .bt,#paper button,#pause #res,#end #again,#ans,#horn,#go{background-image:url(../../ui/b_wc2.webp);color:#eef6e8;text-shadow:0 1px 2px #0009}
+#menu #new{font-size:21px;padding:12px 32px 13px;border:0}#menu{gap:10px 12px}.warn,#slip .w{opacity:1!important;color:#3f4d46!important}@media(orientation:portrait){#menu button{min-width:0;padding-inline:17px;letter-spacing:.05em}#menu #new{padding:11px 22px 12px}#logo,#ad,#tt{bottom:166px!important;top:auto!important}}
+@media(hover:hover){#menu button:hover,.plain:hover,.bt:hover,button.main:hover,#act:hover,#ans:hover,#cb button:hover,#paper button:hover,#how #howok:hover,#skip:hover,#pause .row button:hover,#end button:hover,#eye:hover,#rb button:hover,#slow:hover,#horn:hover,#call:hover,#acts button:hover,#go:hover,#form .bt:hover,#form .plain:hover,#slip .plain:hover{filter:brightness(1.22) drop-shadow(0 4px 7px #000c)}}
+#menu button:active,.plain:active,.bt:active,button.main:active,#act:active,#ans:active,#cb button:active,#paper button:active,#how #howok:active,#skip:active,#pause .row button:active,#end button:active,#eye:active,#rb button:active,#slow:active,#horn:active,#call:active,#acts button:active,#go:active,#form .bt:active,#form .plain:active,#slip .plain:active{translate:0 2px;scale:.975;filter:brightness(.82) drop-shadow(0 1px 1px #000)}
+#act{min-width:172px;min-height:62px;font-size:20px;background:linear-gradient(90deg,#ffb45e8c var(--p,0%),transparent var(--p,0%)) center/calc(100% - 20px) calc(100% - 18px) no-repeat,url(../../ui/b_wc1.webp) center/100% 100% no-repeat}
+#pz{background:url(../../ui/b_wc0.webp) center/100% 100% no-repeat;border:0;border-radius:0;filter:drop-shadow(0 2px 4px #000a)}#pz i{border-color:#0f211a!important}
+#form,#pause .sheet,#how .sheet,#end .sheet{background:url(../../ui/s_wc.webp) center/100% 100% no-repeat;color:#141d1a;--dim:#3f4d46;--ink:#141d1a;border:0;box-shadow:none;clip-path:none;padding:38px clamp(26px,7vw,48px) 34px;filter:drop-shadow(0 16px 22px #000b);width:min(600px,calc(100% - 16px))}
+#pause .sheet,#end .sheet,#how .sheet{margin:auto}
+#form h2,#pause h2,#how h2{color:#8e1f1c}#form .f,#how li,#rc{border-color:#1b2a2444!important}
+#form input[type=text]{font-family:'Iansui','LXGW WenKai TC','Noto Serif TC','Noto Serif CJK TC',serif;font-size:25px;font-weight:400;color:#1b2f7c;border:0;letter-spacing:.06em}#form .f>span:not(.stars):not(:has(input)){font-family:'Iansui','LXGW WenKai TC','Noto Serif TC','Noto Serif CJK TC',serif;font-size:18.5px}
+#form footer{margin-top:12px}#how ol{font-size:17px}#how button{font-family:inherit}
+.stars label,.dark .stars label{color:#3f4d46;opacity:.34;text-shadow:none}.stars label.on,.dark .stars label.on{color:#8e1f1c;opacity:1}.stars em,.dark .stars em{color:#3f4d46;text-shadow:none!important;font-family:inherit!important;font-weight:400;font-size:14px;letter-spacing:.02em;opacity:1}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;width:24px;height:24px;border:2px solid #141d1a;border-radius:2px;opacity:.9;background:none;cursor:pointer}input[type=checkbox]:checked::after{content:'';position:absolute;left:6px;top:-6px;width:9px;height:20px;border:solid #8e1f1c;border-width:0 4px 4px 0;border-radius:2px;transform:rotate(38deg) skewY(8deg)}
+input[type=range]{appearance:none;-webkit-appearance:none;background:linear-gradient(#141d1a,#141d1a) center/100% 2px no-repeat;opacity:.95}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:30px;border:0;background:url(../../ui/b_wc0.webp) center/100% 100%}input[type=range]::-moz-range-thumb{width:26px;height:30px;border:0;border-radius:0;background:url(../../ui/b_wc0.webp) center/100% 100%}
+#ph,#eh{text-shadow:none!important}#eh{color:#8e1f1c}
+#note #paper{background:url(../../ui/s_note.webp) center/100% 100% no-repeat;box-shadow:none;clip-path:none;filter:drop-shadow(0 14px 20px #000c);padding:46px clamp(32px,9vw,52px) 40px;width:min(520px,calc(100% - 20px));font-family:'Iansui','LXGW WenKai TC','Noto Serif TC','Noto Serif CJK TC',serif;font-size:20px;line-height:1.9;color:#2b1c10}#note.on #paper{animation:pp .5s cubic-bezier(.2,.9,.3,1.15)}@keyframes pp{from{transform:translateY(46vh) rotate(9deg) scale(.72);opacity:.2}}#paper em{text-shadow:none}#paper button{margin-top:26px}
+#form{position:relative}.panel.on>#form,.panel.dark.on>.sheet,#how.on .sheet{animation:pi .42s cubic-bezier(.2,.9,.3,1.1)}@keyframes pi{from{transform:translateY(26px) rotate(1.4deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#note.on #paper,.panel.on>#form,.panel.dark.on>.sheet,#how.on .sheet{animation:none}}
+@media(max-height:480px){#how .sheet{padding:26px 44px 22px!important}}
+#form::after{content:'';position:absolute;right:clamp(18px,6vw,40px);top:136px;width:100px;aspect-ratio:1;background:url(../../ui/m_wc.webp) center/contain no-repeat;opacity:.86;mix-blend-mode:multiply;pointer-events:none}#eye{width:128px;min-height:62px;font-size:20px;font-family:inherit}.shut #eye{background:url(../../ui/b_wc2.webp) center/100% 100% no-repeat;color:#eef6e8}</style>
 <section class="panel on" id="load"><span id="lt" class="t">水龍頭沒關緊…</span><div><i id="lb"></i></div></section>
 <script>
 /* 回走廊：獨立於遊戲本體，畫面沒載入成功也按得到 */
@@ -364,13 +387,54 @@ function canTower(x,z){box(.46,.3,.46,M.crim,x,.15,z);for(let r=0;r<8;r++){const
 function coil(x,y,z,s){const pts=[];for(let i=0;i<=150;i++){const a=i/150*6.283*5,r=(.04+i/150*.3)*s;pts.push(new T.Vector3(Math.cos(a)*r,-(i/150)*.5*s,Math.sin(a)*r))}add(new T.TubeGeometry(new T.CatmullRomCurve3(pts),260,.006,5),M.coil,x,y,z);cyl(.002,.002,3.85-y,M.black,x,(3.85+y)/2,z,4);ball(.009,M.ember,x+.34*s,y-.5*s,z,1,6)}
 function bike(x,z){for(const s of[-1,1]){add(new T.TorusGeometry(.32,.018,8,36),M.black,x,.33,z+s*.52,0,Math.PI/2,.05);add(new T.TorusGeometry(.3,.006,6,36),M.brass,x,.33,z+s*.52,0,Math.PI/2,.05);for(let i=0;i<8;i++)cyl(.0025,.0025,.6,M.brass,x,.33,z+s*.52,4,i*.3927,0,0)}
   const bar=(z1,y1,z2,y2,r=.014)=>{const l=Math.hypot(z2-z1,y2-y1);cyl(r,r,l,M.grn,x,(y1+y2)/2,z+(z1+z2)/2,8,Math.atan2(z2-z1,y2-y1),0,0)};bar(-.52,.33,-.4,.95);bar(-.42,.8,.18,.78);bar(-.42,.72,.05,.3);bar(.18,.92,.05,.3);bar(.05,.3,.52,.33);bar(.18,.76,.52,.33);cyl(.012,.012,.5,M.brass,x,1,z-.4,8,0,0,Math.PI/2);box(.13,.05,.24,M.black,x,.95,z+.2);box(.22,.02,.36,M.dark,x,.72,z+.52);solid(x,z,.36,1.6)}
-function horse(x,z,ry){ // 紙馬
-  const A=(g,m,px,py,pz,rx=0,ryy=0,rz=0,s=1)=>{const c=Math.cos(ry),q=Math.sin(ry);const gg=(g.index?g.toNonIndexed():g);gg.applyMatrix4(new T.Matrix4().compose(V3(px,py,pz),new T.Quaternion().setFromEuler(new T.Euler(rx,ryy,rz)),typeof s=='number'?V3(s,s,s):V3(...s)));add(gg,m,x,0,z,0,ry,0)};
-  A(para((u,t)=>{const a=(u-.5)*6.2832,r=Math.pow(Math.sin(Math.PI*clamp(t,.02,.98)),.5)*(.2+.02*Math.cos(t*9))*(1+.02*Math.cos(a*9));return[Math.sin(a)*r*.85,Math.cos(a)*r,(t-.5)*1.0]},26,22),M.white,0,.92,0);
-  A(para((u,t)=>{const a=(u-.5)*6.2832,r=lerp(.085,.17,t*t);return[Math.sin(a)*r*.7,.5*(1-t)+Math.cos(a)*r*.3,-.2*(1-t)+Math.cos(a)*r]},20,14),M.white,0,.95,-.36);
-  A(new T.SphereGeometry(.11,16,12),M.white,0,1.46,-.62,.5,0,0,[.75,.85,1.75]);for(const s of[-1,1]){A(new T.ConeGeometry(.03,.11,6),M.white,s*.05,1.6,-.5);for(const k of[-.34,.34]){A(new T.CylinderGeometry(.06,.032,.78,10),M.white,s*.11,.42,k);A(new T.CylinderGeometry(.045,.055,.07,10),M.black,s*.11,.035,k)}}
-  for(let i=0;i<11;i++)A(new T.PlaneGeometry(.02,.24),M.crim,(i%2-.5)*.03,1.6-i*.055,-.42+i*.018,.4,Math.PI/2,0);for(let i=0;i<9;i++)A(new T.PlaneGeometry(.03,.6),M.crim,(i-4)*.012,.75,.55,.25,i,0);
-  A(new T.CylinderGeometry(.205,.205,.34,20,1,true),M.crim,0,.93,0,Math.PI/2,0,0,[.9,1,1]);for(const k of[-.17,.17])A(new T.TorusGeometry(.2,.012,6,26),M.gold,0,.93,k,0,0,0,[.9,1,1]);solid(x,z,.62,1.15)}
+/* 沿著骨架一圈一圈包起來：K=[[y,z,寬,高,x],...] */
+function loft(K,nu=28,nv=40,f=null){const C=new T.CatmullRomCurve3(K.map(k=>new T.Vector3(k[4]||0,k[0],k[1])),false,'centripetal'),W=new T.CatmullRomCurve3(K.map((k,i)=>new T.Vector3(k[2],k[3],i*.05)),false,'centripetal'),n=K.length-1;
+  const at=(u,t)=>{const a=(u-.5)*6.28318,c=C.getPoint(t),d=C.getTangent(t),w=W.getPoint(t),l=Math.hypot(d.y,d.z)||1,ny=-d.z/l,nz=d.y/l,q=f?f(u,t):1,rw=Math.max(.0005,w.x)*q,rh=Math.max(.0005,w.y)*q;return[c.x+Math.sin(a)*rw,c.y+Math.cos(a)*rh*ny,c.z+Math.cos(a)*rh*nz]};at.g=()=>para(at,nu,nv);return at}
+const HM={};
+function horseMats(){if(HM.b)return HM;const st=(o)=>patch(new T.MeshStandardMaterial({roughness:.92,normalMap:M.paper.normalMap,normalScale:NS,...o}));
+  const tx=(w,h,f)=>{const[c,g]=mk(w,h);f(g,w,h);const t=canvasTex(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t};
+  /* 白棉紙：一張一張貼上去的接縫、竹骨透出來的影子、手畫的雲紋 */
+  HM.b=st({map:tx(1024,1024,(g,w,h)=>{g.fillStyle='#e4dac2';g.fillRect(0,0,w,h);for(let i=0;i<9;i++){g.fillStyle='#7a5c3a16';g.fillRect(0,i*h/9+20,w,14)}for(let i=0;i<10;i++){g.fillStyle='#7a5c3a12';g.fillRect(i*w/10+30,0,12,h)}
+    for(let i=0;i<90;i++){g.save();g.translate(rnd(w),rnd(h));g.rotate(rnd(.5,-.5));const a=rnd(210,90),b=rnd(150,60);g.fillStyle=`rgba(${rnd(246,222)|0},${rnd(236,210)|0},${rnd(214,184)|0},.55)`;g.shadowColor='#5a40207a';g.shadowBlur=6;g.shadowOffsetY=2;g.beginPath();g.moveTo(-a/2,-b/2);for(let k=1;k<8;k++)g.lineTo(-a/2+a*k/7,-b/2+rnd(5,-5));for(let k=1;k<6;k++)g.lineTo(a/2+rnd(5,-5),-b/2+b*k/5);for(let k=6;k>=0;k--)g.lineTo(-a/2+a*k/7,b/2+rnd(5,-5));g.fill();g.restore()}
+    g.lineCap='round';for(let i=0;i<16;i++){const x=rnd(w),y=rnd(h),c=['#8e2a1e','#2b4d6a'][i%2];g.strokeStyle=c+'b0';g.lineWidth=5;g.beginPath();for(let a=0;a<11;a+=.25){const r=4+a*3.6;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.stroke();g.beginPath();g.moveTo(x+36,y+20);g.quadraticCurveTo(x+80,y+44,x+118,y+8);g.stroke()}
+    for(let i=0;i<30;i++){g.fillStyle='#6a4a2414';g.beginPath();g.ellipse(rnd(w),rnd(h),rnd(90,20),rnd(50,12),rnd(3),0,7);g.fill()}})});
+  HM.p=st({color:0xe6dcc6});HM.k=st({color:0x15100e,roughness:.7});HM.r=st({color:0x9c1f18,side:2});HM.y=st({color:0xd0a040,side:2,metalness:.45,roughness:.45});HM.g=st({color:0x2c5a4a,side:2});HM.w=st({color:0xd8ccb2,side:2});
+  HM.s=st({...(CACHE.c1||=collarTex('girl')),side:2});return HM}
+function horse(x,z,ry){ // 紙馬：竹骨、棉紙、剪紙鬃毛、鞍具
+  const m=horseMats(),A=(g,mt,p=[0,0,0],r=[0,0,0],s=1)=>{const gg=g.index?g.toNonIndexed():g;gg.applyMatrix4(new T.Matrix4().compose(V3(...p),new T.Quaternion().setFromEuler(new T.Euler(...r)),typeof s=='number'?V3(s,s,s):V3(...s)));gg.applyMatrix4(new T.Matrix4().makeScale(.94,.94,.94));gg.translate(0,.05,.06);add(gg,mt,x,0,z,0,ry,0)};
+  const facet=(u,t)=>1+.012*Math.cos(u*6.283*7)+.010*Math.sin(t*30);
+  const bd=loft([[.99,-.585,.012,.014],[.975,-.57,.09,.10],[.955,-.47,.150,.185],[.93,-.26,.178,.212],[.915,.02,.186,.212],[.94,.26,.186,.212],[.965,.42,.168,.196],[.97,.545,.105,.14],[.965,.60,.012,.014]],36,44,facet);A(bd.g(),m.b);
+  const nk=loft([[.98,-.36,.125,.20],[1.13,-.49,.100,.17],[1.32,-.60,.076,.132],[1.48,-.675,.062,.105],[1.565,-.70,.054,.085]],30,26,facet);A(nk.g(),m.b);
+  const hd=loft([[1.60,-.635,.012,.014],[1.595,-.67,.056,.070],[1.555,-.755,.074,.096],[1.475,-.845,.064,.086],[1.385,-.935,.046,.060],[1.32,-1.0,.044,.052],[1.285,-1.035,.032,.036],[1.275,-1.046,.004,.005]],28,34);A(hd.g(),m.b);
+  /* 腳：左前腳抬起來 */
+  const L=(K,h)=>{const q=loft(K,20,34);A(q.g(),m.b);const e=K[K.length-1],f=h?.25:0;A(loft([[e[0]+.035,e[1],.036,.040,e[4]],[e[0]-.02,e[1]-.012+f*.02,.047,.054,e[4]],[e[0]-.055,e[1]-.018+f*.05,.050,.058,e[4]],[e[0]-.056,e[1]-.018+f*.05,.001,.001,e[4]]],18,14).g(),m.k);return q};
+  const X=.108,legs=[L([[.96,-.40,.05,.07,-X*.7],[.82,-.42,.072,.095,-X],[.70,-.52,.056,.066,-X],[.60,-.655,.043,.048,-X],[.545,-.70,.042,.046,-X],[.44,-.625,.029,.032,-X],[.345,-.55,.030,.034,-X],[.30,-.535,.034,.037,-X]],1),L([[.96,-.40,.05,.07,X*.7],[.80,-.41,.072,.092,X],[.60,-.41,.048,.056,X],[.47,-.41,.044,.050,X],[.30,-.405,.028,.032,X],[.14,-.40,.031,.035,X],[.055,-.42,.035,.039,X]])];
+  for(const s of[-1,1])legs.push(L([[.98,.38,.06,.10,s*X*.7],[.82,.40,.092,.145,s*X],[.66,.43,.066,.090,s*X],[.52,.50,.043,.052,s*X],[.45,.515,.042,.050,s*X],[.28,.475,.029,.033,s*X],[.14,.455,.032,.036,s*X],[.055,.43,.036,.040,s*X]]));
+  /* 剪開的紙條：鬃毛、尾巴、腳上的流蘇 */
+  const strip=(p,d,l,w,mt,c=.5,k=0)=>{const[dx,dy,dz]=d;A(para((u,t)=>{const s=t*l,q=c*t*t*l;return[p[0]+dx*s+(u-.5)*w*(1-.55*t)*Math.cos(k),p[1]+dy*s-q,p[2]+dz*s+(u-.5)*w*(1-.55*t)*Math.sin(k)]},2,9,false),mt)};
+  for(let i=0;i<120;i++){const t=.03+.95*sr(),p=nk(.5+(sr()-.5)*.05,1-t*.96),s=sr()<.72?1:-1,l=.15+sr()*.13;strip([p[0],p[1],p[2]],[s*(.42+sr()*.22),.30-sr()*.3,.16+sr()*.2],l,.018+sr()*.012,sr()<.16?m.y:m.r,1.4+sr()*.7,1.2+sr()*.7)}
+  for(let i=0;i<16;i++)strip([(sr()-.5)*.03,1.655,-.66],[(sr()-.5)*.7,.12,-.62-sr()*.3],.13+sr()*.05,.016,i%4?m.r:m.y,1.1,sr()*.6);
+  for(let i=0;i<80;i++){const a=(sr()-.5)*1.1;strip([(sr()-.5)*.05,1.0+sr()*.03,.58],[Math.sin(a)*.34,.30-sr()*.22,.62+sr()*.24],.46+sr()*.26,.020+sr()*.012,sr()<.16?m.y:m.r,1.15+sr()*.55,sr()*3)}
+  const ring=(q,t,mt,k=1.05,r=.007,o=0)=>{const pt=[];for(let i=0;i<40;i++){const p=q(i/40,clamp(t+o*Math.cos(i/40*6.283)));pt.push(new T.Vector3(...p))}const c=pt.reduce((a,p)=>a.add(p),new T.Vector3()).divideScalar(40);pt.forEach(p=>p.sub(c).multiplyScalar(k).add(c));A(new T.TubeGeometry(new T.CatmullRomCurve3(pt,true),64,r,6,true),mt);return[c,pt]};
+  legs.forEach((q,j)=>{for(const[t,mt]of[[.36,m.g],[.44,m.y],[.52,m.r]]){const[c,pt]=ring(q,t,m.y,1.06,.004);for(let i=0;i<40;i+=2){const p=pt[i],dx=p.x-c.x,dz=p.z-c.z,l=Math.hypot(dx,dz)||1;strip([p.x,p.y,p.z],[dx/l*.45,-.7,dz/l*.45],.075,.020,mt,.3,Math.atan2(-dx,dz)+1.57)}}});
+  /* 耳朵、還沒有點上去的眼睛、鼻孔 */
+  for(const s of[-1,1]){A(loft([[1.63,-.655,.026,.020,s*.036],[1.70,-.655,.024,.015,s*.052],[1.755,-.672,.003,.003,s*.056]],12,10).g(),m.b);A(loft([[1.645,-.672,.015,.010,s*.040],[1.70,-.669,.014,.008,s*.053],[1.735,-.677,.002,.002,s*.056]],10,8).g(),m.r);
+    const e=hd(.5+s*.205,.42);A(new T.SphereGeometry(1,20,14),m.k,[e[0]-s*.004,e[1],e[2]],[.75,0,0],[.012,.021,.032]);A(new T.SphereGeometry(1,20,14),m.p,[e[0]+s*.002,e[1],e[2]],[.75,0,0],[.012,.0155,.0245]);A(new T.TorusGeometry(.036,.004,6,20,2.6),m.k,[e[0]+s*.003,e[1]+.014,e[2]],[0,s*1.57,.1]);
+    const n=hd(.5+s*.17,.84);A(new T.SphereGeometry(1,12,8),m.k,n,[.6,0,0],[.006,.008,.012])}
+  A(new T.TorusGeometry(.036,.003,6,20,3),m.k,[0,1.298,-1.018],[-.7,0,3.14]);
+  /* 轡頭、胸帶、鞍 */
+  ring(hd,.74,m.r,1.06,.008);ring(hd,.34,m.r,1.06,.008,.05);ring(nk,.86,m.r,1.05,.008);ring(nk,.10,m.r,1.05,.011);ring(nk,.16,m.y,1.05,.006);
+  for(const s of[-1,1]){const pt=[];for(let i=0;i<=12;i++){const p=hd(.5+s*.27,lerp(.34,.74,i/12));pt.push(new T.Vector3(p[0]+s*.005,p[1],p[2]))}A(new T.TubeGeometry(new T.CatmullRomCurve3(pt),30,.007,6),m.r);const q=pt[12],b=hd(.5,.74),c=[];for(let i=0;i<=16;i++){const t=i/16;c.push(new T.Vector3(lerp(q.x,s*.13,t)+s*.05*Math.sin(t*3.14),lerp(q.y,1.13,t)-.10*Math.sin(t*3.14),lerp(q.z,-.16,t)))}A(new T.TubeGeometry(new T.CatmullRomCurve3(c),40,.006,6),m.r);A(new T.TorusGeometry(.018,.005,8,18),M.brass,[q.x,q.y,q.z],[0,1.57,0])}
+  const rose=(p,r,mt,n=26)=>{for(let i=0;i<n;i++){const a=i*2.4,k=Math.sqrt(i/n),g=new T.CircleGeometry(r*.42,7);g.scale(1,1.25,1);A(g,i<5?m.y:mt,[p[0]+Math.cos(a)*k*r*.8,p[1]+Math.sin(a)*k*r*.8,p[2]-(1-k)*r*.55],[Math.sin(a)*k*.9,3.14-Math.cos(a)*k*.9,a])}};
+  rose([0,1.63,-.735],.052,m.r);rose([0,1.02,-.60],.085,m.r,40);
+  for(let i=0;i<20;i++)strip([(i-9.5)*.007,.99,-.605],[(i-9.5)*.02,-1,-.12],.17,.011,i%3?m.r:m.y,.1);
+  const wrap=(a0,z0,z1,k,mt,nu=40)=>A(para((u,t)=>{const a=lerp(-a0,a0,u),zz=lerp(z0,z1,t),c=.925,rw=.186*k,rh=.214*k,dr=Math.max(0,Math.abs(a)-1.45);return[Math.sin(Math.sign(a)*Math.min(Math.abs(a),1.5))*rw+Math.sign(a)*dr*.02+.004*Math.sin(zz*60+a*3),c+Math.cos(Math.min(Math.abs(a),1.5))*rh-dr*.20,zz]},nu,10,false),mt);
+  wrap(2.55,-.20,.26,1.05,m.s,60);wrap(2.0,-.13,.19,1.10,m.g);wrap(1.35,-.10,.16,1.15,m.r);
+  for(const s of[-1,1]){for(let i=0;i<34;i++){const zz=-.195+i*.0137;strip([s*(.186*1.05+.024),.925-.205,zz],[s*.10,-1,0],.075+sr()*.012,.012,i%5?m.y:m.r,.1,1.57)}A(new T.TorusGeometry(.036,.006,8,20),M.brass,[s*.245,.62,.02],[0,1.57,0]);A(new T.CylinderGeometry(.005,.005,.24,6),m.r,[s*.236,.77,.02],[0,0,s*.05])}
+  A(loft([[1.150,-.135,.02,.02],[1.215,-.125,.055,.030],[1.168,-.05,.092,.030],[1.155,.05,.100,.030],[1.195,.145,.095,.030],[1.240,.175,.06,.024],[1.245,.185,.004,.004]],24,30).g(),m.r);A(new T.TorusGeometry(.055,.008,8,20,3.14),M.gold,[0,1.215,-.13],[-.2,0,0]);A(new T.TorusGeometry(.088,.008,8,24,3.14),M.gold,[0,1.200,.178],[.3,0,0]);
+  /* 竹架底座 */
+  for(const s of[-1,1])A(new T.CylinderGeometry(.013,.013,1.35,10),M.bamboo,[s*X,-.018,.02],[1.5708,0,0]);for(const k of[-.62,-.41,.10,.43,.64])A(new T.CylinderGeometry(.012,.012,.46,10),M.bamboo,[0,-.034,k],[0,0,1.5708]);A(new T.CylinderGeometry(.007,.007,.30,8),M.bamboo,[-X,.12,-.545]);
+  solid(x,z,.62,1.3)}
 const V3=(x,y,z)=>new T.Vector3(x,y,z);
 /* ───────── 紙人：糊紙、描金、分層剪裁 ───────── */
 const FT={};const FW=touch?1024:2048,FH=FW/2;
@@ -440,7 +504,7 @@ const mA=sm({...uD,time:U.t},`varying vec2 v;${LZ}vec3 vp(vec2 u){float z=lz(u);
 const mC=sm({...uD,t:{value:null},b:{value:null},f:{value:null},ao:{value:null},apx:{value:new T.Vector2()},time:U.t,fear:{value:0},exp:{value:1},white:{value:0},asp:{value:1},dof:{value:0},foc:{value:1}},`varying vec2 v;uniform sampler2D t,b,f,ao;uniform vec2 apx;uniform float time,fear,exp,white,asp,dof,foc;${LZ}
  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
  vec3 film(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
- void main(){vec2 c=v-.5;float r=dot(c,c);vec2 u=v+c*r*.05*(1.+fear);float ca=(.0008+fear*.006)*(.2+r*4.);
+ void main(){vec2 c=v-.5;float r=dot(c,c);vec2 u=v+c*(r-.5)*.05*(1.+fear);float ca=(.0003+fear*.0032)*(.2+min(r,.4)*3.4);
  vec3 s=vec3(texture2D(t,u+c*ca*4.).r,texture2D(t,u).g,texture2D(t,u-c*ca*4.).b);
  float a=0.;for(int i=0;i<4;i++)a+=texture2D(ao,u+apx*(vec2(mod(float(i),2.),floor(float(i)/2.))*2.-1.)).r;a*=.25;s*=mix(a,1.,.18);
  float z=lz(u),co=max(smoothstep(.0,1.,abs(z-foc)/foc*1.5)*dof,smoothstep(.75,.35,z)*.0);s=mix(s,texture2D(f,u).rgb,co);
@@ -460,6 +524,8 @@ function draw(){R.setRenderTarget(RT0);R.render(scene,cam);const u=mB.uniforms,p
   pass(mA,RTo);if(mC.uniforms.dof.value>0){u.t.value=RT0.texture;u.d.value.set(1,0);pass(mB,RTc);u.t.value=RTc.texture;u.d.value.set(0,1);pass(mB,RTd)}mC.uniforms.f.value=RTd.texture;mC.uniforms.ao.value=RTo.texture;
   mC.uniforms.t.value=RT0.texture;mC.uniforms.b.value=RTb.texture;pass(mC,null)}
 
+/* 紙的圖（site/ui） */
+const uiTex=n=>{const t=new T.Texture();t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const i=new Image();i.onload=()=>{t.image=i;t.needsUpdate=true};i.src={cal:'../../ui/cal.webp',ord:'../../ui/ord.webp'}[n];return t};
 /* ───────── 共用底層：狀態、操作、介面 ───────── */
 const G=window.G={mode:'load',yaw:0,pitch:0,pos:new T.Vector3(0,1.6,0),gen:0,fear:0,shake:0,hold:false,acts:[],fl:0};
 const L={},K={title(){},start(){},tick(){},reset(){},look:{y:[-9,9],p:[-1.2,1.2]},walk:document.body.classList.contains('walk'),total:3,hint:''};
@@ -609,7 +675,12 @@ function body(p,id,o={}){const B=BOD[id],h=B.h,g=new T.Group();p.add(g);if(!B.a)
       else if(B.t[m.m])M=W(new T.MeshStandardMaterial({...D,...skinTex(B.t[m.m]),color:c??0xffffff,roughness:m.m=='skin'?.5:.85,normalScale:new T.Vector2(m.m=='skin'?.55:.8,m.m=='skin'?.55:.8),side:m.m=='skin'?0:2,...e}));
       else M=W(new T.MeshStandardMaterial({...D,map:TXC(),normalMap:o.nm||null,color:c??0xb9b2a2,roughness:.9,side:2,normalScale:new T.Vector2(.5,.5),...e}))}
     const s=new T.SkinnedMesh(G,M);s.castShadow=o.shadow!==false&&m.m!='cap';s.receiveShadow=true;s.frustumCulled=false;g.add(s);s.bind(sk,new T.Matrix4());s.bindMode='attached';if(m.mo)s.morphTargetInfluences=[0];g.M[m.m]=M;g.P[m.m]=s}
+  if(o.shadow!==false&&!['grip','drop','idol'].includes(id))foot(g,W,o);
   g.mo=v=>{for(const k in g.P)if(g.P[k].morphTargetInfluences)g.P[k].morphTargetInfluences[0]=v};return g}
+/* 腳下的影子：貼著地板，人離地就變淡，倒掛就沒有 */
+function footTex(){if(BTX.ft)return BTX.ft;const S=256,[c,g]=mk(S),b=(x,y,rx,ry,a,p=2)=>{g.save();g.translate(x,y);g.scale(rx,ry);const q=g.createRadialGradient(0,0,0,0,0,1);for(let i=0;i<=8;i++)q.addColorStop(i/8,`rgba(0,0,0,${a*Math.pow(1-i/8,p)})`);g.fillStyle=q;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()};g.clearRect(0,0,S,S);b(128,128,126,112,.80,1.25);b(128,130,92,80,.92,.95);for(const s of[-1,1])b(128+s*21,136,22,40,.8,1.1);return BTX.ft=canvasTex(c)}
+function foot(g,W,o){const m=new T.Mesh(new T.PlaneGeometry(1.25,1.25).rotateX(-Math.PI/2),W(new T.MeshStandardMaterial({map:footTex(),color:0,roughness:1,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4})));m.frustumCulled=false;m.castShadow=m.receiveShadow=false;m.renderOrder=-1;g.add(m);g.foot=m;const e=[0,0,0];
+  m.onBeforeRender=()=>{const a=g.matrixWorld.elements,h=a[13]-(g.floor||0),up=a[5]>0,s=Math.hypot(a[0],a[1],a[2])||1;m.material.opacity=up?clamp(1-(h-.12)/.45):0;const q=m.matrixWorld.elements;q[0]=a[0];q[1]=0;q[2]=a[2];q[4]=0;q[5]=s;q[6]=0;q[8]=a[8];q[9]=0;q[10]=a[10];q[12]=a[12];q[13]=(h<.13?a[13]:(g.floor||0))+.009;q[14]=a[14]}}
 /* 泡過水、洗到發黃的布 */
 function TXC(){if(BTX.cl)return BTX.cl;const S=512,[c,g]=mk(S),im=g.createImageData(S,S),d=im.data;for(let y=0,i=0;y<S;y++)for(let x=0;x<S;x++,i++){const a=n1[i],b=n2[i],e=((x>>1)+(y>>1))%2,s=clamp((b-.55)*3)*.35,k=(.74+(b-.5)*.36+e*.05+n3[i]*.10)*(1-s*.45),w=clamp((a-.5)*3);d[i*4]=250*k*lerp(1,.86,w);d[i*4+1]=243*k*lerp(1,.80,w);d[i*4+2]=226*k*lerp(1,.68,w);d[i*4+3]=255}g.putImageData(im,0,0);return BTX.cl=canvasTex(c)}
 /* 舉手之前，把袖子跟衣身黏在一起的布剪開，不然會拉出一片翅膀 */
@@ -633,17 +704,18 @@ const hairStrip=(w,l,k=0,sw=.04,n=12)=>{const c=Math.random()*8|0,g=para((u,t)=>
 /* ───────── 有人 ───────── */
 K.defName='阿明';K.flags=['vis'];flags.push('vis');if(opt.vis===undefined)opt.vis=true;K.hint='她在等一個人，把點名簿唸完。';K.contLabel=w=>w>5?'回到最裡面那一間':`回到第 ${'一二三四五'[w-1]} 次敲門`;K.fovP=90;
 SD.hard[1]='其他的水聲很少，她下來得很慢';SD.hard[2]='會有別的聲音混進來';SD.hard[3]='前面聽過的聲音，也會拿來騙你';
-const Q={rip:[],shoes:[],doors:[]};const X=i=>(i-2.5)*1.36,ZF=-2.35,EYE=V3(0,1.5,.35);
+const Q={rip:[],shoes:[],doors:[]};const PW=1.10,X=i=>(i-2.5)*PW,ZF=-2.35,EYE=V3(0,1.5,.35);
 const LIM=()=>{K.look=innerWidth<innerHeight?{y:[-1.25,1.25],p:[-.7,1]}:{y:[-1.1,1.1],p:[-.7,1]}};
 function room(){
   box(8.6,.1,5.4,M.terra,0,-.05,-1.4);box(8.6,.1,5.4,M.conc,0,3.15,-1.4);
   box(8.6,2.05,.12,M.wtile,0,1.02,-3.95,0,0,0,1.6);box(8.6,1.1,.12,M.plaster,0,2.6,-3.95);
   for(const s of[-1,1]){box(5.4,1.9,.12,M.wtile,s*4.2,.95,-1.4,Math.PI/2,0,0,1.6);box(5.4,1.3,.12,M.plaster,s*4.2,2.5,-1.4,Math.PI/2);box(.05,.05,5.4,M.teal,s*4.13,1.92,-1.4)}
   /* 隔間 */
-  for(let i=0;i<=6;i++){const x=(i-3)*1.36;box(.045,1.9,1.5,M.doorb,x,1.17,-3.1,0,0,0,2);box(.2,2.0,.06,M.doorb,x,1.12,ZF,0,0,0,2);cyl(.018,.018,.2,M.steel,x,.1,ZF,10)}box(8.3,.07,.08,M.steel,0,2.14,ZF);
-  for(let i=0;i<6;i++){const x=X(i);PUT(x,0,-3.42,0,()=>Z3.toilet());PUT(x+.655,.78,-3.25,-1.5708,()=>Z3.roll());cyl(.03,.03,.9,M.steel,x-.3,2.35,-3.86,10)}
+  for(let i=0;i<=6;i++){const x=(i-3)*PW;box(.045,2.20,1.5,M.doorb,x,1.30,-3.1,0,0,0,2);box(.17,2.28,.06,M.doorb,x,1.27,ZF,0,0,0,2);cyl(.018,.018,.2,M.steel,x,.1,ZF,10);cyl(.034,.040,.022,M.steel,x,.011,ZF,18)}box(6*PW+.2,.075,.085,M.steel,0,2.445,ZF);box(6*PW+.2,.012,.10,M.steel,0,2.488,ZF);
+  /* 兩側補牆，隔間才不會太寬 */for(const s of[-1,1]){const a=3*PW+.085,b=4.24,c=(a+b)/2;box(b-a,1.9,1.62,M.wtile,s*c,.95,-3.13,0,0,0,1.6);box(b-a,1.3,1.62,M.plaster,s*c,2.5,-3.13);box(b-a,.05,.03,M.teal,s*c,1.92,-2.31);box(b-a+.01,.12,.03,M.dark,s*c,.06,-2.312)}
+  for(let i=0;i<6;i++){const x=X(i);PUT(x,0,-3.42,0,()=>Z3.toilet());PUT(x+PW/2-.025,.78,-3.25,-1.5708,()=>Z3.roll());cyl(.03,.03,.9,M.steel,x-.3,2.35,-3.86,10)}
   /* 高窗 */
-  for(const x of[-2.7,0,2.7])PUT(x,2.68,-3.885,0,()=>Z3.win(1.5,.60,{split:3,glow:[.12,.20,.27]}));
+  for(const x of[-2.2,0,2.2])PUT(x,2.80,-3.885,0,()=>Z3.win(1.5,.46,{split:3,glow:[.12,.20,.27]}));
   /* 背後的牆與進來的門 */box(8.6,1.9,.12,M.wtile,0,.95,1.34,0,0,0,1.6);box(8.6,1.3,.12,M.plaster,0,2.5,1.34);box(8.4,.05,.05,M.teal,0,1.92,1.27);for(const s of[-1,1])box(.09,2.16,.10,M.dark,2.6+s*.50,1.08,1.26);box(1.09,.09,.10,M.dark,2.6,2.18,1.26);box(.92,2.10,.05,M.doorb,2.6,1.06,1.255,0,0,0,1.1);for(const y of[.55,1.50])box(.66,y<1?.72:.86,.012,M.doorb,2.6,y,1.226,0,0,0,1.1);box(.92,.2,.006,M.steel,2.6,.13,1.227);cyl(.026,.026,.05,M.steel,2.24,1.02,1.20,18,Math.PI/2);PUT(1.85,1.3,1.275,Math.PI,()=>Z3.swit());PUT(-3.2,0,1.05,2.4,()=>Z3.bucket(M.mint));
   /* 洗手台與水管 */
   box(.09,.09,2.2,M.wtile,-4.075,.82,-.95,0,0,0,1.6);box(.05,.09,2.2,M.wtile,-3.625,.82,-.95,0,0,0,1.6);for(const[z,l]of[[-1.95,.20],[-1.30,.29],[-.60,.29],[.05,.20]])box(.40,.09,l,M.wtile,-3.84,.82,z,0,0,0,1.6);box(.06,.3,2.2,M.wtile,-3.62,.68,-.95);for(let i=0;i<3;i++){const z=-1.65+i*.7;PUT(-3.84,.742,z,1.5708,()=>Z3.basin());PUT(-4.06,.862,z,1.5708,()=>Z3.faucet());Z3.tb([[-3.84,.78,z],[-3.84,.42,z],[-3.86,.36,z],[-3.92,.36,z],[-3.94,.43,z],[-4.0,.46,z],[-4.12,.46,z]],.019,M.steel,26,10);Z3.tor(.026,.006,M.steel,-3.84,.52,z,1.5708);i<2&&Z3.sm(.075,.024,.05,M.mint,-3.72,.875,z+.33,.011,.4)}
@@ -660,17 +732,21 @@ function room(){
   flush();
   Q.tubes=[-2,2].map(x=>{const m=mesh(scene,new T.CylinderGeometry(.018,.018,1.22,10),new T.MeshBasicMaterial({color:0xffffff}),x,2.98,-1.1,0,0,Math.PI/2);m.castShadow=false;return m});
   /* 門 */
-  Q.doors=[0,1,2,3,4,5].map(i=>{const g=new T.Group();g.position.set(X(i)-.57,0,ZF+.0);scene.add(g);INTO(g,()=>{box(1.13,1.78,.035,M.doorb,.57,1.2,0,0,0,0,1.1);for(const x of[.03,1.11])box(.05,1.76,.010,M.doorb,x,1.2,.0205,0,0,0,1.1);for(const y of[.34,2.06])box(1.03,.05,.010,M.doorb,.57,y,.0205,0,0,0,1.1);box(1.0,.15,.004,M.steel,.57,.45,.0195);for(let k=0;k<6;k++)cyl(.006,.006,.004,M.steel,.12+k*.18,.51,.022,8,Math.PI/2);for(const y of[.55,1.85]){cyl(.011,.011,.12,M.steel,.0,y,.02,12);box(.06,.09,.004,M.steel,.035,y,.0265)}Z3.sm(.17,.048,.028,M.steel,.98,1.15,.031,.008);Z3.tb([[.93,1.15,.045],[.93,1.15,.07],[.99,1.15,.074],[1.03,1.15,.07]],.007,M.steel,12,8)});g.occ=mesh(g,boxGeo(.08,.03,.012),M.crim,.98,1.2,.03);mesh(g,new T.TorusGeometry(.03,.007,8,20),M.steel,.98,1.06,.03);
-    const t=mesh(g,new T.PlaneGeometry(.17,.17),std2(0xffffff,{map:TX(128,128,(c,w,h)=>{c.fillStyle='#c9ccc0';c.fillRect(0,0,w,h);old(c,w,h,40);c.fillStyle='#1c2522';c.font=`900 88px ${TF}`;c.textAlign='center';c.fillText('一二三四五六'[i],w/2,94)}),polygonOffset:true,polygonOffsetFactor:-2}),.57,1.72,.021);t.castShadow=false;return g});
+  Q.doors=[0,1,2,3,4,5].map(i=>{const g=new T.Group();g.position.set(X(i)-.46,0,ZF+.0);scene.add(g);INTO(g,()=>{const w=.92,c=.46;box(w,2.05,.035,M.doorb,c,1.345,0,0,0,0,1.1);for(const x of[.028,w-.028])box(.05,2.03,.010,M.doorb,x,1.345,.0205,0,0,0,1.1);for(const y of[.35,1.0,2.34])box(w-.11,.05,.010,M.doorb,c,y,.0205,0,0,0,1.1);
+      box(w-.12,.22,.004,M.steel,c,.49,.0195);for(let k=0;k<6;k++)for(const y of[.40,.58])cyl(.006,.006,.004,M.steel,.10+k*.144,y,.022,8,Math.PI/2);
+      /* 門板下面的百葉 */for(let k=0;k<7;k++)box(w-.30,.030,.012,M.doorb,c,.68+k*.040,.022,0,.5,0,1.1);
+      for(const y of[.60,1.35,2.10]){cyl(.011,.011,.12,M.steel,.0,y,.02,12);box(.06,.09,.004,M.steel,.035,y,.0265);for(const q of[-.03,.03])cyl(.005,.005,.003,M.dark,.045,y+q,.029,8,Math.PI/2)}Z3.sm(.17,.048,.028,M.steel,w-.13,1.18,.031,.008);Z3.tb([[w-.18,1.18,.045],[w-.18,1.18,.07],[w-.12,1.18,.074],[w-.08,1.18,.07]],.007,M.steel,12,8);
+      /* 上面的橡膠門擋與掛勾 */cyl(.016,.016,.02,M.black,w-.10,2.24,.026,12,Math.PI/2)});g.occ=mesh(g,boxGeo(.08,.03,.012),M.crim,.79,1.23,.03);mesh(g,new T.TorusGeometry(.03,.007,8,20),M.steel,.79,1.09,.03);
+    const t=mesh(g,new T.PlaneGeometry(.17,.17),std2(0xffffff,{map:TX(128,128,(c,w,h)=>{c.fillStyle='#c9ccc0';c.fillRect(0,0,w,h);old(c,w,h,40);c.fillStyle='#1c2522';c.font=`900 88px ${TF}`;c.textAlign='center';c.fillText('一二三四五六'[i],w/2,94)}),polygonOffset:true,polygonOffsetFactor:-2}),.46,1.90,.021);t.castShadow=false;return g});
   /* 刻字、塗鴉、封條 */
   const scr=(g,x,y,w,h,f)=>{const m=mesh(g,new T.PlaneGeometry(w,h),std2(0xffffff,{map:TX(Math.round(w*600),Math.round(h*600),f),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}),x,y,.02);m.castShadow=false;return m};
   const ink=(t,c,s=64)=>(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle=c;g.textAlign='center';g.font=`600 ${s}px ${TF}`;t.split('\n').forEach((l,i)=>{g.save();g.translate(w/2,s*1.15*(i+1));g.rotate(rnd(.06,-.06));g.fillText(l,0,0);g.restore()})};
-  scr(Q.doors[1],.45,1.32,.5,.26,ink('不要抬頭','#20302ccc',70));scr(Q.doors[3],.5,.75,.6,.34,ink('最裡面那間\n有人','#5a1712cc',66));scr(Q.doors[4],.6,1.3,.44,.3,ink('正正正正\n正正','#1b2624b0',64));
-  for(let k=0;k<2;k++)pic(1.3,.075,TX(700,42,(c,w,h)=>{c.fillStyle='#b89326';c.fillRect(0,0,w,h);c.fillStyle='#17130b';c.font=`700 30px ${SFN}`;for(let i=0;i<4;i++)c.fillText('禁止進入',14+i*176,32);old(c,w,h,60)}),X(5),1.35-k*.5,ZF+.06+k*.004).rotation.z=k?.17:-.13;Q.tape=scene.children.slice(-2);
+  scr(Q.doors[1],.42,1.44,.5,.26,ink('不要抬頭','#20302ccc',70));scr(Q.doors[3],.42,1.12,.6,.34,ink('最裡面那間\n有人','#5a1712cc',66));scr(Q.doors[4],.42,1.40,.44,.3,ink('正正正正\n正正','#1b2624b0',64));
+  for(let k=0;k<2;k++)pic(1.12,.075,TX(700,42,(c,w,h)=>{c.fillStyle='#b89326';c.fillRect(0,0,w,h);c.fillStyle='#17130b';c.font=`700 30px ${SFN}`;for(let i=0;i<4;i++)c.fillText('禁止進入',14+i*176,32);old(c,w,h,60)}),X(5),1.55-k*.6,ZF+.06+k*.004).rotation.z=k?.17:-.13;Q.tape=scene.children.slice(-2);
   pic(1.35,1.35,TX(512,512,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle='#b0241a';c.lineWidth=20;c.beginPath();c.arc(256,250,190,0,7);c.stroke();c.fillStyle='#b0241a';c.font=`900 250px ${TF}`;c.textAlign='center';c.fillText('拆',256,338);for(let i=0;i<9;i++){const x=rnd(400,110),l=rnd(120,30);c.fillRect(x,rnd(420,330),5,l)}}),4.13,1.75,-1.0,-Math.PI/2,{transparent:true,depthWrite:false});
   Q.duty=pic(.62,.82,dutyTex(),-4.12,1.7,-2.1,Math.PI/2);
-  for(const[x,t]of[[-1.36,'節約用水'],[1.36,'輕聲細語']])pic(.95,.21,TX(500,110,(c,w,h)=>{c.fillStyle='#9c2a1e';c.fillRect(0,0,w,h);c.fillStyle='#e6d7ae';c.font=`900 84px ${TF}`;c.textAlign='center';c.fillText(t,w/2,85);old(c,w,h,90)}),x,2.42,-3.86+1.48);
-  pic(1.0,1.2,GK.hands(512,620,9,'#1a2422',1.5,[.15,.85]),X(5),1.1,ZF+.045,0,{transparent:true,depthWrite:false});Q.doors[5].updateMatrixWorld(true);Q.doors[5].attach(scene.children.at(-1));
+  for(const[x,t]of[[-1.36,'節約用水'],[1.36,'輕聲細語']])pic(.95,.21,TX(500,110,(c,w,h)=>{c.fillStyle='#9c2a1e';c.fillRect(0,0,w,h);c.fillStyle='#e6d7ae';c.font=`900 84px ${TF}`;c.textAlign='center';c.fillText(t,w/2,85);old(c,w,h,90)}),x,2.68,ZF+.05);
+  pic(.86,1.3,GK.hands(512,620,9,'#1a2422',1.5,[.15,.85]),X(5),1.22,ZF+.045,0,{transparent:true,depthWrite:false});Q.doors[5].updateMatrixWorld(true);Q.doors[5].attach(scene.children.at(-1));
   /* 濕腳印：朝著門外 */
   pic(.34,.34,TX(300,300,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle='#06100e';c.filter='blur(2px)';for(const s of[-1,1]){const x=150+s*48;c.beginPath();c.ellipse(x,92,21,26,0,0,7);c.fill();c.beginPath();c.ellipse(x+s*5,140,15,34,0,0,7);c.fill();c.beginPath();c.ellipse(x,184,27,24,0,0,7);c.fill();for(let i=0;i<5;i++){c.beginPath();c.ellipse(x-s*(22-i*11),218-Math.abs(i-.8)*4,i?5.5:8,i?7:10,0,0,7);c.fill()}}}),X(5)-.27,.012,ZF+.46,0,{transparent:true,depthWrite:false,roughness:.08,opacity:.9});Q.wetf=scene.children.at(-1);Q.wetf.rotation.x=-Math.PI/2;Q.wetf.visible=false}
 const std2=(c,o={})=>patch(new T.MeshStandardMaterial({color:c,roughness:.7,...o}));
