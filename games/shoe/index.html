@@ -538,7 +538,7 @@ function size(){const w=innerWidth,h=innerHeight;R.setPixelRatio(1);const W=Math
 function lens(){const k=Math.tan(cam.fov*Math.PI/360);uD.tn.value.set(k*cam.aspect,k);mC.uniforms.spx.value.set(1/RT0.width,1/RT0.height);mC.uniforms.apx.value.set(1/RTo.width,1/RTo.height)}
 addEventListener('resize',size);
 const pass=(m,o)=>{fs.material=m;R.setRenderTarget(o);R.render(fsS,fsC)};
-function draw(){R.setRenderTarget(RT0);R.render(scene,cam);const u=mB.uniforms,p=u.p.value.set(1/RTa.width,1/RTa.height);
+function draw(){const H=globalThis.ANIH;H&&H[0]();R.setRenderTarget(RT0);R.render(scene,cam);H&&H[1]();const u=mB.uniforms,p=u.p.value.set(1/RTa.width,1/RTa.height);
   u.t.value=RT0.texture;u.th.value=.55;u.d.value.set(1,0);pass(mB,RTa);u.th.value=0;u.t.value=RTa.texture;u.d.value.set(0,1);pass(mB,RTb);u.t.value=RTb.texture;u.d.value.set(2.4,0);pass(mB,RTa);u.t.value=RTa.texture;u.d.value.set(0,2.4);pass(mB,RTb);
   pass(mA,RTo);if(mC.uniforms.dof.value>0){u.t.value=RT0.texture;u.d.value.set(1,0);pass(mB,RTc);u.t.value=RTc.texture;u.d.value.set(0,1);pass(mB,RTd)}mC.uniforms.f.value=RTd.texture;mC.uniforms.ao.value=RTo.texture;
   mC.uniforms.t.value=RT0.texture;mC.uniforms.b.value=RTb.texture;pass(mC,null)}
@@ -708,7 +708,38 @@ function body(p,id,o={}){const B=BOD[id],h=B.h,g=new T.Group();p.add(g);if(!B.a)
       else M=W(new T.MeshStandardMaterial({...D,map:TXC(),normalMap:o.nm||null,color:c??0xb9b2a2,roughness:.9,side:2,normalScale:new T.Vector2(.5,.5),...e}))}
     const s=new T.SkinnedMesh(G,M);s.castShadow=o.shadow!==false&&m.m!='cap';s.receiveShadow=true;s.frustumCulled=false;g.add(s);s.bind(sk,new T.Matrix4());s.bindMode='attached';if(m.mo)s.morphTargetInfluences=[0];g.M[m.m]=M;g.P[m.m]=s}
   if(o.shadow!==false&&!['grip','drop','idol'].includes(id))foot(g,W,o);
+  ani(g,id,h);for(const k in g.M)mood(g.M[k],k);
   g.mo=v=>{for(const k in g.P)if(g.P[k].morphTargetInfluences)g.P[k].morphTargetInfluences[0]=v};return g}
+/* 光從頭頂下來：朝上的面亮，眼窩、下巴、臉的正面沉進暗處，邊緣有一圈冷光 */
+const MOOD={k:{value:1}};
+function mood(m,k){if(!m||!m.isMeshStandardMaterial||m.userData.mood)return;m.userData.mood=1;const o=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{o&&o.call(m,s,r);s.uniforms.uMood=MOOD.k;
+  s.fragmentShader='uniform float uMood;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`{vec3 nW=inverseTransformDirection(normalize(normal),viewMatrix);float up=smoothstep(-.45,.80,nW.y),nv=1.-abs(dot(normalize(normal),normalize(vViewPosition)));
+    float q=mix(1.,mix(${k=='skin'?'.16,1.12':k=='hair'||k=='cap'?'.45,1.1':'.34,1.14'},up),uMood);outgoingLight*=q;outgoingLight+=outgoingLight*pow(nv,3.)*vec3(.5,.7,1.)*.9*uMood;}
+    #include <opaque_fragment>`)};const ck='mood'+k+(m.userData.wear?1:0)+(o?o.toString():'');m.customProgramCacheKey=()=>ck}
+/* 會動的人：走多遠、腳就踏多遠；站著也會呼吸、重心會晃；鬼會忽然抽一下。加在原本姿勢上，畫完就還原 */
+const ANI=[],AN_TW={herw:.9,drop:.5,lady:.35,pop:.7,sub:.5,kid:.3,kidg:.2,ma:.2,rain:.25},AN_NW={grip:1,idol:1,legs:1,cfeet:1,drop:1,cry:1};
+const _aw=new T.Vector3(),bp=(x,c,w)=>{x-=c;x-=Math.round(x);return Math.exp(-x*x/w/w)},hsh=x=>{x=Math.sin(x*127.1)*43758.5453;return x-Math.floor(x)};
+function ani(g,id,h){const j=h.j,L1=Math.hypot(...[0,1,2].map(k=>j[10][k]-j[11][k])),L2=Math.max(.05,j[11][1]-.07);g.an={id,ph:Math.random(),w:0,br:1,sw:1,tw:AN_TW[id]||0,sk:id=='lady'||id=='bride'?.45:1,arm:id=='lord'?1:.35,L1,L2,sd:Math.random()*50,lt:-1,x:null,look:0,ly:0,lx:0,walk:AN_NW[id]?0:1};ANI.push(g)}
+function aniPre(){const t=U.t.value;{const d=KEY.t==null?0:clamp(t-KEY.t,0,.1);KEY.t=t}for(const g of ANI){const a=g.an;let v=1;for(let q=g;q;q=q.parent)if(!q.visible){v=0;break}a.on=v;if(!v){a.x=null;continue}
+    const dt=a.lt<0?0:clamp(t-a.lt,0,.1),B=g.B;a.lt=t;g.getWorldPosition(_aw);let d=a.x==null?0:Math.hypot(_aw.x-a.x,_aw.z-a.z);if(d>.6)d=0;a.x=_aw.x;a.z=_aw.z;const s=g.getWorldScale(_sv).y||1,S=(a.L1+a.L2)*s*1.52*(a.sk<1?.55:1);
+    if(dt>0){const sp=d/dt;a.w+=((a.walk?ss(.06,.35,sp):0)-a.w)*(1-Math.exp(-dt*9));const mn=a.w>.05?.18*dt:0;a.ph+=Math.max(d/S,mn*(a.w<.5?1:0))}
+    const p=a.ph,w=a.w,c=Math.cos(p*6.2832),r=a.r={},add=(n,x,y,z)=>{const e=r[n]||(r[n]=[0,0,0]);e[0]+=x;e[1]+=y||0;e[2]+=z||0};
+    const hip=q=>-(.07+.40*Math.cos((q+.06)*6.2832))*a.sk,kn=q=>(.07+.24*bp(q,.13,.08)+1.0*bp(q,.73,.11))*(a.sk<1?.6:1);
+    const hl=hip(p)*w,hr=hip(p+.5)*w,kl=kn(p)*w,kr=kn(p+.5)*w;add('ulL',hl);add('ulR',hr);add('llL',kl);add('llR',kr);
+    const fh=(A,K)=>a.L1*Math.cos(A)+a.L2*Math.cos(A+K);a.dy=w>.01?Math.max(fh(hl,kl),fh(hr,kr))-(a.L1+a.L2):0;a.dx=Math.sin(p*6.2832)*.022*w;
+    add('chest',.05*w,c*.13*w,Math.sin(p*6.2832)*.03*w);add('head',-.03*w+Math.sin(p*12.566)*.02*w,-c*.09*w,0);
+    add('uaL',c*.42*w*a.arm,0,0);add('uaR',-c*.42*w*a.arm,0,0);add('faL',-(.22+.16*c)*w*a.arm);add('faR',-(.22-.16*c)*w*a.arm);
+    const q=a.sd,b=a.br,br=Math.sin(t*1.55+q);add('chest',-.014*br*b,Math.sin(t*.37+q)*.02*a.sw,Math.sin(t*.53+q)*.013*a.sw);add('uaL',0,0,.014*br*b);add('uaR',0,0,-.014*br*b);add('neck',.010*br*b+Math.sin(t*.61+q*2)*.025*a.sw,Math.sin(t*.29+q*3)*.045*a.sw,Math.sin(t*.43+q)*.025*a.sw);add('faL',Math.sin(t*.7+q)*.03*a.sw);add('faR',Math.sin(t*.63+q*2)*.03*a.sw);
+    if(a.tw){const k=Math.floor(t*1.15+q),f=t*1.15+q-k;if(hsh(k)<.38){const e=Math.exp(-f*9)*ss(0,.03,f)*a.tw,z=hsh(k+7)*2-1;add('head',e*.25*(hsh(k+3)-.5),z*.35*e,z*.55*e);add('neck',0,0,z*.2*e);add(hsh(k+5)<.5?'uaL':'uaR',-.25*e,0,z*.2*e)}}
+    if(a.look||a.lw){a.lw=(a.lw||0)+(a.look-(a.lw||0))*(1-Math.exp(-dt*5));B.head.getWorldPosition(_aw);g.getWorldQuaternion(_sq).invert();const o=_sv.copy(cam.position).sub(_aw).applyQuaternion(_sq),y=clamp(Math.atan2(o.x,o.z),-1.15,1.15),x=clamp(-Math.atan2(o.y,Math.hypot(o.x,o.z)),-.6,.6),k=1-Math.exp(-dt*(a.ls||3.5));a.ly+=(y-a.ly)*k;a.lx+=(x-a.lx)*k;add('neck',a.lx*.35*a.lw,a.ly*.4*a.lw);add('head',a.lx*.6*a.lw,a.ly*.6*a.lw)}
+    a.sv=[];for(const n in r){const o=B[n].rotation;a.sv.push(n,o.x,o.y,o.z);o.x+=r[n][0];o.y+=r[n][1];o.z+=r[n][2]}a.py=B.root.position.y;a.pxx=B.root.position.x;B.root.position.y+=a.dy;B.root.position.x+=a.dx}}
+function aniPost(){for(const g of ANI){const a=g.an;if(!a.on||!a.sv)continue;for(let i=0;i<a.sv.length;i+=4)g.B[a.sv[i]].rotation.set(a.sv[i+1],a.sv[i+2],a.sv[i+3]);g.B.root.position.y=a.py;g.B.root.position.x=a.pxx;a.sv=null}}
+/* 誰離你最近，就有一盞從他頭頂斜後方打下來的光（跟預告片一樣），臉會沉在陰影裡 */
+const KEY={l:null,who:null,k:0};
+function keyLight(c=0xffcf9c,i=5,sh=!touch){const l=KEY.l=new T.SpotLight(c,0,6.5,.62,.9,1.5);KEY.i=i;l.castShadow=sh;if(sh){l.shadow.mapSize.set(512,512);l.shadow.bias=-.001;l.shadow.normalBias=.02;l.shadow.camera.near=.2}scene.add(l,l.target)}
+const _kw=new T.Vector3();function keyTick(dt){const l=KEY.l;if(!l)return;let b=null,m=9;for(const g of ANI){if(!g.an.on||AN_NW[g.an.id]&&g.an.id!='cry')continue;g.getWorldPosition(_kw);const d=_kw.distanceTo(cam.position)*(g==KEY.who?.8:1);if(d<m){m=d;b=g}}
+  if(b!=KEY.who&&KEY.k>.05&&KEY.who)KEY.k=Math.max(0,KEY.k-dt*6);else{KEY.who=b;KEY.k+=((b?1:0)-KEY.k)*(1-Math.exp(-dt*5))}const w=KEY.who;if(w){w.getWorldPosition(_kw);const h=(BOD[w.an.id].h.top||BOD[w.an.id].h.eye[1]+.13)*(w.getWorldScale(_sv).y||1),dx=cam.position.x-_kw.x,dz=cam.position.z-_kw.z,q=Math.hypot(dx,dz)||1;l.position.set(_kw.x-dx/q*.10,Math.min(2.62,_kw.y+h+1.0),_kw.z-dz/q*.10);l.target.position.set(_kw.x,_kw.y,_kw.z)}l.intensity=KEY.i*KEY.k*((U.t.value*11|0)%23==0?.55:1)}
+const _sv=new T.Vector3(),_sq=new T.Quaternion();globalThis.ANIH=[()=>{const d=KEY.t==null?0:clamp(U.t.value-KEY.t,0,.1);aniPre();keyTick(d)},aniPost];
 /* 腳下的影子：貼著地板，人離地就變淡，倒掛就沒有 */
 function footTex(){if(BTX.ft)return BTX.ft;const S=256,[c,g]=mk(S),b=(x,y,rx,ry,a,p=2)=>{g.save();g.translate(x,y);g.scale(rx,ry);const q=g.createRadialGradient(0,0,0,0,0,1);for(let i=0;i<=8;i++)q.addColorStop(i/8,`rgba(0,0,0,${a*Math.pow(1-i/8,p)})`);g.fillStyle=q;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore()};g.clearRect(0,0,S,S);b(128,128,126,112,.80,1.25);b(128,130,92,80,.92,.95);for(const s of[-1,1])b(128+s*21,136,22,40,.8,1.1);return BTX.ft=canvasTex(c)}
 function foot(g,W,o){const m=new T.Mesh(new T.PlaneGeometry(1.25,1.25).rotateX(-Math.PI/2),W(new T.MeshStandardMaterial({map:footTex(),color:0,roughness:1,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4})));m.frustumCulled=false;m.castShadow=m.receiveShadow=false;m.renderOrder=-1;g.add(m);g.foot=m;const e=[0,0,0];
@@ -724,7 +755,7 @@ const _bw=new T.Vector3();function turnTo(g,off=0,k=1){g.getWorldPosition(_bw);l
 
 /* 會自己轉向鏡頭的人；g.turn=0 就不轉 */
 function someone(p,id,o={}){const g=body(p,id,o);g.off=0;g.turn=1;BODS.push(g);return g}
-function reliefTick(){for(const g of BODS){let v=1;for(let q=g;q;q=q.parent)if(!q.visible){v=0;break}if(v&&g.turn)turnTo(g,g.off);if(v&&g.walk){const t=performance.now()/190,s=Math.sin(t);g.B.ulL.rotation.x=s*.38;g.B.ulR.rotation.x=-s*.38;g.B.llL.rotation.x=Math.max(0,-s)*.7;g.B.llR.rotation.x=Math.max(0,s)*.7;g.B.uaL.rotation.x=-s*.3;g.B.uaR.rotation.x=s*.3}}}
+function reliefTick(){for(const g of BODS){let v=1;for(let q=g;q;q=q.parent)if(!q.visible){v=0;break}if(v&&g.turn)turnTo(g,g.off);}}
 /* 身體某一塊在 (x,y) 位置的正面有多凸 */
 const frontZ=(g,k,x,y)=>{const p=g.P[k].geometry.attributes.position;let z=-9,r=.03;for(let i=0;i<p.count;i++)if(Math.abs(p.getX(i)-x)<r&&Math.abs(p.getY(i)-y)<r&&p.getZ(i)>z)z=p.getZ(i);return z};
 /* 扣住門邊的手：真的手 */
@@ -753,16 +784,26 @@ function room(){
   for(const[x,z,r]of[[-2.6,-3.4,1],[2.6,-2,1],[1.2,-5.07,0]])for(const s of[-1,1]){r?box(.2,2.12,.07,M.dark,x,1.06,z+s*.5):box(.07,2.12,.2,M.dark,x+s*.47,1.06,z);if(s>0)r?box(.2,.07,1.07,M.dark,x,2.13,z):box(1.0,.07,.2,M.dark,x,2.13,z)}
   for(const s of[-1,1]){box(1.98,.9,.03,M.teal,s*1.55,.45,-.08);box(.03,.9,s>0?2.4:1.8,M.teal,s*2.52,.45,s>0?-3.78:-2)}
   /* 神桌 */
-  box(2.3,.07,.62,M.red,-.95,1.05,-4.68);{const ap=TX(1320,570,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8c1612');g.addColorStop(1,'#5c0c0a');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<60;i++){c.fillStyle=i%2?'#0003':'#ff60400e';c.fillRect(rnd(w),0,rnd(26,6),h)}
+  /* 桌身：厚實的老木頭，有框、有抽屜、有雕花牙板、四支粗腳 */
+  {const X=-.95,ry=M.red,dk=M.dark;box(2.46,.085,.70,ry,X,1.045,-4.655);box(2.40,.030,.66,dk,X,.988,-4.655);box(2.34,.022,.63,ry,X,.962,-4.655);for(const s of[-1,1]){add(para((u,t)=>[s*(1.17+.085*Math.sin(t*1.57)),1.085+.075*(1-Math.cos(t*1.57)),(u-.5)*.70],2,10,true),ry,X,0,-4.655);box(.05,.055,.70,ry,X+s*1.238,1.125,-4.655)}
+  box(2.26,.80,.50,dk,X,.54,-4.70);for(const s of[-1,1])for(const z of[-4.385,-4.93]){box(.105,.95,.105,ry,X+s*1.10,.475,z);box(.135,.07,.135,dk,X+s*1.10,.035,z)}
+  for(const s of[-1,1]){const x=X+s*.955;box(.19,.70,.03,ry,x,.56,-4.425);for(const[y,h]of[[.76,.20],[.40,.34]]){box(.15,h,.018,dk,x,y,-4.405);box(.105,h-.05,.014,ry,x,y,-4.393)}ball(.014,M.brass,x,.76,-4.378,1,12)}
+  box(2.10,.065,.05,ry,X,.145,-4.41);add(para((u,t)=>[(u-.5)*2.08,.945-t*(.055+.030*Math.abs(Math.sin(u*25.1))),-.0],120,4,false),M.crim,X,0,-4.374);
+  /* 神龕：柱子、匾、兩層屋簷、背屏 */
+  for(const s of[-1,1]){const x=X+s*.70;cyl(.036,.040,.92,ry,x,1.96,-4.74,20);for(const y of[1.515,1.55,2.37,2.405])cyl(.052,.052,.022,M.gold,x,y,-4.74,20);for(let i=0;i<14;i++){const a=i*.9,y=1.60+i*.054;ball(.017,M.gold,x+Math.cos(a)*.037,y,-4.74+Math.sin(a)*.037,.8,8)}box(.035,.90,.26,dk,x+s*.02,1.95,-4.90)}
+  box(1.44,.90,.03,M.crim,X,1.95,-4.965);for(const s of[-1,1])box(.05,.90,.05,M.gold,X+s*.62,1.95,-4.945);box(1.30,.05,.05,M.gold,X,2.36,-4.945);
+  box(1.56,.13,.10,dk,X,2.475,-4.74);box(1.40,.085,.02,M.gold,X,2.475,-4.685);box(1.34,.060,.022,M.crim,X,2.475,-4.683);
+  for(const[w,d,y]of[[1.90,.56,2.50]]){add(para((u,t)=>{const x=(u-.5)*w,e=Math.pow(Math.abs(u-.5)*2,4)*.085;return[x,y+.085*(1-t)+e-.02*Math.sin(t*3.1),-.16+t*d]},40,8),ry,X,0,-4.84);add(para((u,t)=>{const x=(u-.5)*w,e=Math.pow(Math.abs(u-.5)*2,4)*.085;return[x,y-.012+e+t*.035,d-.158+.004]},40,2),M.gold,X,0,-4.84)}}
+  {const ap=TX(1320,570,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8c1612');g.addColorStop(1,'#5c0c0a');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<60;i++){c.fillStyle=i%2?'#0003':'#ff60400e';c.fillRect(rnd(w),0,rnd(26,6),h)}
       const G1='#d9a441',G2='#8a5a1c';c.lineCap='round';const sw=(x,y,r,s,k=1)=>{for(const[o,q]of[[G2,9],[G1,5]]){c.strokeStyle=o;c.lineWidth=q*k;c.beginPath();for(let i=0;i<=46;i++){const t=i/46,a=t*8.2*s,R=r*(1-t*.86);c[i?'lineTo':'moveTo'](x+Math.cos(a)*R*1.15,y+Math.sin(a)*R)}c.stroke()}};
       for(let i=0;i<9;i++){const x=90+i*142;sw(x,h-78,44,i%2?1:-1);sw(x+62,h-52,28,i%2?-1:1,.7)}
       for(const s of[-1,1])for(let k=0;k<5;k++)sw(w/2+s*(250+k*76),210+Math.sin(k*1.5)*66,40-k*3,s,.9);
       for(let k=0;k<3;k++)for(let i=0;i<9-k*2;i++){const a=(i-(8-k*2)/2)*.31,L=128-k*28;c.save();c.translate(w/2,300);c.rotate(a);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-36,-L*.5,-16,-L*.86,0,-L);c.bezierCurveTo(16,-L*.86,36,-L*.5,0,0);c.fillStyle=['#a8344a','#c65a66','#e39a94'][k];c.fill();c.strokeStyle=G1;c.lineWidth=3;c.stroke();c.restore()}c.fillStyle=G1;c.fillRect(w/2-96,300,192,9);sw(w/2-118,326,26,-1,.8);sw(w/2+118,326,26,1,.8);
       c.fillStyle=G1;c.fillRect(0,14,w,6);c.fillRect(0,96,w,4);c.font="900 58px 'Noto Serif TC',serif";c.textAlign='center';[...'嬰靈安座　心誠則靈'].forEach((t,i)=>c.fillText(t,w/2-440+i*110,78));for(let i=0;i<9000;i++){c.fillStyle=i%2?'#0000001c':'#ffd08010';c.fillRect(rnd(w),rnd(h),2,2)}});
-    const cm=std2(0xffffff,{map:ap,normalMap:M.cloth.normalMap,normalScale:new T.Vector2(.35,.35),roughness:.5});const q=mesh(scene,para((u,t)=>[(u-.5)*2.24,1.02-t*.93,.016*Math.sin(u*62)*(.25+t)+.012*Math.sin(u*23+1)*t],150,20,false),cm,-.95,0,-4.375);q.castShadow=false;for(let i=0;i<56;i++)cyl(.004,.006,.07,M.gold,-2.05+i*.04,.07,-4.372,5)}
+    const cm=std2(0xffffff,{map:ap,normalMap:M.cloth.normalMap,normalScale:new T.Vector2(.35,.35),roughness:.5});const q=mesh(scene,para((u,t)=>[(u-.5)*(1.66+.05*t),1.0-t*.90,.034*Math.sin(u*44+.5*Math.sin(t*3+u*9))*(.22+.78*t)+.020*Math.sin(u*17+1+t*1.4)*t+.035*t],170,26,false),cm,-.95,0,-4.355);q.castShadow=false;for(let i=0;i<74;i++){const u=i/73;cyl(.0035,.0055,.075,M.gold,-.95+(u-.5)*1.70,.070,-4.355+.034*Math.sin(u*44+.5*Math.sin(3+u*9))+.020*Math.sin(u*17+2.4)+.035,5)}}
   /* 蓮花燈 */
   for(const s of[-1,1]){const x=-.95+s*.86;cyl(.05,.07,.05,M.gold,x,1.11,-4.62,18);for(let k=0;k<3;k++)for(let i=0;i<8;i++){const a=i*.7854+k*.39,o=[.95,.6,.28][k];add(para((u,t)=>{const w=.034*Math.sin(Math.pow(t,.7)*3.1)*(u-.5)*2;return[w,t*.12*Math.cos(o*t),t*.12*Math.sin(o*t)+.012-w*w*4]},8,10,false),M.lotus,x,1.13,-4.62,0,a,0)}ball(.022,M.ember,x,1.19,-4.62,1,12)}
-for(const s of[-1,1])box(.08,1.05,.55,M.dark,-.95+s*1.07,.52,-4.68);solid(-.95,-4.7,2.3,.6);
+solid(-.95,-4.7,2.3,.6);
   box(1.5,.4,.3,M.dark,-.95,1.28,-4.86);lathe([[0,0],[.1,0],[.15,.08],[.13,.15],[.15,.17]],M.brass,-.95,1.09,-4.5,26);for(let i=0;i<3;i++){cyl(.003,.003,.24,M.crim,-.98+i*.03,1.34,-4.5,5);ball(.006,M.ember,-.98+i*.03,1.46,-4.5,1,6)}
   for(const s of[-1,1]){cyl(.03,.045,.12,M.gold,-.95+s*.62,1.14,-4.5,14);cyl(.024,.024,.17,M.crim,-.95+s*.62,1.28,-4.5,14);add(new T.SphereGeometry(.017,10,8),M.ember,-.95+s*.62,1.39,-4.5,0,0,0,[1,1.9,1])}
   for(const[x,m]of[[-1.72,M.orange],[-1.50,M.pink],[-.40,M.crim],[-.18,M.orange]])PUT(x,1.088,-4.5,sr()*3,()=>Z3.plate(m),.92);for(let i=0;i<3;i++)cyl(.02,.015,.03,M.porc,-1.02+i*.07,1.10,-4.40,16);
@@ -829,7 +870,7 @@ function people(){
   mesh(I,soft(.86,.30,.52,.05),M.crim,0,.17,-.13);mesh(I,soft(.92,.07,.60,.03),lac,0,.035,-.10);for(const s of[-1,1])mesh(I,rev([[0,0],[.045,0],[.05,.03],[.03,.06],[.03,.30],[.045,.33],[.03,.37],[0,.375]],20),lac,s*.44,.0,-.34);
   {const h=new T.Group(),j=BOD.idol.h.j[3],top=BOD.idol.h.top;h.position.set(0,top-j[1]-.052,-j[2]+.012);Q.ih.add(h);mesh(h,rev([[.098,0],[.106,.006],[.108,.020],[.100,.028],[.090,.055],[.060,.085],[.030,.098],[.022,.110],[.026,.122],[0,.135]],40,false),M.black,0,0,0);mesh(h,new T.TorusGeometry(.107,.007,10,48),lac,0,.012,0,Math.PI/2);for(let i=0;i<9;i++){const a=(i-4)*.27;mesh(h,new T.SphereGeometry(i==4?.017:.010,14,10),i==4?red:lac,Math.sin(a)*.108,.038+(4-Math.abs(i-4))*.006,Math.cos(a)*.104)}for(const s of[-1,1]){mesh(h,new T.CylinderGeometry(.0022,.0022,.20,6),red,s*.112,-.09,.0);mesh(h,new T.SphereGeometry(.011,12,8),lac,s*.112,-.19,0)}}
   Q.prize=grp(.02+4*.28,1.0,-7.44);shoePair(Q.prize,1.15);Q.held=new T.Group();shoePair(Q.held,.7);Q.held.traverse(m=>m.castShadow=false);cam.add(Q.held);scene.add(cam);Q.held.position.set(0,-.17,-.4);Q.held.rotation.set(.5,Math.PI,0);Q.held.visible=false;Q.on=grp();shoePair(Q.on,1.12);Q.on.visible=false}
-function lights(){env([.55,.2,.1],[.08,.12,.22]);scene.add(L.amb=new T.HemisphereLight(0x5a4a44,0x140a08,.26));L.torch=spot(0xffe6c4,11,9,.62);L.torch.shadow.camera.far=9;L.alt=point(0xff5a2a,1.5,4.5);L.alt.position.set(-.95,1.75,-4.1);L.hall=point(0xffc890,1.3,5.5);L.hall.position.set(.5,2.4,-2);L.bed=point(0x6f98d8,1.3,4.6);L.bed.position.set(-5.1,1.8,-2.1);L.kit=point(0xb8dcc0,1.3,4.6);L.kit.position.set(4.3,2.4,-3);L.st=point(0xffd9a0,2.4,4);L.st.position.set(0,2.3,1.2);L.in=point(0xffa860,0,3.6);L.in.position.set(1.1,1.7,-6.3);scene.fog.density=.05;scene.background=scene.fog.color}
+function lights(){keyLight(0xffc08a,4.5);env([.55,.2,.1],[.08,.12,.22]);scene.add(L.amb=new T.HemisphereLight(0x5a4a44,0x140a08,.26));L.torch=spot(0xffe6c4,11,9,.62);L.torch.shadow.camera.far=9;L.alt=point(0xff5a2a,1.5,4.5);L.alt.position.set(-.95,1.75,-4.1);L.hall=point(0xffc890,1.3,5.5);L.hall.position.set(.5,2.4,-2);L.bed=point(0x6f98d8,1.3,4.6);L.bed.position.set(-5.1,1.8,-2.1);L.kit=point(0xb8dcc0,1.3,4.6);L.kit.position.set(4.3,2.4,-3);L.st=point(0xffd9a0,2.4,4);L.st.position.set(0,2.3,1.2);L.in=point(0xffa860,0,3.6);L.in.position.set(1.1,1.7,-6.3);scene.fog.density=.05;scene.background=scene.fog.color}
 SF.ring=(d,t)=>{for(let k=0;k<2;k++)for(let i=0;i<13;i++)tone(d,t+k*.62+i*.034,.05,i%2?1180:980,.09,'square')};SF.stone=(d,t)=>{burst(d,t,.5,'lowpass',330,1.5,1,150);burst(d,t+.03,.42,'bandpass',900,2,.16)};SF.crack=(d,t)=>{for(let i=0;i<9;i++)burst(d,t+i*.05+rnd(.05),.12,'highpass',rnd(3000,900),1,.7);burst(d,t+.1,.8,'lowpass',240,1,1)};
 /* ───────── 流程 ───────── */
 const CALL=[['「先點三柱香，跟他說對不起。\n一直說，說到天亮。」',['照她說的做','我沒有做錯什麼'],'香燒得很快。\n神桌上那尊，好像胖了一點。','你把香放回去。\n有人在你背後，輕輕笑了一聲。'],['「牆上的手印擦掉。\n一次比一次高，就是一次比一次兇。」',['把手印擦掉','留著'],'你擦得很乾淨。\n神桌那邊，傳來木頭裂開的聲音。','你蹲下來看。\n手印旁邊，用彩色筆畫了一朵花。'],['「他要是跟你說話，不要答應。\n他就是要騙你心軟。」',['不要答應他','「你在找什麼？」'],'你閉上嘴巴。\n祂的影子，比剛才長了。','很小的聲音說：\n「我的鞋子。」'],['「裡面那間，千萬不要開。」\n她那邊很吵，像是在車站。\n後面有新聞的聲音：「……房東蔡志強，今天被警方帶走……」\n「我不會回去了。錢幫我收好。」',['「我知道了。」','「裡面放了什麼？」'],'電話掛斷了。\n祂在笑。','她沒有回答。\n電話那頭，有很多銅板的聲音。']];
